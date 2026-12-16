@@ -132,6 +132,32 @@
      }
     }
    ]
+  },
+  {
+   "id": "game-tools",
+   "title": "Game Tools",
+   "items": [
+    {
+     "title": "Cities Heightfield from GSI",
+     "tag": "Heightmap Generator",
+     "repo": "usagi/cities_heightfield_from_gsi",
+     "fallbackVersion": "v2.0.0",
+     "fallbackReleaseTag": "2.0.0",
+     "fallbackReleaseDate": "2026-12-16T03:54:18Z",
+     "description": "国土地理院の標高データから、Cities: Skylines と Cities: Skylines II 用のハイトマップを生成します。地理院地図で好きな場所を切り出し、山並みや海岸線を 3D で確かめて、ゲームの Heightmaps フォルダーへ直接保存できます。",
+     "specs": [
+      "JGD2024",
+      "マルチ解像度 DEM",
+      "3D プレビュー",
+      "河川の自動掘削",
+      "湖水深",
+      "16-bit PNG"
+     ],
+     "media": {
+      "screenshot": "/assets/software/cities_heightfield_from_gsi/screenshot-0.webp"
+     }
+    }
+   ]
   }
  ]
 }

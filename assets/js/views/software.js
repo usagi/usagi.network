@@ -82,7 +82,7 @@ function renderSoftwareCard(item)
 	article.innerHTML = `
 		<div class="feature__media software-media">
 			<img class="software-media__shot" src="${escapeAttr(item.media?.screenshot || '')}" alt="${escapeAttr(item.title)} screenshot" loading="lazy" decoding="async">
-			<img class="software-media__icon" src="${escapeAttr(item.media?.icon || '')}" alt="" loading="lazy" decoding="async">
+			${item.media?.icon ? `<img class="software-media__icon" src="${escapeAttr(item.media.icon)}" alt="" loading="lazy" decoding="async">` : ''}
 		</div>
 		<div class="feature__body">
 			<div class="feature__meta">

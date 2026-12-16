@@ -11,7 +11,7 @@ const actions = [
 <article class="feature software-feature">
  <div class="feature__media software-media">
   <img class="software-media__shot" src={item.media?.screenshot || ''} alt={`${item.title} screenshot`} loading="lazy" decoding="async" />
-  <img class="software-media__icon" src={item.media?.icon || ''} alt="" loading="lazy" decoding="async" />
+  {item.media?.icon && <img class="software-media__icon" src={item.media.icon} alt="" loading="lazy" decoding="async" />}
  </div>
  <div class="feature__body">
   <div class="feature__meta">
