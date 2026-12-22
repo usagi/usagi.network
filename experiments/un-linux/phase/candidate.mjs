@@ -49,6 +49,7 @@ function audit(dir){
   function visit(n){
    const a=Object.fromEntries((n.attrs||[]).map(k=>[k.name,k.value]))
    if(a.rel==='canonical')info.canonical=a.href
+   if(a.rel==='icon'&&a.type==='image/svg+xml')info.icon=a.href
    if(a.property||a.name)info[a.property||a.name]=a.content
    for(const ref of [a.src,a.href,a.poster]){
     if(!ref||!ref.startsWith('/')||ref.startsWith('//'))continue
@@ -69,6 +70,13 @@ function audit(dir){
   assert.equal(info['og:url'],page)
   assert(info['og:title']&&info['og:description']&&!info.robots?.includes('noindex'),path)
   const image=new URL(info['og:image'])
+  assert.equal(info['twitter:card'],'summary_large_image',path)
+  assert.equal(info.icon,'/favicon.svg',path)
+  if(page===host+'/')assert.equal(image.pathname,'/ogp/atrium-2027.png')
+  if(/^\/essay\/[^/]+\/$/.test(new URL(page).pathname))assert.equal(image.href,page+'cover.png')
+  const png=readFileSync(dir+image.pathname)
+  assert.equal(png.readUInt32BE(16),Number(info['og:image:width']),path)
+  assert.equal(png.readUInt32BE(20),Number(info['og:image:height']),path)
   assert(image.origin===host&&candidate.includes(image.pathname.slice(1)),path)
  }
  for(const p of candidate){

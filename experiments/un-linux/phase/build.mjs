@@ -65,6 +65,9 @@ const inventory=Object.fromEntries(paths.map(path=>{
 mkdirSync(out,{recursive:true})
 write('.build/baseline.json',JSON.stringify(inventory,null,2))
 cpSync('../../baseline',out,{recursive:true})
+for(const file of ['favicon.ico','favicon.svg','apple-touch-icon.png'])cpSync('inputs/'+file,out+'/'+file)
+for(const file of ['atrium-2027.png','usagi-network.png'])cpSync('inputs/atrium-2027.png',out+'/ogp/'+file)
+inventory['/'].description='Usagiの書庫へようこそ。音楽を聴き、随筆を読み、工房を訪ねる。円窓を回せば、星の軌道があなただけの旋律を紡ぎます。'
 for(const [key,records] of Object.entries(data))write(out+'/assets/data/'+key+'.json',JSON.stringify(records))
 for(const file of ['kernel','guest.js','wave.svg','style.css','logo.svg','routes.json'])cpSync('site/'+file,out+'/'+file,{recursive:true})
 buildGuest('un-essay.rs',out+'/un-essay')
@@ -144,7 +147,7 @@ const headData=Object.fromEntries(Object.keys(bodies).map(path=>[path,{
  title:routes[path]?.title||'USAGI.NETWORK　｜　Dr.USAGI',
  description:(shelves[path]||inventory[path]).description,
  sample:samples[path],preview:previews[path],keywords:inventory[path]?.keywords,
- image:path==='/'||workshop(path)||rooms(path)||shelves[path]?inventory[shelves[path]?'/':path]['og:image']:host+path+'cover.png'
+ image:path==='/'||workshop(path)||rooms(path)||shelves[path]?host+'/ogp/atrium-2027.png':host+path+'cover.png'
 }]))
 write(out+'/site.js',text(out+'/site.js')+'\nwindow.atriumSite.chapters='+JSON.stringify(chapters)+'\nwindow.atriumSite.heads='+JSON.stringify(headData))
 if(featured)write(out+'/site.js',text(out+'/site.js')+'\nwindow.atriumSite.editions=true\nwindow.atriumSite.movies='+JSON.stringify(movies))
@@ -211,7 +214,7 @@ for(const [path,body] of Object.entries(bodies)){
  const page=shelves[path]||inventory[path],title=path==='/'?'USAGI.NETWORK　｜　Dr.USAGI':routes[path].title+'　｜　USAGI.NETWORK'
  const image=headData[path].image
  if(body&&!workshop(path)&&!rooms(path)&&!shelves[path])cpSync('site'+path+'cover.png',out+path+'cover.png')
- const meta='<title>'+esc(title)+'</title><link rel="canonical" href="'+host+path+'"><meta name="description" content="'+esc(page.description)+'">'+
+ const meta='<meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><title>'+esc(title)+'</title><link rel="canonical" href="'+host+path+'"><meta name="description" content="'+esc(page.description)+'">'+
   Object.entries({'og:title':title,'og:url':host+path,'og:image':image,'og:type':path.startsWith('/essay/')&&body.includes('<article')?'article':'website','og:description':page.description,'og:site_name':'USAGI.NETWORK'}).map(([k,v])=>'<meta property="'+k+'" content="'+esc(v)+'">').join('')
  let html=shell.replace(/<title>.*?<\/title>/,()=>meta)
  // The small, inert shelf is generated from the same source as the direct URL.
