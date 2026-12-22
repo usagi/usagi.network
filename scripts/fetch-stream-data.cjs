@@ -97,7 +97,16 @@ async function getYouTubeVideos(channelId, apiKey, limit = 12){
 
     // YouTube
     if (process.env.YOUTUBE_API_KEY && process.env.YOUTUBE_CHANNEL_ID){
-      const yt = await getYouTubeVideos(process.env.YOUTUBE_CHANNEL_ID, process.env.YOUTUBE_API_KEY, 12);
+      const configured = process.env.YOUTUBE_CHANNEL_ID.trim();
+      const channel = /^UC[\w-]{22}$/.test(configured) ? configured : 'UCgR6shYzkhqUjUO-ua-7YGw';
+      let yt;
+      try {
+        yt = await getYouTubeVideos(channel, process.env.YOUTUBE_API_KEY.trim(), 12);
+      } catch (error) {
+        const status = /^HTTP [0-9]+$/.test(error.message) ? error.message : 'network or data error';
+        console.warn('::warning::YouTube '+status+'; retaining last validated archive list');
+        yt = JSON.parse(fs.readFileSync(path.join(__dirname,'../previous/data/stream/youtube-archives.json'),'utf8'));
+      }
       fs.writeFileSync(path.join(outDir, 'youtube-archives.json'), JSON.stringify(yt, null, 2));
       console.log('Wrote youtube JSON');
     } else {

@@ -25,7 +25,7 @@ if(existsSync(output)){
   else{
    assert(!bundled&&process.argv.includes('--fetch'),'Missing source: '+name)
    const url=name.startsWith('linux-')?'https://cdn.kernel.org/pub/linux/kernel/v7.x/'+name:
-    name.startsWith('busybox-')?'https://busybox.net/downloads/'+name:
+    name.startsWith('busybox-')?'https://sources.buildroot.net/busybox/'+name:
     'https://codeload.github.com/pithings/unkernel/tar.gz/'+pins.unkernel
    const res=await fetch(url)
    assert(res.ok,url+' '+res.status)
