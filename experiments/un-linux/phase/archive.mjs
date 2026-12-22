@@ -141,5 +141,5 @@ export function archive(out,routes,home,movies){
  for(const [path,title] of rooms)routes[path]={title}
  writeFileSync('.build/archive.rs',table('ROOMS',rooms)+table('FILMS',index))
  buildGuest('phase/un-archive.rs',out+'/un-archive')
- for(const file of ['rooms.css','rooms.js','rooms.webp','hotaru.jpg'])cpSync('phase/'+file,out+'/'+file)
+ for(const file of ['rooms.css','rooms.js','rooms.webp','usagi-2027.webp'])cpSync('phase/'+file,out+'/'+file)
 }

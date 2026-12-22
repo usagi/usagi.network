@@ -12,7 +12,7 @@ const fields={
  p:['USAGI.NETWORK // URTS 資料室','分析好きで、遊び心も旺盛。配信、楽曲の発表、Beat Saber のカスタムマップ制作を並行して手がけ、それらをつなぐ道具も自ら開発する。すっきりした操作画面と即座に返る反応、精密な作業手順を好む。']
 }
 export function dossier(source){
- const tree=parseFragment(source.replace('/image/usagi-portrait.webp','/hotaru.jpg'))
+ const tree=parseFragment(source.replace('/image/usagi-portrait.webp','/usagi-2027.webp'))
  const translations=structuredClone(fields)
  function visit(node){
   const queue=translations[node.tagName]
