@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://usagi.network/music-box/notes/">
+<meta name="author" content="Usagi">
+<meta name="description" content="歯車の描く線や三重星の軌道は、いつ音楽になるのか。八小節ずつ聴き比べる、星を綴る機械の研究ノート。">
+<meta property="og:title" content="なぜ、星は歌わないのか。">
+<meta property="og:description" content="星を綴る機械の研究ノート。歯車と多重連星の音を、八小節ずつ聴き比べる。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://usagi.network/music-box/notes/">
+<meta property="og:image" content="https://usagi.network/ogp/usagi-network.png">
+<link rel="alternate" type="application/atom+xml" title="USAGI.NETWORK　書庫の日誌" href="https://usagi.network/atom.xml">
+<title>なぜ、星は歌わないのか。｜ 星を綴る機械・研究ノート</title>
+<link rel="stylesheet" href="notebook.css">
+<header><button hidden id="back"></button><a href="/">✦　書庫へ</a><a href="/#music-box">円窓へ　→</a></header>
+<main>
+<noscript>音例の再生には JavaScript が必要です。<style>aside,.transport,button{display:none!important}main{display:block}</style></noscript>
+<aside aria-label="聴き比べ">
+<div class="art" role="img"><svg viewBox="-220 -220 440 440" aria-hidden="true"><circle r="206"/><circle r="197" stroke-dasharray="1 9.315"/><circle r="186"/><path d="M-212 0H212M0 -212V212"/><g id="drawing"></g>
+<g id="carrier"><line/><circle r="7"/></g>
+<g class="engraved"><rect x="178" y="-13" width="42" height="26" rx="9"/><text x="199" y="7">+X</text></g>
+<g id="axisRing" class="engraved">
+<rect x="-21" y="184" width="42" height="26" rx="9"/><text x="0" y="204">+Y</text>
+<path d="M187 62 A197 197 0 0 1 73 183" stroke-width="3"/>
+<path d="M59 188 76 175 73 183 82 187Z" fill="currentColor"/></g>
+</svg><span id="orientation"></span></div>
+<div class="current"><strong id="name">星を綴る機械</strong><span id="measure">80 BPM</span></div>
+<div id="roll"><svg viewBox="0 0 640 128" preserveAspectRatio="none" aria-hidden="true"></svg><i></i><input id="seek" aria-label="音例の位置（拍）" type="range" min="0" max="31.99" step=".01" value="0" disabled></div>
+<div class="transport"><button id="toggle" disabled>▶ 演奏</button><button id="rewind" aria-label="冒頭へ戻す" disabled>↤</button><label>音量 <input type="range" id="level" min="0" max="100" value="35"></label></div>
+<div id="notice" role="status">譜面を準備中…</div>
+<button hidden id="retryScore">譜面を再取得</button>
+</aside>
+<article>
+<div class="kicker"><a href="/technical/">技術書架</a>　／　星を綴る機械</div>
+<a hidden id="stellarChapter" href="#gravity">多重連星の音を聴き比べる　／　04 重力へ ↓</a>
+<p id="held" class="note" hidden>書庫の演奏は休止中です。戻ったら演奏操作盤の ▶ で再開できます。</p>
+<h1>なぜ、星は<br>歌わないのか。</h1>
+<p class="note">Usagi　／　校了 <time datetime="2026-12-21">2026年12月21日</time>　／　初版 <time datetime="2026-12-22">2026年12月22日</time>　・　<a href="/colophon/#writing">本文と説明図の利用</a></p>
+<p class="intro">星には軌道がある。歯車には周期がある。では、そこに針を落とせば、もう音楽になるだろうか。</p>
+<p>まずは同じ歯車を二通りに聴いてみよう。譜面の金色は低い声、水色は高い声。どちらも一分間に80拍で、八小節を24秒で一巡する。</p>
+<div class="pair"><button data-id="raw">短調五音</button><button data-id="original">書庫の小夜曲</button></div>
+<p class="note">本文の曲名で演奏開始。演奏中に別の曲名を押すと同じ拍で切り替わる。↤ で冒頭へ。譜面をなぞって途中からも聴ける。</p>
+<section id="period"><b>01　／　周期</b><h2>五周する間に、七周する。</h2>
+<p>外輪は120歯。内側に50歯の歯車を置く。中心が外輪を一周すると、小歯車は逆向きに 70 ÷ 50 回転する。五周と七回転で、ようやくペンが出発点に帰る。</p>
+<div class="formula">z(θ) = (R − r)e<sup>iθ</sup> + d e<sup>−iθ(R − r)/r</sup></div>
+<p>中心が描く円と、ペンが中心のまわりに描く円を足したのがこの線だ。<i>R</i> と <i>r</i> は外輪と小歯車の半径、<i>d</i> は中心からペンまでの距離。ここでは <i>d</i> を <i>r</i> の79%にした。</p>
+<p>初めの試みは実に素朴だった。両方の軸が四分の一回転するたびに、ペンの横位置を低声、高さを高声の五音音階に写す。五小節に低声20音、高声28音。二つの時計が重なり、離れ、また重なる。</p>
+<div class="pair"><button data-id="raw">短調五音</button><button data-id="night">夜想曲・五音</button></div>
+<p>夜想曲では接点を残して音を和声に寄せた。それでも読書の傍らで聴くと落ち着かない、という感想が出た。音を出す理由は歯車にある。では、音を出さずに待つ理由はどこに置こう。</p></section>
+<section id="rest"><b>02　／　休符</b><h2>五小節の絵に、八小節の息。</h2>
+<p>小夜曲では二小節の問いを作り、四小節の端で息をつくようにした。八小節目にニ長調の主音へ帰るころ、歯車はまだ図の途中にいる。五と八の最小公倍数は40。そこで図と和声の始まりが再び重なり、次の変奏に入る。</p>
+<div class="pair"><button data-id="original">小夜曲・50歯</button><button data-id="old48">小夜曲・48歯</button></div>
+<div class="cue"><p>旋律19音のうち、発音時刻が違うのは0音。音高が変わるのは、第3小節と第5小節の3拍目だけだ。譜面で丸く囲んだ音を、各小節の頭から聴き比べてみよう。</p>
+<div class="pair"><button data-cue="8">第3小節から</button><button data-cue="16">第5小節から</button></div></div>
+<p>歯車を交換すると、絵はまるで違うのに、耳には同じ曲が残る。小夜曲は音を置く時刻と旋律の芯を先に決めている。ペンが違う場所を通っても、近くの和声音を選ぶと同じ鍵に着地しやすい。</p></section>
+<section id="offset"><b>03　／　偏心</b><h2>歯車に、出だしを返す。</h2>
+<p>月影の舟歌では一拍を三つに割った。自転数と小節頭の回転位相で旋律の入り方を選ぶ。今度は最初の二小節だけで比べてほしい。旋律の二音目が来るまで、どのくらい待っただろう。</p>
+<div class="pair"><button data-id="boat">舟歌・50歯</button><button data-id="slow">舟歌・48歯</button></div>
+<p>次は歯車を50歯に固定する。ペンを外へ移すと上下の振れが大きくなる。音域も持ち上げ、36%と68%で短い音を入れられる場所を増やした。この閾値は機械の法則からは出てこない。手で動かした違いが耳に届くように選んだ値だ。</p>
+<div class="pair"><button data-id="inner">内側・20%</button><button data-id="boat">外側・79%</button></div>
+<p class="note" id="counts"></p>
+<p>もう一つの読み方が「星のこだま」。最初の六小節では高声の問いが、一小節後に一オクターブ下から返る。金色の譜面の中に、さっき水色で聴いた形を探してみてほしい。最後の二小節では追いかけるのをやめ、二声で着地する。</p>
+<div class="pair"><button data-id="boat">月影の舟歌</button><button data-id="echo">星のこだま</button></div></section>
+<section id="rotation"><b>間奏　／　座標環</b><h2>同じ向きに回したのに。</h2>
+<p>歯車では、ペン先から細い線をたどった先の金の輪を。三重星では、外側を巡る藤色の星を。右端の <i>+X</i> を過ぎるとき、次に向かうのは上だろうか、下だろうか。</p>
+<div class="pair"><button data-id="boat">歯車の公転</button><button data-id="tonal">三重星の公転</button></div>
+<p>円窓で機構を替えると、左右の軸受けを残して真鍮の環が裏返る。歯車の面では右が <i>+X</i>、下が <i>+Y</i>。三重星の面では右が <i>+X</i>、上が <i>+Y</i>。どちらの面でも、<i>+X</i> から <i>+Y</i> へ四分の一周すると角度は90°になる。</p>
+<p>歯車の中心は画面の下を正とする座標で、角度が増すほど時計回りに進む。三重星は上を正とする平面で計算し、この例では外側の星が反時計回りに公転する。円窓を時計回りに手で送ると、どちらも時間は先へ進む。星が逆向きに見えるのは、時間を巻き戻したからではない。</p>
+<p class="note">環の矢印は角度が増える向き。小歯車の自転は公転と逆向きだし、連星どうしが互いに逆向きに回る初期条件も作れる。聴取角を変えても、この座標環は動かない。</p></section>
+<section id="gravity"><b>04　／　重力</b><h2>同じ星を、違う耳で聴く。</h2>
+<p>今度は三つの星に、互いの重力だけで動いてもらう。近い二星の相対位置をある方向に投影して旋律の素材にし、外側の星の位置を低声に使う。近い二星の初期相対速度は円軌道速度の94%。下の三例はすべて同じ計算結果から生まれた。</p>
+<div class="pair"><button data-id="direct">軌道直写</button><button data-id="tonal">T–S–D–T</button><button data-id="canon">カノン進行</button></div>
+<p>直写では半拍ごとの高さを半音単位に丸めた。和声を与えると、強拍では和音の構成音に引き寄せられ、四小節目と八小節目の終わりに間ができる。T は落ち着く場所、S はそこから離れる動き、D は帰りたくなる緊張。カノン進行では低音の道筋ごと替えた。</p>
+<div class="formula">D　G　A7　D　｜　D　G　A7　D<br>D　A　Bm　F♯m　｜　G　D　G　A7</div>
+<p>星の場所を変えずに、聴く方向だけを変えたらどうなるか。二星を結ぶ線のどの成分を拾うかが変わるので、同じ和声の上で旋律が動く。図が同じまま、譜面の水色の点が移る。</p>
+<div class="pair"><button data-id="tonal">聴取角 0°</button><button data-id="axis">聴取角 90°</button></div>
+<p>和声は繰り返しても、星まで八小節前に巻き戻す必要はなかった。次の二つは、同じ和声を一巡目と二巡目に当てたもの。後半は前半の終点の位置と速度から計算を続けている。</p>
+<div class="pair"><button data-id="tonal">第1〜8小節</button><button data-id="later">第9〜16小節</button></div>
+<details><summary>計算の条件と、誤差の読み方</summary>
+<p>平面上の点質量に対し、重力定数を1としたニュートン重力を全組み合わせで計算する。速度を半歩、位置を一歩、速度を半歩進めるリープフロッグ法で、八小節に36,864ステップ。48ステップごとに観測し、両端を含む769点を得る。境界では各星の位置と速度を倍精度のビット列で引き継ぐ。</p>
+<p id="drift"></p><p>エネルギーのずれが小さくても、遠い未来の個々の星の位置まで正確だとは言えない。</p></details></section>
+<section id="cadence"><b>05　／　円窓へ</b><h2>最後の休符は、誰が決めたか。</h2>
+<p>星が決めたのは、次の瞬間にどこにいるか。どの星に耳を傾けるか、どの音を待つか、いつ追いかけるのをやめるかは、作る側に残された。円窓の前では、その一部を聴き手に預けている。</p>
+<p class="note">ここでは比較のため、八小節を繰り返す。音量は区間の実効値を目安に調整した。円窓ではその先まで作曲が続く。</p>
+<a class="enter" href="/?study=1&amp;gear=50&amp;scale=5&amp;pen=79&amp;bpm=80">円窓で歯車を替えてみる　→</a>
+<a class="enter" href="/?orbit=0&amp;v=94&amp;axis=0&amp;style=1&amp;bpm=80">三重星を初期位置から動かす　→</a></section>
+<footer class="studyCredits"><p>参考文献　<a href="/colophon/#sources">歯車の曲線と、星の運動を計算する方法</a></p>
+<p>本文・自作の説明図　© Usagi　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a><br>
+<a href="/colophon/#writing">出典の記し方</a>　／　<a href="/colophon/#samples">音例の利用条件</a></p></footer>
+<a class="enter" href="/technical/">技術書架の目次へ　→</a>
+</article></main>
+<script>
+function scoreUnavailable(){
+ document.querySelector('#notice').textContent='試聴機能を開けません。本文はそのまま読めます。'
+ const retry=document.querySelector('#retryScore')
+ retry.textContent='再読み込み'
+ retry.hidden=false
+ retry.onclick=()=>location.reload()
+}
+</script>
+<script src="notebook.js" onerror="scoreUnavailable()"></script>
+</html>

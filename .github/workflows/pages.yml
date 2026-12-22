@@ -1,63 +1,115 @@
-name: deploy-pages
+name: Atrium Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Edition
+        type: choice
+        required: true
+        default: verify
+        options: [verify, sync, open, publish, restore]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
+  actions: read
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.ATRIUM_MODE == 'live')
+    runs-on: windows-2025
+    timeout-minutes: 25
+    outputs:
+      deploy: ${{ steps.target.outputs.deploy }}
+      task: ${{ steps.plan.outputs.task }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: '24'
-      - name: Install Node dependencies
-        run: npm ci
-      - name: Overlay auto-refreshed data
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - id: plan
+        env:
+          MODE: ${{ vars.ATRIUM_MODE }}
+          REQUEST: ${{ inputs.operation }}
+        run: node scripts/plan.mjs
+      - if: steps.plan.outputs.task == 'publish' || steps.plan.outputs.task == 'restore'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/previous.mjs
+      - if: steps.plan.outputs.task == 'open' || steps.plan.outputs.task == 'sync'
+        run: node scripts/edition.mjs seed
+      - if: contains(fromJSON('["publish","open","sync"]'), steps.plan.outputs.task)
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          TWITCH_CHANNEL_LOGIN: usaginetwork
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/edition.mjs collect
+      - id: compare
+        if: contains(fromJSON('["publish","open","sync"]'), steps.plan.outputs.task)
+        run: node scripts/edition.mjs compare
+      - id: target
+        if: github.event_name != 'schedule' || steps.compare.outputs.changed == 'true'
+        env:
+          TASK: ${{ steps.plan.outputs.task }}
         run: |
-          cp assets/data/software.json /tmp/software-catalog.json
-          cp assets/data/dictionary.json /tmp/dictionary-catalog.json
-          git fetch origin auto-data --depth=1 || true
-          git checkout FETCH_HEAD -- assets/data || true
-          node scripts/merge-software-data.cjs /tmp/software-catalog.json assets/data/software.json
-          if [ -f assets/data/dictionary.json ]; then
-            cp assets/data/dictionary.json /tmp/dictionary-refreshed.json
-          else
-            cp /tmp/dictionary-catalog.json /tmp/dictionary-refreshed.json
-          fi
-          node scripts/merge-dictionary-data.cjs /tmp/dictionary-catalog.json /tmp/dictionary-refreshed.json
-          cp /tmp/dictionary-refreshed.json assets/data/dictionary.json
-      - name: Check content assets
-        run: npm run check:content
-      - name: Build (Astro)
-        run: npm run build
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Smoke test built site
-        run: |
-          node scripts/serve-static.cjs dist 4173 &
-          for i in {1..20}; do
-            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
-            sleep 1
-          done
-          npm run smoke:site -- http://127.0.0.1:4173/
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+          if ($env:TASK -eq 'restore') {
+            node scripts/edition.mjs restore
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            "path=recovery" >> $env:GITHUB_OUTPUT
+          } else {
+            rustup toolchain install 1.100.1 --profile minimal --component rust-docs --target aarch64-unknown-linux-musl,wasm32-unknown-unknown
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            rustup override set 1.100.1
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            npm ci --ignore-scripts
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            npm ci --prefix experiments/un-linux --ignore-scripts
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            if ($env:TASK -eq 'verify') {
+              node scripts/rehearse.mjs
+            } else {
+              node scripts/rehearse.mjs assets/data previous/data
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+              node scripts/edition.mjs pack
+            }
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            "path=experiments/un-linux/.build/phase5-rc5p/candidate" >> $env:GITHUB_OUTPUT
+          }
+          if ($env:TASK -in 'open','publish','restore') { "deploy=yes" >> $env:GITHUB_OUTPUT }
+      - uses: actions/upload-artifact@v7
+        if: steps.target.outputs.deploy == 'yes' && steps.plan.outputs.task != 'restore'
         with:
-          path: dist
+          name: atrium-state
+          path: state
+          retention-days: 60
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.target.outputs.deploy == 'yes'
+        with:
+          path: ${{ steps.target.outputs.path }}
   deploy:
     needs: build
+    if: >-
+      needs.build.outputs.deploy == 'yes' &&
+      ((needs.build.outputs.task == 'restore' && vars.ATRIUM_MODE == 'hold') ||
+       (needs.build.outputs.task == 'open' && vars.ATRIUM_MODE == 'opening') ||
+       (needs.build.outputs.task == 'publish' && vars.ATRIUM_MODE == 'live'))
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

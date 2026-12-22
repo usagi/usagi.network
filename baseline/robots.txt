@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://usagi.network/sitemap-index.xml

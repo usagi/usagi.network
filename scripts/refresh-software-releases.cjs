@@ -28,9 +28,10 @@ async function fetchLatestRelease(repo)
  try
  {
   const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-   headers: { Accept: 'application/vnd.github+json' },
+   headers: { ...(process.env.GITHUB_TOKEN ? {Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{}), Accept: 'application/vnd.github+json' },
   });
-  if (!res.ok) return null;
+  if (res.status===404) return null;
+  if (!res.ok) throw Error(repo+' HTTP '+res.status);
   const data = await res.json();
   const tag = String(data.tag_name || '').trim();
   if (!tag) return null;
@@ -38,7 +39,7 @@ async function fetchLatestRelease(repo)
    tag,
    date: data.published_at || data.created_at || '',
   };
- } catch { return null; }
+ } catch (err) { throw Error(repo+' release lookup failed', {cause:err}); }
 }
 
 async function fetchLatestTag(repo)
@@ -46,14 +47,15 @@ async function fetchLatestTag(repo)
  try
  {
   const res = await fetch(`https://api.github.com/repos/${repo}/tags?per_page=1`, {
-   headers: { Accept: 'application/vnd.github+json' },
+   headers: { ...(process.env.GITHUB_TOKEN ? {Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{}), Accept: 'application/vnd.github+json' },
   });
-  if (!res.ok) return null;
+  if (res.status===404) return null;
+  if (!res.ok) throw Error(repo+' HTTP '+res.status);
   const data = await res.json();
   const tag = String(Array.isArray(data) ? data[0]?.name || '' : '').trim();
   if (!tag) return null;
   return { tag, date: '' };
- } catch { return null; }
+ } catch (err) { throw Error(repo+' release lookup failed', {cause:err}); }
 }
 
 main().catch(err =>

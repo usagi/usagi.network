@@ -1,0 +1,194 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USAGI.NETWORK　｜　Dr.USAGI</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="instrument.css"><link rel="stylesheet" href="xterm.css"><link rel="stylesheet" href="tty.css"></head>
+<body><main>
+<section aria-label="USAGI.NETWORK">
+<figure>
+<img src="library.png" alt="雲上の書庫。机に開かれた幾何図と、星を描く円窓の歯車。">
+<canvas width="1774" height="887" aria-hidden="true"></canvas>
+<button id="dial" aria-label="円窓を回して演奏を始める" title="円窓をドラッグして手回し"></button>
+<button id="book" title="机の上の本を開く" aria-label="机の上の本を開く">✦</button>
+<button id="deskStar" aria-label="机に届いた星を読む" title="tty1 → tty2" hidden>✦</button></figure>
+<button id="ttySwitch" title="ディスプレイ切替（F2）" aria-label="UN/Linux 端末 tty2 に切り替える" aria-keyshortcuts="F2"><span>›_</span> tty2</button>
+<article id="library">
+<div class="by"><em>Dr.USAGI</em><i></i><span>VStreamer &amp; Knowledge Architect</span></div>
+<h1 aria-label="USAGI.NETWORK"><svg viewBox="0 0 610 268" aria-hidden="true">
+<defs><linearGradient id="pearl" x1="0" x2=".17" y1="0" y2="1"><stop stop-color="#fff9ea"/><stop offset=".6" stop-color="#fff3d2"/><stop offset="1" stop-color="#e6cbdc"/></linearGradient>
+<linearGradient id="brass"><stop stop-color="#ffcd7b"/><stop offset=".38" stop-color="#fff0bc"/><stop offset=".87" stop-color="#ffd791"/><stop offset="1" stop-color="#fff4d4"/></linearGradient></defs>
+<text x="0" y="152" textLength="559" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" letter-spacing="-3" font-size="202" fill="url(#pearl)">USAGI</text>
+<path d="M575 107Q577 134 598 136Q577 137 575 166Q573 138 552 136Q573 134 575 107" fill="#ffda8a"/>
+<text x="10" y="254" textLength="585" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-size="98" letter-spacing="8" fill="url(#brass)">NETWORK</text>
+</svg></h1>
+<svg class="filigree" viewBox="0 0 480 23" fill="none" stroke="currentColor" stroke-width=".82" aria-hidden="true">
+<path d="M0 11.5H211Q225 11.5 240 2Q255 11.5 269 11.5H480 M181 11.5Q216 11.5 240 21Q264 11.5 299 11.5 M209 8L202 11.5L209 15 M271 8L278 11.5L271 15"/><path fill="currentColor" d="M240 4Q241 11 248 11.5Q241 12 240 19Q239 12 232 11.5Q239 11 240 4"/>
+</svg>
+<p>人類の叡智と科学技術の発展を祈る</p>
+<div class="greek" lang="el">Εὔχομαι τὴν ἀνθρωπίνην σοφίαν, ἐπιστήμην καὶ τέχνην προκόπτειν.</div>
+<nav aria-label="作品と活動">
+<a href="https://usagi.network/software/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L2 12L9 19M15 5L22 12L15 19M14 3L10 21"/></svg>Software</a>
+<a id="music" href="#/music/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17V6L20 3V14M7 9L20 6M7 17a3 2.4 -25 1 1 -6 2a3 2.4 -25 1 1 6 -2M20 14a3 2.4 -25 1 1 -6 2a3 2.4 -25 1 1 6 -2"/></svg>Music</a>
+<a href="https://usagi.network/artwork/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21L6 14L18 2L22 6L10 18ZM6 14L10 18M15 5L19 9M3 21L8 16M5 2V8M2 5H8"/></svg>Artwork</a>
+<a id="essays" href="#/essay/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q17 18 12 21Q7 18 3 20ZM12 6V21M6 9L9 10M6 13L9 14M15 10L18 9M15 14L18 13"/></svg>Essay</a>
+<a href="https://usagi.network/stream/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7Q2 12 7 17M17 7Q22 12 17 17M4 4Q-3 12 4 20M20 4Q27 12 20 20M10 9V15L15 12Z"/></svg>Stream</a>
+<a href="https://usagi.network/about/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9ZM12 9L15 12L12 15L9 12Z"/></svg>About</a>
+</nav>
+
+<div class="invitation"><button id="enter">✧　円窓を奏でる</button><span>ドラッグで手回し</span><button id="libraryPlay" hidden>Ⅱ　休止</button></div>
+</article>
+<article id="instrument" hidden>
+<header><span>USAGI<span class="star">✦</span>NETWORK</span><i></i><button id="return" title="書庫に戻る（Esc）">← 書庫へ</button></header>
+<h1>星を綴る機械</h1>
+<div class="caption">The Celestial Music Box</div>
+<div class="mechanisms" role="group" aria-label="機構"><button id="gears">歯車</button><span>✧</span><button id="stars">多重連星</button></div>
+<div class="transport">
+<button id="play" disabled>起動中…</button>
+<button id="home" title="最初に戻す" aria-label="最初に戻す">↤</button>
+<div class="volume"><button type="button" id="mute" aria-label="消音">♫</button><input id="volume" type="range" min="0" max="100" value="42" aria-label="音量"></div>
+</div>
+<div class="keeping"><button id="capture" class="inscribe" title="演奏し終えた直近8小節を手稿に残す">✎ 直前8小節を残す</button><button id="background" type="button" role="switch" aria-checked="false" title="書庫や別のタブに移っても演奏を続ける" aria-description="書庫に戻っても、別のタブに移っても演奏を続けます">書庫でも演奏を続ける<span aria-hidden="true"></span></button></div>
+<div class="strip"><button id="low" aria-pressed="true" title="低音の入切">公転</button><div id="bass"></div></div>
+<div class="strip"><button id="high" aria-pressed="true" title="高音の入切">自転</button><div id="treble"></div></div>
+<div id="gearing"><div class="spec"><span>歯車を交換</span><b id="teeth"></b></div>
+<div id="variants"></div>
+<label class="line">ペンの位置<input id="radius" type="range" min="10" max="100"><output id="ecc"></output></label>
+</div>
+<div id="stellar" hidden>
+ <div class="spec"><span id="measure"></span><b id="chord"></b></div>
+ <div id="systems" role="group" aria-label="初期配置">
+ <button>三重星</button><button>四重星</button><button>正三角形</button>
+ </div>
+ <label class="line">初速度<input id="velocity" type="range" min="80" max="105" value="94"><output id="factor">94 %</output></label>
+ <label class="line">聴取角<input id="angle" type="range" min="0" max="355" step="5" value="0"><output id="degrees">0°</output></label>
+</div>
+<label class="line">テンポ<input id="tempo" type="range" min="40" max="144"><output id="bpm"></output></label>
+<div class="bottom">
+<select id="style" aria-label="多重連星の作曲法" hidden><option>軌道直写</option><option>和声 · T–S–D–T</option><option>古典 · カノン進行</option></select>
+<select id="scale" aria-label="歯車の奏法"><option>短調五音</option><option>長調五音</option><option>都節音階</option><option>夜想曲 · 五音</option><option>書庫の小夜曲</option></select>
+<button id="open" disabled>手稿を開く <span>↗</span></button>
+</div>
+<p id="sessionError" role="status" hidden></p>
+<div id="captureNote" role="status" hidden></div>
+<p id="hint" role="status">円窓をドラッグして手回し。逆回転もできる。</p>
+</article>
+</section></main>
+<dialog id="reader" aria-label="随筆">
+<div class="readingBar">
+<button id="shelf">← 書庫へ</button><button id="otherShelf"></button>
+<div id="bookmark" hidden>
+<button id="ribbon" aria-expanded="false" aria-controls="markMenu"><span aria-hidden="true">✦</span><b>栞</b></button>
+<div id="markMenu" hidden>
+<div class="savedPlace"><small id="markProgress"></small><strong id="markChapter"></strong><p id="markExcerpt"></p></div>
+<button id="findMark">栞から読む</button>
+<button id="firstPage">最初から読む</button>
+<button id="placeMark">ここに栞を移す</button>
+<button id="removeMark">栞を外す</button>
+<button id="undoInMenu" hidden>元に戻す</button>
+</div>
+<div id="markFeedback" hidden><span id="markNotice" role="status"></span><button id="undoMark" hidden>元に戻す</button><button id="markDismiss" aria-label="通知を閉じる">×</button></div>
+</div>
+<div id="narrator" hidden>
+<button id="listen" aria-controls="voiceDesk" aria-expanded="false">朗読<span id="voiceMode"></span></button>
+<div id="voiceDesk" hidden>
+<strong>司書の朗読</strong>
+<div id="voiceState" role="status"></div>
+<div class="voiceActions"><button id="fromMark">栞から</button><button id="fromHere">現在位置から</button><button id="fromStart">冒頭から</button></div>
+<div class="voiceTransport"><button id="holdVoice">一時停止</button><button id="endVoice">終了</button></div>
+<label>声<select id="speaker"></select></label>
+<label>速さ<select id="pace"><option>0.8</option><option>0.9</option><option selected>1</option><option>1.1</option><option>1.25</option><option>1.5</option><option>2</option></select> 倍</label>
+<small>この端末の音声を使います。朗読中は音楽が少し小さくなります。</small>
+</div>
+</div><i aria-hidden="true">✧</i>
+<div id="readingSound" hidden><button id="readingCapture" aria-label="直前8小節を手稿に残す" title="直前8小節を手稿に残す">✎</button><button id="readingPlay">Ⅱ　休止</button><input type="range" id="readingVolume" aria-label="演奏の音量" min="0" max="100"></div>
+<div id="trackBar" hidden>
+<button id="previousTrack" aria-label="前の曲">❮</button>
+<strong id="songTitle" aria-live="polite"></strong>
+<button id="nextTrack" aria-label="次の曲">❯</button>
+<span id="songTime"></span><input id="songSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="曲の再生位置"><span id="songDuration"></span>
+</div>
+<div id="readerNote" role="status" hidden></div><div id="homeError" role="status" hidden></div>
+<div id="playbackError" role="status" hidden></div>
+<div id="musicError" role="alert" hidden></div>
+</div>
+<div id="pages"></div>
+</dialog>
+<dialog id="folio"><button id="close" aria-label="閉じる">×</button>
+<nav id="leafTabs" aria-label="星の手稿"><button id="liveTab" aria-pressed="true">現在の譜面</button><button id="archiveTab" aria-pressed="false">残した手稿</button><button id="arrangeTab" aria-pressed="false">曲を編む</button></nav>
+<div id="arrangement" class="spread" hidden>
+<div><header>USAGI.NETWORK <i></i> Op. 03</header>
+<h2>曲を編む</h2>
+<div id="albumTools">
+<button id="freshSong">新しい曲</button>
+<details id="pressings"><summary>保存した曲</summary><div id="catalog"></div></details></div>
+<div id="replaceSong" hidden><p></p><button id="cancelSong">戻る</button>　<button id="confirmSong">続ける</button></div>
+<ol id="sequence" aria-label="曲順"></ol>
+<button id="chooseLeaf">＋　手稿を選ぶ</button></div>
+<div><h3 id="songSummary">手稿を並べて一曲に</h3>
+<p id="songGuide">「残した手稿」でフレーズを選び、「曲に加える」を押してください。同じ手稿を何度でも使えます。</p>
+<div id="arranged" hidden>
+<form id="pressRecord"><label for="recordName">曲名</label><input id="recordName" type="text" maxlength="80" placeholder="無題" required autocomplete="off"><button type="submit">レコードに保存</button></form><p id="pressNote" role="status"></p>
+<svg id="songRoll" viewBox="0 0 360 110" role="img" aria-label="曲全体の音符"></svg>
+<button id="hearSong">▶　曲を聴く</button>
+<div class="actions"><button id="songMidi">MIDI 保存</button><button id="songWav">WAV 保存</button></div>
+<button class="termsLink" aria-controls="terms">音楽の利用条件</button></div>
+<p id="songSave" role="status"></p><p id="songError" role="alert"></p>
+<small>編集中の一曲は自動保存されます。名前を付けて保存したレコードは、書庫の Music で聴けます。</small>
+</div></div>
+<div id="collection" class="spread" hidden>
+<div><header>USAGI.NETWORK <i></i> Op. 02</header><h2>手稿綴り</h2>
+<div id="leafList" aria-label="保存した手稿"></div></div>
+<div><p id="leafStatus" role="status"></p>
+<div id="leafPage" hidden><h3 id="leafTitle"></h3><p id="leafInfo"></p>
+<svg id="leafRoll" viewBox="0 0 360 110" role="img" aria-label="保存した音符"></svg>
+<div class="leafTools"><button id="hearLeaf">▶　聴き返す</button><button id="appendLeaf">＋ 曲に加える</button></div>
+<div id="appendStatus" role="status"></div>
+<div class="actions"><button id="leafMidi">MIDI 保存</button><button id="leafWav">WAV 保存</button></div>
+<button class="termsLink" aria-controls="terms">音楽の利用条件</button><button id="eraseLeaf">この手稿を削除</button><div id="confirmErase" hidden>削除しますか？ <button id="keepLeaf">残す</button>　<button id="deleteLeaf">削除</button></div>
+</div><small>このブラウザーの書庫に保存。サイトデータの消去で失われます。</small></div></div>
+<div id="currentPage" class="spread"><div>
+<header>USAGI.NETWORK <i></i> Op. 01</header>
+<h2>星の手稿</h2><div id="drawing"></div>
+<div id="take" hidden><h3>直前の手回し <small id="length"></small></h3><div class="actions"><button id="replay">▶ 聴き返す</button><button id="takeMidi">手演奏 MIDI</button></div></div><p id="formula"></p><button id="folioCapture" class="inscribe">✎　直前8小節を残す</button><p id="folioNote" role="status" hidden></p>
+</div><div>
+<h3 id="method">二声のからくり</h3><p id="explain"></p>
+<svg id="roll" viewBox="0 0 360 110" role="img" aria-label="一周期分の音符。上が自転、下が公転"></svg>
+<div class="scoreKey"><b id="scorePosition"></b><span>淡い音符はこれから</span></div><p id="rules">二つの軸がそれぞれ ¼ 回転するたびに、ペン先の横位置を低音に、高さを高音に写す。声部名を押すと片方ずつ聴ける。</p>
+<div class="actions"><button id="svg">図を SVG 保存</button><button id="midi">譜面を MIDI 保存</button><button id="wav">譜面を WAV 保存</button><button id="link">設定をコピー</button></div>
+<button class="termsLink" aria-controls="terms">音楽の利用条件</button>
+<p id="status" role="status"></p><small id="pid"></small>
+</div></div><footer id="colophon">
+<p>✦　円窓の音楽は商用利用・改変・再配布ができます。クレジットは任意です。<br>共通の生成素材を独占登録することはできません。</p>
+<details id="terms"><summary>音楽の利用条件を読む</summary>
+<div id="termsBody"><p id="termsVersion"></p></div>
+<button id="termsFile">利用条件を保存　TXT</button>
+<p>MIDI・WAV には英語の利用条件を記録します。編集や変換で消えることがあるので、必要に応じてこの文書も保存してください。</p>
+<button id="termsReturn">↑　手稿に戻る</button></details></footer></dialog>
+<dialog id="consoleRoom" aria-label="UN/Linux tty2">
+<div class="tube">
+<div class="switchboard"><strong>✦　USAGI.NETWORK</strong><span>UN/Linux</span><button id="spoken" hidden aria-pressed="false" title="端末の文字を支援ソフトに渡します。音声の再生にはスクリーンリーダーが必要です">スクリーンリーダー</button><button id="backDisplay">← 戻る <kbd>F2</kbd></button></div>
+<div id="glass" tabindex="0" aria-label="端末の出力">
+<div class="bootline">UN/Linux　·　atrium　·　tty2</div>
+<div id="welcome"><svg id="seal" viewBox="-120 -120 240 240" aria-hidden="true"></svg>
+<div>atrium login: <strong id="identity"></strong></div>
+<button id="signIn" type="button">ログイン　↵</button>
+<div id="identityNote"></div><div class="lifetime">「戻る」で端末を開いたまま元の画面へ。</div>
+</div>
+<div id="terminal" hidden inert></div>
+<div id="screenNotice" role="status" hidden></div><div id="diskNote" role="status" hidden></div><div id="ttyFault" role="status"></div>
+</div>
+<div id="proofNote" hidden><span role="status"></span><button aria-label="校正の通知を閉じる">×</button></div>
+<div class="consoleKeys"><span>tty2</span><button data-key="Tab">Tab</button><button data-key="ArrowUp" aria-label="前の命令">↑</button><button data-key="ArrowDown" aria-label="次の命令">↓</button><button data-key="escape">Esc</button><button data-key="interrupt">^C</button><button data-key="enter" aria-label="改行">↵</button><button id="logOut">ログアウト</button></div>
+</div>
+</dialog>
+<dialog id="bindDesk" aria-labelledby="bindingTitle">
+<header>ATRIUM　 ✦　 私家版</header>
+<h2 id="bindingTitle">司書の製本机</h2>
+<label>書名<input id="boundTitle" maxlength="64" autocomplete="off"></label>
+<div id="bindPreview" tabindex="0" aria-label="本文の確認"></div>
+<p id="bindInfo"></p>
+<div role="status" id="bindResult"></div>
+<div class="bindActions"><button id="declineBind" autofocus>端末に戻る</button><button id="acceptBind">製本して書棚へ</button></div>
+</dialog>
+<script>const $=s=>document.querySelector(s)</script>
+<script src="clock.js"></script><script src="license.js"></script><script src="sound.js"></script><script src="folio.js"></script><script src="orbit.js"></script><script src="reader.js"></script><script src="music.js"></script><script src="pulses.js"></script><script src="gramophone.js"></script><script src="bookmark.js"></script><script src="books.js"></script><script src="leaves.js"></script><script src="arrange.js"></script><script src="session.js"></script><script src="narration.js"></script><script src="play.js"></script><script src="binder.js"></script><script src="tty.js"></script>
+</body></html>

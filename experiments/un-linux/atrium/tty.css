@@ -1,0 +1,86 @@
+#ttySwitch{position:absolute;right:1.6%;bottom:3%;display:flex;align-items:center;gap:.6em;padding:0 1em;min-height:40px;background:#080b21db;border:1px solid #e7c79180;border-radius:2em;box-shadow:0 3px 18px #09062788;color:#fff0ce;font:14px Consolas,monospace}
+#ttySwitch span{color:var(--gold);font-weight:bold}
+#ttySwitch:hover{background:#302048;border-color:var(--gold)}
+section:has(#library[hidden]) #ttySwitch{display:none}
+@container(max-width:1040px){#ttySwitch{inset:10px 10px auto auto;min-height:38px;font-size:13px}}
+#consoleRoom{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:none;border-radius:0;background:radial-gradient(ellipse at 80% -30%,#251b40,transparent 62%),#080b18;color:#e4e4f3;font:clamp(15px,1.25vw,20px)/1.65 Consolas,"Yu Gothic UI",monospace;color-scheme:dark;overscroll-behavior:contain}
+#consoleRoom::backdrop{background:#080b18;backdrop-filter:none}
+.tube{height:100%;max-width:1480px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:0 clamp(16px,5vw,84px)}
+.switchboard,.consoleKeys{display:flex;gap:1.25em;align-items:center;min-height:60px;color:#baafd8;font:14px Consolas,monospace}
+.switchboard{border-bottom:1px solid #ceb1ff38}
+.switchboard strong{font:600 15px Georgia,serif;letter-spacing:.11em;color:var(--gold)}
+.switchboard #ttyState:empty,.switchboard #ttyState:not(:empty)+span{display:none}
+.switchboard #ttyState:not(:empty){display:inline-block;color:var(--gold);font:14px "Yu Gothic UI",sans-serif;white-space:nowrap}
+.switchboard:has(#spoken:not([hidden])) #ttyState{color:#a1eddd}
+@media(max-width:620px){
+ .switchboard:has(#ttyState:not(:empty)) strong{display:none}
+}
+#consoleRoom button{min-height:42px;padding:0 .65em;border-radius:4px;color:#e2d7f7}
+#consoleRoom button:hover:enabled{background:#b9a1ef23;color:var(--gold)}
+#consoleRoom button:disabled{opacity:.5;cursor:default}
+#spoken{margin-left:auto;font:12px system-ui}
+#consoleRoom #spoken[aria-pressed=true]{color:var(--gold);text-decoration:underline}
+#spoken:not([hidden])+#backDisplay{margin-left:.5em}
+@media(max-width:490px){.switchboard:has(#spoken:not([hidden])) strong{font-size:0}.switchboard:has(#spoken:not([hidden])) strong:before{content:"✦";font-size:16px}}
+#backDisplay,#logOut{margin-left:auto}
+@media(pointer:coarse),(max-width:600px){#backDisplay kbd{display:none}}
+#backDisplay kbd{color:var(--gold);margin-left:.25em;font:inherit}
+#glass{overflow:auto;scrollbar-width:thin;scrollbar-color:#554366 transparent;padding:clamp(1.1em,5vh,3em) .2em 2em;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.bootline{color:#bfb3dc;margin-bottom:1.25em}
+#identity{color:#a1eddd;font-weight:400}
+#consoleRoom #signIn{margin:1.2em 0 1em;border:1px solid #f1c7899c;border-radius:2px;padding:.35em 1.25em;color:var(--gold);font:15px system-ui}
+#identityNote{max-width:36em;font:14px/1.85 system-ui;color:#b9b0cc}
+#glass:has(#terminal:not([hidden])){overflow:hidden;padding:.6em 0;min-height:0}
+#terminal{height:100%;width:100%;overflow:hidden}
+#terminal .xterm{height:100%}
+#terminal .xterm-helper-textarea{font-size:16px}
+.lifetime{margin-top:.45em;color:#b9b0cc;font:14px/1.85 system-ui;max-width:36em}
+#glass{position:relative}
+#screenNotice:not([hidden]),#diskNote:not([hidden]){position:absolute;right:.5em;bottom:.6em;max-width:95%;padding:.4em .7em;background:#201a38;color:var(--gold);font:14px/1.5 system-ui;pointer-events:none}
+#ttyFault{color:#ffb6b2}
+.consoleKeys{border-top:1px solid #ceb1ff38;gap:.4em;padding-bottom:env(safe-area-inset-bottom)}
+.consoleKeys span{color:var(--gold);margin-right:1em}
+@media(max-width:620px){
+ .switchboard span{display:none}
+ .switchboard strong{font-size:12px}
+ .switchboard,.consoleKeys{gap:.12em;font-size:13px;min-height:50px}
+ .consoleKeys span{margin-right:.25em}
+ #consoleRoom button{padding:0 .42em}
+ #consoleRoom{font-size:16px}
+ .consoleKeys span{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #consoleRoom[open] .tube{animation:syncDisplay .2s ease-out}
+ @keyframes syncDisplay{0%{opacity:.55;transform:scaleY(.99)}55%{opacity:.8}}
+}
+#glass{white-space:normal}
+.tube{grid-template-columns:minmax(0,1fr)}
+#welcome{position:relative;padding-top:2em;min-height:40vh}
+#seal{display:block;width:min(25vw,310px);position:absolute;right:6%;top:0;color:#edd39d;filter:drop-shadow(0 0 12px #d6ae805c)}
+#deskStar{position:absolute;left:70.5%;top:84%;width:5%;aspect-ratio:1;color:#fffde0;font-size:3.2cqw;line-height:1;text-shadow:0 0 .2em white,0 0 .4em #ffbf4a,0 0 .85em #ffd972}
+section:has(#library[hidden]) #deskStar{display:none}
+@media(max-width:880px){
+ #seal{position:static;margin:0 auto 2em;width:min(44vw,26vh)}
+ #welcome{padding-top:1em}
+}
+@media(max-height:500px){#seal{display:none}}
+@container(max-width:1040px){#deskStar{font-size:6cqw;min-width:44px;top:76%}}
+@media(prefers-reduced-motion:no-preference){
+ #deskStar{animation:starArrives 2.7s infinite alternate ease-in-out}
+ @keyframes starArrives{from{opacity:.7;filter:brightness(.95)}to{opacity:1;filter:brightness(1.65)}}
+}
+#bindDesk{width:min(540px,93vw);color-scheme:light}
+#bindDesk h2{font-size:clamp(24px,6vw,32px);margin:.6em auto}
+#bindDesk label{display:flex;gap:1em;align-items:center;color:#68422a}
+#boundTitle{min-width:0;flex:1;font:600 18px/2 "Yu Mincho",serif;color:#463049;border:0;border-bottom:1px solid #ab814c;background:none}
+#bindPreview{margin-top:18px;padding:.9em;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:36dvh;font:16px/1.85 "Yu Mincho",serif;background:#fffaf0;border:1px solid #ad844766}
+#bindInfo,#bindResult{font:14px/1.65 system-ui}
+#bindResult{color:#832e24}
+.bindActions{display:flex;gap:.7em;justify-content:flex-end;margin-top:1.3em}
+.bindActions button{padding:.68em .9em;border:1px solid #714a59;border-radius:2em;font:14px system-ui}
+#acceptBind{color:#fff1d7;background:#513255}
+#acceptBind:disabled{opacity:.55;cursor:default}
+#bindDesk :focus-visible{outline-color:#745472}
+
+#proofNote:not([hidden]){display:flex;align-items:center;justify-content:space-between;color:var(--gold);border-top:1px solid var(--border);font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#proofNote button{min-width:44px;min-height:44px}

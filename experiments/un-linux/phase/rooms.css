@@ -1,0 +1,233 @@
+main.rooms,#plain{margin:0;width:100%;max-width:none;outline:none}
+#plain>header{padding:16px 5%}
+#plain a{color:inherit}
+body:not(.direct) #plain{display:none}
+.wing,.wing *{box-sizing:border-box}
+.wing{--gold:#ffda93;--mist:#cec9de;--rule:#ceaa6b55;color:#fff3de;background:radial-gradient(ellipse at 70% 14%,#282041,transparent 60%),#08091d;font:16px/1.75 "Segoe UI","Yu Gothic UI",sans-serif;min-height:100vh;overflow-wrap:anywhere}
+.wing :is(section,article,header,aside,footer){display:block;position:static;inset:auto;aspect-ratio:auto;overflow:visible;max-width:none;width:auto;height:auto;margin:0;padding:0;border:0;animation:none;transform:none;background:none;font:inherit}
+.wing img{display:block;position:static;max-width:100%;width:100%;height:auto}
+.wing :is(h1,h2,h3,p){letter-spacing:normal;text-shadow:none;margin:0;line-height:1.6}
+.wing [hidden]{display:none!important}
+.wing :is(button,a){cursor:pointer;text-decoration:none;color:var(--gold);text-underline-offset:5px}
+.wing :is(button,a):hover{color:#fffbeb;text-decoration:underline}
+.wing :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wing button{height:auto;min-height:42px;width:auto;padding:6px 14px;font:15px/1.4 "Yu Gothic UI",sans-serif;border:1px solid var(--rule);background:#09092180}
+.wing .crossing,.wing .rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;border-bottom:1px solid var(--rule)}
+.wing .crossing{background:#0d0c20}
+.wing .crossing a,.wing .rail a{padding:12px clamp(12px,3vw,48px);font:16px/1.25 Georgia,"Yu Mincho",serif;color:var(--mist);position:relative}
+.crossing a+a:before,.rail a+a:before{content:'';position:absolute;left:0;top:33%;height:34%;border-left:1px solid var(--rule)}
+.wing .crossing a[aria-current]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+.vista{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;height:27vw;border-bottom:1px solid #a38252;background:#09091d}
+.vista:before,.vista:after{content:'';position:absolute;inset:50% 0 auto;transform:translateY(-50%);width:100%;aspect-ratio:3/1;z-index:-2;background:url(/rooms.webp) center top/100% 300%}
+.stream .vista:before{background-position:center center}
+.about .vista:before{background-position:center bottom}
+.vista:after{background:linear-gradient(90deg,#07091eb3,#07091e66 40%,transparent 69%);z-index:-1}
+.vista>div{margin-left:max(5vw,(100vw - 1280px)/2);text-shadow:0 2px 8px #07071e}
+.vista small,.wing .urts__sub,.wing .sec,.wing .urts__meta{color:var(--gold);font:13px/1.55 Georgia,'Yu Mincho',serif;letter-spacing:.14em}
+.wing .vista h1{font:normal clamp(55px,8vw,156px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.07em 0 .15em}
+.vista p{font:clamp(14px,1.3vw,20px)/1.6 'Yu Mincho',serif}
+.collection{max-width:1360px;padding:0 5vw 80px;margin:auto}
+.collection section{scroll-margin-top:76px}
+.wing .rail{padding:10px 0}
+.wing .rail a{color:var(--gold)}
+.wing h2{display:flex;align-items:center;gap:.65em;padding:32px 0 18px;font:clamp(25px,3vw,42px)/1.22 Georgia,'Yu Mincho',serif;letter-spacing:-.025em}
+.wing h2:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,var(--rule),transparent)}
+.wing h2 small{font:15px Georgia;color:var(--gold)}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,42px)}
+.exhibit{display:block;text-align:center;line-height:1.4}
+.wing .exhibit img,.wing .urts__portrait img{aspect-ratio:1;object-fit:contain;background:#141227;border:1px solid #dbb67e;padding:7px;box-shadow:inset 0 0 0 3px #19132a,inset 0 0 0 4px #966e43,0 11px 25px #030417b0}
+.exhibit span{display:block;font:17px/1.45 Georgia,serif;margin-top:16px}
+.wing i{color:#c8b897;font:italic 14px Georgia;margin-right:6px}
+.wing .credit{margin:22px 0;color:var(--mist);font-size:14px}
+.wing .inspection{max-width:none;width:min(96vw,1250px);max-height:95dvh;padding:0;background:#090a1c;border:1px solid var(--rule);color:inherit}
+.inspection::backdrop{background:#02031ae6}
+.wing .inspection .rail{gap:10px;padding:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto}
+.inspection strong{font:18px/1.45 Georgia;text-align:center;font-variant-numeric:tabular-nums}
+.wing .inspection button{min-width:44px;min-height:44px}
+.inspection .mount{height:min(94vw,calc(95dvh - 80px));overflow:auto;overscroll-behavior:contain}
+.inspection .mount:focus-visible{outline:1px solid var(--gold);outline-offset:-2px}
+.inspection:not(.large) .mount{touch-action:pan-y pinch-zoom}
+.inspection .mount img{width:auto;margin-inline:auto;height:100%;object-fit:contain;cursor:zoom-in;pointer-events:auto;user-select:none}
+.inspection.large .mount img{width:max(145%,1200px);max-width:none;height:auto;cursor:zoom-out}
+.inspection .mount p:not(:empty){padding:50px;text-align:center}
+.stream .collection{max-width:1220px}
+.wing input{color:#fff4db;background:#080a22;padding:10px 14px;border:1px solid var(--rule);border-radius:4px;width:min(100%,290px);margin-left:auto;font:16px 'Yu Gothic UI',sans-serif}
+.wing input::placeholder{color:var(--mist)}
+.wing .dossier{padding:0 0 30px}
+.wing .urts__head,.wing .urts__foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.wing .urts__h{padding:0 0 6px;font-size:clamp(24px,3vw,36px)}
+.urts__meta,.urts__foot .tags{display:flex;flex-wrap:wrap;gap:15px}
+.wing .profileLine{margin-top:20px;line-height:1.8;text-wrap:pretty;color:var(--gold)}
+.wing .urts__grid{display:grid;grid-template-columns:36% 1fr;gap:5%;padding:38px 0}
+.wing .urts__body{color:#f4e7d5}
+.wing .sec{font-size:16px;margin-bottom:12px}
+.wing .kv{margin:0 0 30px}
+.wing .kv div{display:grid;grid-template-columns:26% 1fr;gap:14px;border-bottom:1px solid var(--rule);padding:8px 0}
+.wing dt,.wing .urts__foot{color:var(--mist)}
+.wing dd{margin:0}
+.wing .dossier-motto{display:block;font:italic 20px/1.55 Georgia;color:var(--gold);margin:20px 12px}
+.wing .urts__body p{margin-bottom:28px}
+.wing .notes{padding-left:20px}
+.notes li::marker{color:var(--gold)}
+.wing .folios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.wing .folios a{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:900px){
+ .wing .vista{height:33vw}
+ .wing .stream .rail{gap:10px}
+ .wing input{margin:8px auto}
+ .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wing .urts__grid{grid-template-columns:1fr;gap:20px}
+ .wing .urts__portrait{display:flex;align-items:center}
+ .wing .urts__portrait img{width:42%}
+ .wing .dossier-motto{font-size:clamp(15px,3vw,22px)}
+ .wing .folios{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .wing .vista{height:clamp(174px,42vw,258px)}
+ .vista:before,.vista:after{inset:50% 0 auto auto;width:max(132vw,537px)}
+ .vista:after{background:linear-gradient(90deg,#07091eff 20%,#08091cd4 45%,transparent 76%)}
+ .vista p{max-width:52%;font-size:13px}
+ .vista small{letter-spacing:.025em;font-size:11px}
+ .wing .vista h1{font-size:clamp(39px,11vw,58px)}
+ .wing .rail a{font-size:14px;padding-inline:10px}
+ .wing h2{font-size:23px}
+ .wing .kv div{grid-template-columns:1fr;gap:0}
+ .wing .inspection .rail{gap:6px;grid-template-columns:repeat(4,auto)}
+ .inspection strong{grid-area:1/1/2/-1}
+ .wing .inspection button{padding:5px 10px}
+ .wing .inspection .mount{height:min(96vw,calc(95dvh - 110px))}
+ .exhibit span{font-size:15px}
+}
+
+/* Display works at their native proportions. */
+.wing .vista:has(.advance){height:clamp(390px,38vw,690px);background:#09091c}
+.vista:has(.advance):before{width:120%;inset:50% auto auto 0}
+.vista:has(.advance):after{width:100%;height:100%;background:linear-gradient(90deg,#08091ef5 0%,#0c0923bc 32%,transparent 71%),linear-gradient(0deg,#0a091b80,transparent 26%)}
+.vista:has(.advance)>div{width:38%;margin-left:8%;z-index:1}
+.wing .vista:has(.advance) h1{font-size:clamp(55px,7vw,136px);margin:.13em 0 .28em}
+.vista:has(.advance) p{max-width:100%;font:normal clamp(20px,2.1vw,42px)/1.4 Georgia,"Yu Mincho",serif;color:#fff7e7;text-wrap:balance}
+.advance{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:1.5em}
+.wing .advance button{min-width:42px;border:1px solid #efc78680;border-radius:50%;background:#0b0b23af;padding:0}
+.wing .advance .inspectAction{border:0;border-radius:0;color:var(--gold);font:16px "Yu Mincho",serif;background:none;padding-inline:12px}
+.advance output{white-space:nowrap;font:16px Georgia;letter-spacing:.06em}
+.wing .easel,.wing .projection{position:absolute;display:block;top:50%;transform:translateY(-50%);background:#0f0c1b;padding:8px;border:1px solid #e8c485;box-shadow:0 0 0 3px #392536,0 0 0 4px #c69357,0 0 0 8px #321e21,0 0 0 9px #ba894e,0 16px 33px 12px #050315b8}
+.wing .easel{right:12%;height:88%;aspect-ratio:1;cursor:zoom-in}
+.wing .easel img,.wing .projection img{height:100%;object-fit:contain}
+.wing .easel:hover,.wing .projection:hover{outline:2px solid #fff2bc;outline-offset:5px}
+.wing .exhibit{cursor:zoom-in}
+.wing .exhibit.onStage img{outline:1px solid var(--gold);outline-offset:4px}
+.wing .exhibit:hover img{box-shadow:0 0 26px #ffc07550}
+#motion-refs .wall{gap:clamp(12px,1.6vw,24px)}
+#motion-refs .exhibit img{border:0;padding:0;box-shadow:none}
+.stream .vista:has(.advance){height:clamp(360px,33vw,640px)}
+.stream .vista:has(.advance):before{width:100%;background-position:center}
+.stream .vista:has(.advance):after{background:linear-gradient(90deg,#08081922 25%,#09061ca8 53%,#10061e55 85%),linear-gradient(0deg,#0a071bef,transparent 65%)}
+.stream .vista:has(.advance)>div{width:40%;margin:0 0 0 55%;align-self:end;padding-bottom:3vw}
+.stream .vista:has(.advance) h1{font-size:clamp(44px,4.8vw,94px);margin:.08em 0 .2em}
+.stream .vista:has(.advance) p{font:clamp(17px,1.45vw,28px)/1.5 "Yu Mincho",serif;min-height:3em;overflow-wrap:anywhere}
+.stream .advance{margin-top:.75em}
+.wing .projection{left:6%;width:45%;aspect-ratio:16/9;padding:0;border:1px solid #efd6ab;box-shadow:0 0 0 5px #100e20,0 0 0 6px #a5794f,0 0 60px #ffb65460}
+.projection:after{content:'▶';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:#05051bbd;border:1px solid #fff0bc;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;color:#fff2c9}
+.stream .collection{position:relative}
+.channels{display:flex;gap:24px;justify-content:end;padding-top:14px;font-size:15px}
+.stream .collection>output{display:block;min-height:1.5em;margin-top:-1.6em;color:var(--gold);pointer-events:none;max-width:50%;font-size:15px}
+.stream h2{padding-top:15px}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;padding-bottom:25px}
+.wing .film time{display:block;color:var(--mist);font:14px Georgia;margin:14px 0 7px}
+.wing .film a{color:#fff1dc;font:16px/1.55 "Yu Gothic UI",sans-serif}
+.wing .film i,.film a span{color:var(--gold)}
+.wing .still{width:100%;position:relative;padding:13px 0;background:#040414;border:0;border-block:1px solid #a07d53;overflow:hidden}
+.wing .still:not([hidden]){display:block}
+.still:before,.still:after{content:'';height:6px;position:absolute;left:4px;right:4px;top:3px;background:repeating-linear-gradient(90deg,#b7a3b685 0 8px,transparent 8px 17px)}
+.still:after{top:auto;bottom:3px}
+.wing .still img{aspect-ratio:16/9;object-fit:contain}
+.still span{position:absolute;bottom:18px;right:6px;padding:3px 9px;color:#ffecbd;background:#080417e0;font:13px/1.6 "Yu Gothic UI",sans-serif}
+.still:hover,.onStage .still{outline:1px solid var(--gold);outline-offset:3px}
+.ledger{border-top:1px solid var(--rule)}
+#vods .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reels>p{grid-column:1/-1}
+@media(max-width:980px){
+ .wing .easel{height:auto;width:42%;right:6%}
+ .vista:has(.advance)>div{width:42%;margin-left:5%}
+ .advance{gap:6px}
+ .wing .advance .inspectAction{font-size:14px;padding-inline:3px}
+ .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:1040px){
+ .stream .vista:has(.advance):after{background:linear-gradient(90deg,transparent 34%,#09061edf 57%,#0b081899)}
+}
+@media(max-width:760px){
+ .wing .vista:has(.advance){height:auto;display:flex;flex-direction:column-reverse;padding:24px 0 20px;gap:24px}
+ .wing .vista:has(.advance):before{width:225%;top:0;left:auto;right:0;transform:none}
+ .wing .vista:has(.advance):after{background:linear-gradient(0deg,#0a091e 0%,#100d29b0 34%,transparent 74%)}
+ .wing .vista:has(.advance)>div{margin:0 auto;width:90%;padding:0;text-align:center}
+ .wing .vista:has(.advance) h1{font-size:34px;margin:.1em 0 .24em}
+ .wing .vista:has(.advance) p{font-size:17px;min-height:0}
+ .wing .easel,.wing .projection{position:relative;transform:none;inset:auto;width:min(78vw,360px);padding:4px}
+ .wing .projection{width:min(90vw,530px);padding:0}
+ .advance{justify-content:center;margin-top:10px}
+ .stream .vista:has(.advance)>div{display:flex;flex-direction:column}
+ .stream .vista .advance{order:-1;margin:0 0 14px}
+ .stream .vista:has(.advance) p{min-height:3em}
+ .advance output{font-size:14px}
+ .wing .advance button{min-width:38px;min-height:38px}
+ #vods .reels{grid-template-columns:1fr;gap:12px}
+ .reels{gap:20px 12px}
+ .wing .film a{font-size:14px}
+ .wing .film time{font-size:13px;margin:9px 0 5px}
+ .still span{font-size:11px;padding:1px 6px}
+ .stream .collection>output{max-width:100%;margin:0;min-height:0}
+ .channels{justify-content:center}
+}
+
+
+.wing .film .showFilm span,.wing .channelScreen{display:inline-flex;align-items:center;min-height:42px;color:var(--gold);font-size:15px}
+.wing .film .showFilm{display:block}
+.wing .film .showFilm span{display:flex;width:fit-content}
+.wing .channelScreen{grid-column:1/-1;width:fit-content;border-bottom:1px solid var(--rule)}
+.wing .profileLang{display:flex;align-items:center;border:1px solid #ba92597d;border-radius:3px;overflow:hidden}
+.wing .profileLang button{font:15px/1.4 Georgia,"Yu Mincho",serif;width:auto;height:auto;min-height:42px;padding:6px 15px;background:none;color:var(--gold);border:0}
+.wing .profileLang [aria-pressed=true]{background:#f7d79f;color:#23172b}
+.wing .profileLang button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+.wing .urts__meta{align-items:center}
+.wing .dossier-motto:has([lang=ja]:not([hidden])){font:17px/1.95 "Yu Mincho",serif;text-wrap:pretty}
+.wing .urts__portrait img{border-radius:50%;object-fit:cover}
+.wing .urts__body [lang=ja]{line-height:1.95;line-break:strict}
+.wing .notes li{margin-bottom:.65em}
+@media(max-width:650px){
+ .wing .urts__portrait{gap:12px}
+ .wing .dossier-motto:has([lang=ja]:not([hidden])){margin:0;font-size:15px;line-height:1.75}
+ .wing .profileLang{flex-basis:100%;border:0}
+ .wing .profileLang button{border:1px solid var(--rule)}
+}
+
+/* Local Lyric MV programme */
+.doubleBill{padding:30px 0 34px;border-bottom:1px solid var(--rule);scroll-margin-top:74px}
+.billTitle{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.billTitle span{font:13px/1.5 Georgia;letter-spacing:.16em;color:var(--gold)}
+.billTitle h2{font:24px "Yu Mincho",serif;order:-1;letter-spacing:.14em}
+.billTitle i{flex:1;text-align:right;color:var(--gold);background:linear-gradient(90deg,var(--rule),#fdd790) left center/calc(100% - 24px) 1px no-repeat}
+.programme{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,66px)}
+.featureFilm:only-child{grid-column:1/-1;width:min(100%,840px);justify-self:center}
+.featureFilm{position:relative;min-width:0}
+.wing .filmTicket{display:block;text-decoration:none}
+.filmGate{display:block;position:relative;isolation:isolate;box-shadow:0 12px 26px #02021299;background:#08061a;padding:12px 0;border-block:1px solid #cfa97999}
+.filmGate:before,.filmGate:after{content:"";position:absolute;inset:3px 3px auto;height:5px;background:repeating-linear-gradient(90deg,#b79e79a8 0 7px,transparent 7px 15px)}
+.filmGate:after{top:auto;bottom:3px}
+.filmGate span{position:absolute;bottom:7%;right:3%;padding:8px 15px;border-radius:25px;background:#0b0924e8;color:#ffe9bb;border:1px solid #fed991aa;font:15px Georgia,"Yu Mincho",serif}
+.filmTicket:is(:hover,:focus-visible) .filmGate span{color:#150f21;background:#ffdf9c}
+.filmCaption{display:grid;grid-template-columns:auto 1fr;column-gap:15px;align-items:center;margin-top:20px}
+.filmCaption i{grid-row:1/3;font:italic 30px Georgia;color:var(--gold);padding-right:13px;border-right:1px solid var(--rule)}
+.filmCaption strong{font:clamp(19px,1.8vw,26px)/1.55 "Yu Mincho",serif;color:#fff1dc;letter-spacing:.07em}
+.filmCaption small{color:var(--mist);font:15px/1.5 Georgia}
+.toRecord{display:inline-flex;align-items:center;min-height:44px;position:absolute;right:0;bottom:0;font:15px "Yu Mincho",serif}
+@media(max-width:1010px){.toRecord{position:static;margin-left:58px}}
+@media(max-width:700px){.programme{grid-template-columns:1fr}.billTitle{gap:10px}.billTitle span{font-size:11px}.billTitle h2{font-size:19px}.filmCaption{margin-top:12px}.toRecord{margin-left:0}}
+
+
+.wing .crossing a{display:flex;align-items:baseline;gap:.65em}
+.wing .crossing small{font:13px/1.45 "Yu Mincho",serif;letter-spacing:.09em;color:inherit}
+@media(max-width:620px){.wing .crossing a{flex:1;flex-direction:column;align-items:center;padding:9px 3px;gap:2px}}
+
+
+a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;padding:12px 8px;font:16px/1.65 'Yu Mincho',serif;text-decoration:underline;text-underline-offset:5px;color:inherit;text-align:center}

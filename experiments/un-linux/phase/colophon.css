@@ -1,0 +1,90 @@
+.imprintHost,#plain:has(.colophonBook){margin:0;max-width:none;width:100%;padding:0;background:radial-gradient(ellipse at 36% 0,#46354b,transparent 45rem),#100e20}
+.colophonBook,.colophonBook *{box-sizing:border-box}
+.colophonBook{--gold:#f2ce90;display:grid;grid-template-columns:38% 62%;align-items:start;max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,62px) 3%;font:17px/2.05 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.025em;overflow-wrap:anywhere}
+.colophonBook .binding{position:sticky;top:84px;margin-top:5px;padding:14px 16px 14px 22px;background:linear-gradient(90deg,#132536,#456176 1%,#101928 4%,transparent 5%,transparent 94%,#0b101f),radial-gradient(ellipse at 50% 21%,#274559,transparent 70%),repeating-linear-gradient(114deg,#ffffff05 0 1px,transparent 1px 4px),#14243a;border-radius:8px 0 0 8px;box-shadow:-4px 5px #0b1421,-6px 9px #957549,-10px 20px 35px #08061199;color:var(--gold)}
+.colophonBook .foil{padding:clamp(20px,3vh,38px) 7%;border:1px solid #ccaa6a99;outline:1px solid #ccaa6a66;outline-offset:-6px;text-align:center}
+.colophonBook .foil>span,.colophonBook .running{display:block;font:12px/1.6 Georgia,serif;letter-spacing:.2em}
+.colophonBook .seal{display:block;margin:1.8vh auto 0;width:80%;max-height:26vh}
+.colophonBook .foil h1{font:normal clamp(27px,2.5vw,41px)/1.4 "Yu Mincho",serif;color:#ffe7b8;letter-spacing:.14em;margin:0;text-align:center;text-shadow:none}
+.colophonBook .foil i{font:italic 22px Georgia,serif;letter-spacing:.09em}
+.colophonBook .foil nav{display:block;margin:3vh auto;text-align:left;width:90%}
+.colophonBook a{color:inherit;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+.colophonBook .foil nav a{display:flex;align-items:center;gap:1em;border-left:0;border-bottom:1px solid #edcf983b;font-size:16px;line-height:1.6;padding:10px 0;text-decoration:none;color:#fff1d8}
+.colophonBook .foil nav span{white-space:nowrap;font:italic 15px Georgia;color:var(--gold)}
+.colophonBook .foil nav a:hover,.colophonBook .foil nav a[aria-current]{background:linear-gradient(90deg,transparent,#ffdc8e20);color:#ffe199}
+.colophonBook .sheets{min-width:0;padding:45px 10% 52px 12%;background:linear-gradient(90deg,#937355 0,#dbc39e 1.5%,#f3dfbd 4%,transparent 10%,transparent 98%,#dfc7a2),radial-gradient(ellipse at 55% 10%,#fff8ea,#faecd5 65%,#efdbbb);color:#342637;border-radius:3px 9px 9px 3px;box-shadow:3px 2px #aa8058,6px 4px #e9d0a8,8px 5px #8b6b50,12px 8px #14243a,18px 22px 48px #08061588}
+.colophonBook .running{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px;border-bottom:3px double #96715180;color:#725339}
+.colophonBook .sheets h2{display:flex;align-items:baseline;gap:.6em;text-align:left;font:normal clamp(23px,2vw,32px)/1.5 "Yu Mincho",serif;letter-spacing:.08em;color:#44283c;margin:3em 0 1.2em;border-top:1px solid #96715180;padding-top:1.5em;scroll-margin:100px}
+.colophonBook .sheets h2:first-of-type{margin-top:1.2em;border:0;padding:0}
+.colophonBook h2 small,.colophonBook .sheets h3{font:normal 22px/1.6 Georgia,"Yu Mincho",serif;color:#79432d}
+.colophonBook .sheets h3{margin:1.8em 0 .45em;text-align:left}
+.colophonBook .sheets p{margin:1.1em 0;color:inherit;text-align:left;font:inherit}
+.colophonBook .sheets .salute{font-size:1.13em;letter-spacing:.05em}
+.colophonBook .sheets .sign{text-align:right;margin-top:2em}
+.colophonBook .sign em{font:italic 24px Georgia}
+.colophonBook .byline,.colophonBook .refs,.colophonBook .sheets details small{font:15px/1.7 Georgia,"Yu Mincho",serif;color:#644c40}
+.colophonBook .refs{padding-left:1.5em}
+.colophonBook .refs li{margin-bottom:.7em}
+.colophonBook .sheets a{color:#754025}
+.colophonBook .sheets a:hover{text-decoration-thickness:2px}
+.colophonBook :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.colophonBook .sheets details{position:static;background:none;width:auto;padding:0;border:0;border-bottom:1px solid #97785075;color:inherit}
+.colophonBook .sheets summary{display:grid;grid-template-columns:20px 1fr;align-items:center;gap:3px 8px;padding:14px 0;font:600 16px/1.45 Georgia,"Yu Mincho",serif;color:#412a28;cursor:pointer;list-style:none}
+.colophonBook .sheets summary:hover{color:#7d4021;background:#915f2410}
+.colophonBook .sheets summary::before{content:'＋';grid-row:1/3;margin:0;color:#764022}
+.colophonBook .sheets details[open] summary::before{content:'−'}
+.colophonBook .sheets summary::after{content:none}
+.colophonBook .sheets summary small{display:block;grid-column:2}
+.colophonBook pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 Consolas,monospace;text-align:left;letter-spacing:normal;padding:1em;background:#5732000a;border-left:2px solid #957857}
+.colophonBook .fin{margin-top:3em;text-align:center;color:#825537}
+@media(max-height:745px) and (min-width:781px){.colophonBook .binding{position:static}}
+@media(max-width:780px){
+ .colophonBook{display:block;padding:16px 12px 30px 9px;font-size:16px;line-height:1.95}
+ .colophonBook .binding{position:static;margin:0;padding:10px;border-radius:7px 7px 0 0}
+ .colophonBook .foil{padding:18px 12px 12px}
+ .colophonBook .seal{height:126px;margin:6px auto 0}
+ .colophonBook .foil>span:last-child{display:none}
+ .colophonBook .foil nav{display:grid;grid-template-columns:1fr 1.34fr;gap:0 4px;width:100%;margin:8px 0 0}
+ .colophonBook .foil nav a{font-size:14px;gap:5px;padding:12px 0}
+ .colophonBook .foil nav span{font-size:12px}
+ .colophonBook .sheets{padding:26px 7%;background:linear-gradient(#d9c2a1,transparent 25px),#fff2dc}
+ .colophonBook .running{font-size:10px}
+ .colophonBook .salute br{display:none}
+}
+@media(max-width:359px){
+ .colophonBook .foil nav{grid-template-columns:1fr 1.35fr}
+ .colophonBook .foil nav span{display:none}
+ .colophonBook .foil nav a{justify-content:center}
+}
+@media print{
+ .colophonBook{display:block;padding:0}
+ .colophonBook .binding,.colophonBook .sheets{position:static;background:white;color:black;box-shadow:none;padding:0}
+ .colophonBook .binding :is(nav,span,i,svg),.colophonBook .fin{display:none}
+ .colophonBook .foil{border:0;outline:0}
+ .colophonBook .foil h1{color:black}
+ .colophonBook .sheets h2,.colophonBook .sheets h3{break-after:avoid}
+}
+
+.colophonBook .sheets code{color:#693f50;font-size:.96em}
+.colophonBook .sheets h2:focus-visible{outline:0;text-decoration:underline;text-decoration-color:#b69665;text-underline-offset:6px}
+.colophonBook .sheets pre{white-space:pre-wrap;word-break:normal}
+.colophonBook .sourcePair{border-top:3px double #97785088}
+.colophonBook .sourcePair a{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:1px solid #97785077;padding:13px 0;text-decoration:none;font:18px/1.55 Georgia,"Yu Mincho",serif}
+.colophonBook .sourcePair a:hover span,.colophonBook .sourcePair a:focus-visible span{text-decoration:underline}
+.colophonBook .sourcePair small{font:14px/1.5 Georgia,serif;margin-left:auto;color:#54423a;white-space:nowrap}
+.colophonBook .sourceIndex{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.colophonBook .sourceIndex a{padding:6px 0}
+@media(min-width:781px){.colophonBook .foil:has(a[href$="#source-kit"]) .seal{max-height:21vh}}
+@media(max-width:470px){.colophonBook .sourcePair a{flex-direction:column}.colophonBook .sourcePair small{margin-left:0}}
+.colophonBook .rightsIndex{display:flex;flex-wrap:wrap;gap:0 1.2em;border-block:1px solid #98745266;padding:8px 0}
+.colophonBook .rightsIndex a{padding:6px 0;font-size:16px}
+.colophonBook .sheets h3[id]{scroll-margin-top:98px}
+.colophonBook .sheets h3[data-anchor],.colophonBook .sheets h3:target{text-decoration:underline #b69665;text-underline-offset:7px}
+.colophonBook .sheets blockquote{font:16px/1.85 Georgia,"Yu Mincho",serif;padding:9px 0 9px 1em;margin:1.4em 0;border-left:2px solid #9d734a;color:#593b31}
+.colophonBook .recordNotes dt{font-size:20px;color:#653724;margin-top:1.5rem}
+.colophonBook .recordNotes dd{margin:3px 0 0;font-size:16px;line-height:1.85}
+.colophonBook .proofTerms{border-block:3px double #a47758;padding:14px 0 2px}
+.colophonBook .proofTerms strong{color:#812e22}
+@media(min-width:781px){.colophonBook .foil:has(a[href$="#rights"]) .seal{max-height:17vh}.colophonBook .foil nav{margin:2vh auto}}
+@media(max-width:780px){.colophonBook .foil nav{grid-template-columns:1fr 1fr}.colophonBook .foil nav a{font-size:14px;letter-spacing:0}}
+@media(max-width:455px){.colophonBook .foil nav span{display:none}.colophonBook .foil nav{grid-template-columns:1.18fr 1fr}}

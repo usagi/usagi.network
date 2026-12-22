@@ -1,0 +1,46 @@
+{
+  "films/hotaru-cover.webp": {
+    "size": 193610,
+    "sha256": "ef8a8491a6617a56c4a4248399bf1e2b4b44ebababea02d91ea9f6baf0120be0"
+  },
+  "films/hotaru.webp": {
+    "size": 125670,
+    "sha256": "c3986b8b6e1e6748b3cf70ba905803da7334dd4fb2a9cba530eaaf9befe51e43"
+  },
+  "films/nanakusa-cover.webp": {
+    "size": 427192,
+    "sha256": "bb87209b5f51beae39e4b84ccf2ac82aed90fd663afbc39ac8fd56485505f2e5"
+  },
+  "films/horizon-of-recognition-cover.webp": {
+    "size": 214882,
+    "sha256": "91a8cd840202c87e9713b4135345474d815912e51ce5f24b0f12bf0d723bf042"
+  },
+  "films/glacial-beat-1-cover.webp": {
+    "size": 210504,
+    "sha256": "b8ccfb36f1b6fdf9b60c7ab2ef6598412e7de3d03a53989e63cda5aae141a571"
+  },
+  "films/frostbound-oath-cover.webp": {
+    "size": 250804,
+    "sha256": "0f3f7dd6bc8b82d63a5ff91eac206ebaa302105068e54093155c62aa1dd40f66"
+  },
+  "films/drifting-with-the-white-hare-cover.webp": {
+    "size": 198920,
+    "sha256": "07c26ba02e9bfd2ea087af67964dda31c45a309b407b46eff5c11d333a9b3791"
+  },
+  "films/singularity-cover.webp": {
+    "size": 288092,
+    "sha256": "6555945ec78608a73d9b540eb3e76f1aa73112d58b5735b156dde89f7c4b7533"
+  },
+  "films/memoria-amecitiae-cover.webp": {
+    "size": 69042,
+    "sha256": "25a5fe40b8a46602d184cc75c1d50d7eb2a969581c9140bfdb116ae593f4c4c6"
+  },
+  "films/fragment-cover.webp": {
+    "size": 221700,
+    "sha256": "666f2443a2589743e0784c196c9c7eff9ae54ffbc42b73b0201ba685dffd5b6f"
+  },
+  "films/calcium-cover.webp": {
+    "size": 76906,
+    "sha256": "15e9643ac4b65a9e6d822bdc660d7081e8f411331be446398ba50af3ef29905a"
+  }
+}

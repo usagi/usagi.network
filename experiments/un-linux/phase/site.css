@@ -1,0 +1,462 @@
+#hall[hidden],body:not(.direct) #document{display:none}
+body.direct{display:block;background:#38222b}
+#document{max-width:52rem;margin:auto;padding:clamp(20px,6vw,80px);background:#fff2db;color:#30222a;line-height:2;font-size:18px;min-height:100vh;overflow-wrap:anywhere}
+#document section,#document img{display:block;position:static;width:auto;max-width:100%;height:auto;aspect-ratio:auto;background:none;overflow:auto}
+#document a{color:#70472a}
+#document .row{display:grid;border-top:1px solid #947155;padding:1rem 0}
+#document .row b{display:none}
+#document .row span,#document .row time{font-size:15px}
+#document pre{overflow:auto}
+#document header{margin-bottom:2em}
+#document h1{font-size:clamp(24px,4vw,38px);line-height:1.5}
+#hall figure img{background-size:cover}
+#readerNote{font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ #instrument:has(#play:disabled) #pid{animation:breathe 1.6s ease-in-out infinite alternate}
+ @keyframes breathe{to{opacity:.6}}
+}
+
+#reader{overflow-anchor:none}
+body.direct #document article{position:static;inset:auto;width:auto;max-width:none;font:inherit;margin:0;animation:none;transform:none;opacity:1}
+body.direct #document :is(h1,h2,p){letter-spacing:normal;text-align:start;text-shadow:none;color:inherit}
+#document p{font:inherit}
+#document article small{font:14px/1.6 system-ui;color:#644528}
+body.direct #document .text{line-height:2}
+body.direct #document .text p{margin:1em 0}
+body.direct #document .text h2{margin:1.6em 0 .6em;font-size:1.35em}
+
+
+#reader.atWorkshop{background:#090b21}
+/* The room covers the entire viewport with an opaque surface. */
+#reader.atWorkshop::backdrop{backdrop-filter:none}
+.shelfNav:not([hidden]){display:flex;justify-content:center;gap:clamp(8px,4vw,64px);background:#100f24;border-bottom:1px solid var(--border);font:clamp(14px,2vw,17px) "Yu Mincho",serif}
+#reader .shelfNav a,#plain .shelfNav a,#document .shelfNav a{color:#e8dff2;text-decoration:none;padding:13px .25em}
+:is(#reader,#plain,#document) .shelfNav a:is([aria-current],:hover){color:#ffda93;box-shadow:inset 0 -2px #ffda93}
+#reader .readingBar{padding-inline:max(4vw,(100vw - 1300px)/2)}
+@media(max-width:600px){.atWorkshop .readingBar{flex-wrap:wrap}}
+
+/* The first view stays centred; the journal starts below its horizon. */
+body{display:block}
+#hall{margin:auto;min-height:100svh;display:grid;align-items:center;grid-template-columns:100%}
+body.direct #journal,body:has(#library[hidden]) #journal{display:none}
+body:has(#directory[open]),#reader:has(~ #directory[open]){overflow:hidden}
+.atlasKey,.wayfinding,.mast{display:flex;align-items:center}
+.atlasKey{gap:.45em;color:var(--gold);white-space:nowrap;min-height:42px;font:15px/1.4 "Yu Mincho",serif;letter-spacing:.08em}
+.atlasKey:hover,.wayfinding a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.wayfinding{justify-content:center;color:#efd5ab;font:clamp(14px,1cqw,20px)/1.5 "Yu Mincho",serif}
+.wayfinding .atlasKey{padding-inline:.7em 1.3em;margin-left:-.7em}
+.wayfinding a{border-left:1px solid var(--border);padding-left:1.3em}
+#library .invitation{margin-top:1cqw}
+#library .by small{font:normal .73em "Yu Mincho",serif;letter-spacing:.08em;color:var(--gold)}
+#library nav a{gap:.55em;letter-spacing:0}
+#library nav a:after{content:none}
+#library nav small{margin-left:auto;white-space:nowrap;font:clamp(12px,.95cqw,20px)/1.5 "Yu Mincho",serif;color:#e4d4bd}
+#library nav a:is(:hover,:focus-visible) small{color:inherit}
+#hall #ttySwitch{inset:clamp(10px,1.5vw,24px) clamp(10px,1.6vw,30px) auto auto}
+@container(max-width:360px){#hall #ttySwitch{padding-inline:.6em;gap:.35em}}
+#hall #ttySwitch:not(:hover,:focus-visible){background:#080b21cc;box-shadow:none;border-color:#f0d29980}
+@container (1040px < width <= 1240px){
+ #library nav{column-gap:1.25cqw;margin-top:1.5cqw}
+ #library nav a{gap:.38em}
+ #library .invitation{margin-top:.5cqw;font-size:12px}
+}
+/* On portrait tablets the title and the index share the space below the window. */
+@container (600px <= width <= 1040px){
+ #hall section:has(#library:not([hidden])) figure{width:145%;margin-left:-45%}
+ #library:not([hidden]){display:grid;width:92%;grid-template-columns:38% 1fr;column-gap:5%;align-content:start;align-items:center;margin-top:-5cqw;font-size:clamp(14px,1.75cqw,17px)}
+ #library .by,#library h1,#library .filigree,#library p,#library .greek{grid-column:1}
+ #library .by{gap:.55em}
+ #library .by span{font-size:.76em;letter-spacing:0;max-width:11em;text-align:right;text-wrap:balance}
+ #library h1{width:92%;margin:.55em auto 0}
+ #library .filigree{margin:.6em 0}
+ #library p{font-size:1em;letter-spacing:.035em}
+ #library .greek{font-size:.96em}
+ #library nav{grid-column:2;grid-row:1/5;margin:0;column-gap:1.6cqw}
+ #library nav a{font-size:1.07em;gap:.45em;min-height:48px}
+ #library nav small{font-size:max(12px,1.5cqw)}
+ #library .wayfinding{grid-column:2;grid-row:5;margin:0}
+ #library .invitation{grid-column:2;grid-row:6;margin-top:4px}
+ #library :is(#returnBook,#returnRoom){grid-column:1;grid-row:6;margin-top:6px}
+}
+@container (600px <= width < 720px){
+ #library .by span{display:none}
+}
+@media (orientation:landscape){
+ @container (840px <= width <= 1040px){
+  #hall section:has(#library:not([hidden])){min-height:61.5cqw;justify-content:center}
+  #hall section:has(#library:not([hidden])) figure{position:absolute;width:123%;margin:0;right:0;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent 47%,#0003 53%,#000 63%)}
+  #library:not([hidden]){display:block;width:39%;margin:3cqw auto 3cqw 3%;font-size:15px}
+  #library h1{width:77%}
+  #library nav{margin-top:.6em}
+  #library .wayfinding{margin-top:.5em}
+  #library :is(#returnBook,#returnRoom){position:absolute;left:110%;bottom:3em;width:95%}
+ }
+}
+@container(width < 600px){
+ #library .by{gap:.6em}
+ #library .by span{letter-spacing:0}
+ #library nav{column-gap:4cqw}
+ #library nav a{font-size:clamp(15px,4.1cqw,19px);gap:.42em}
+ #library nav small{font-size:clamp(12px,3.25cqw,15px)}
+ #library h1{width:min(74%,300px)}
+ #library .filigree{margin:.65em 0}
+}
+@container(max-width:374px){
+ #library .by span{max-width:11em;text-align:right;text-wrap:balance}
+}
+@container (width <= 374px) or (600px <= width < 720px){
+ #library nav a{display:grid;grid-template-columns:auto 1fr;gap:0 .55em;padding:.34em 0}
+ #library nav svg{grid-row:span 2}
+ #library nav small{margin:0}
+}
+#instrument .atlasKey{font:inherit;letter-spacing:0;min-height:0}
+#instrument .atlasKey svg{width:1.35em}
+.readingBar .atlasKey{font-size:inherit}
+#otherShelf{color:#e4dbf4}
+#directory,#journal{--line:#cca76555;--muted:#cfc3db;--paper:#fff0d7;--deep:#09091d;color:var(--paper);background:radial-gradient(ellipse at 22% 18%,#362340 0,transparent 53%),linear-gradient(130deg,#111530,#0c0b21 65%,#1b152f)}
+#directory a,#journal a{text-decoration:none;color:inherit}
+#directory a:hover,#journal a:hover{color:#ffe29b}
+#directory{padding:clamp(18px,3vw,42px);width:min(840px,95vw);max-height:92dvh;border:1px solid #c8a15f;outline:1px solid #9e754899;outline-offset:-7px;box-shadow:0 24px 100px #01000daa;overscroll-behavior:contain}
+#directory::backdrop{background:#040314aa;backdrop-filter:blur(7px)}
+.atlasHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.atlasHead svg{display:none}
+.atlasHead h2{font:normal clamp(22px,3vw,31px) "Yu Mincho",serif;letter-spacing:.15em;margin:0}
+.atlasHead button{min-height:42px;color:var(--gold);font-size:15px}
+.atlasHead button:hover{background:none;color:white}
+.atlasBody{display:grid;grid-template-columns:34% 1fr;gap:6%;align-items:center;margin:24px 0}
+.astrolabe{text-align:center;color:var(--gold);font:12px Georgia;letter-spacing:.18em}
+.astrolabe svg{display:block;margin:0 auto 20px;filter:drop-shadow(0 0 9px #ffc57440)}
+.needle{transform:rotate(var(--bearing))}
+@media(prefers-reduced-motion:no-preference){.needle{transition:transform .25s ease-out}}
+.atlasBody nav{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.atlasBody a{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:13px 4px;border-bottom:1px solid var(--line);font-size:17px}
+.atlasBody a:nth-last-child(-n+2){color:var(--gold)}
+.atlasBody small{color:var(--muted);font:14px Georgia,"Yu Mincho",serif}
+.atlasBody a[aria-current]{background:linear-gradient(90deg,#ffdf8830,transparent);border-color:var(--gold)}
+#directory .atlasBody a:not([aria-current]):is(:focus-visible,:hover){color:white;background:linear-gradient(90deg,#c2b6ff21,transparent)}
+#directory .atlasBody a:not([aria-current]):is(:focus-visible,:hover) span{text-decoration:underline;text-underline-offset:.25em}
+#directory [aria-current] span{color:var(--gold)}
+#directory [aria-current] span:before{content:'✦ ';font-size:.72em}
+.elsewhere{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 1.45em;padding-top:14px;color:#e7d8ec;font:15px Georgia}
+.elsewhere a{padding:12px 0}
+#journal{min-width:0;width:100%;border-top:1px solid #ba9257;position:relative;outline:none}
+#journal:before{content:'✦';position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(45deg);color:var(--gold);background:#171128;border:1px solid #ba9257;padding:6px;font:20px/1 Georgia}
+.journalInner{width:min(89%,1180px);margin:auto;padding:clamp(45px,5vw,80px) 0 24px}
+.mast{gap:4%;margin-bottom:20px}
+#journal small,.dateline{font:14px/1.6 Georgia,"Yu Mincho",serif;letter-spacing:.13em;color:var(--gold)}
+.mast h2{font:normal clamp(32px,3.4vw,58px)/1.4 "Yu Mincho",serif;letter-spacing:.11em;margin:6px 0 0}
+.mast i{flex:1;display:flex;align-items:center;gap:1em;color:var(--gold);font-style:normal}
+.mast i:before,.mast i:after{content:'';height:1px;flex:1;background:var(--line)}
+.postmarks{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;padding:6px 0;margin-bottom:clamp(18px,3vw,40px);border-block:1px solid var(--line)}
+.postmarks span{display:contents}
+.postmarks a{display:flex;gap:9px;align-items:center;min-height:44px;font:16px Georgia,serif;white-space:nowrap}
+.postmarks img{position:static;width:20px;height:20px;object-fit:contain;filter:grayscale(1) brightness(1.55) sepia(.65)}
+.postmarks a:is(:hover,:focus-visible) img{filter:none}
+.dispatches{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:6%;align-items:center}
+.recentRooms{display:grid}
+.dispatch{display:grid;grid-template-columns:23% minmax(0,1fr);align-items:center;gap:5%;padding:19px 4px}
+.dispatch+.dispatch{border-top:1px solid var(--line)}
+.dateline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px .85em}
+.dateline span:before{content:'✦';font-size:.77em;margin-right:1em}
+.dateline em{color:var(--muted);letter-spacing:.03em}
+.imprint{position:relative;aspect-ratio:1.52;background:#0c0a20;outline:1px solid #99795588;outline-offset:3px}
+.imprint img{object-fit:cover}
+.dispatch[href^="/essay/"] .imprint img{object-fit:contain}
+.imprint.filmStill img{height:300%;top:-100%;object-position:77% center}
+.imprint.soundStill img{object-position:75% 55%}
+.imprint{overflow:hidden}
+.dispatch h3{font:normal clamp(18px,1.35vw,24px)/1.55 Georgia,"Yu Mincho",serif;overflow-wrap:anywhere;margin:.26em 0}
+.dispatch h3 span{position:absolute;right:0;top:0;color:var(--gold);font-size:.84em}
+.frontispiece{display:block;padding:10px;border:1px solid var(--line);background:#100d22;box-shadow:0 14px 36px #07051f99}
+.frontispiece img{position:static;height:auto;outline:1px solid #b58b54}
+.frontispiece span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:16px 4px 6px;font:clamp(16px,1.4vw,21px) Georgia}
+.dispatch:is(:hover,:focus-visible) .imprint,.frontispiece:is(:hover,:focus-visible) img{outline-color:var(--gold)}
+#journal .journalFeed{display:flex;align-items:center;justify-content:center;gap:.55em;min-height:46px;width:fit-content;margin:22px auto 0;color:#ffda99;font:16px/1.6 "Yu Mincho",serif}
+#journal .subscription{position:static;margin:0 auto;text-align:center;background:none;border:0;padding:0;color:#ede4f4;max-width:36em;font:15px/1.75 "Yu Mincho",serif}
+#journal .journalFeed{cursor:pointer;list-style:none}
+#journal .journalFeed::after{content:'＋';font-size:16px}
+#journal .subscription[open] .journalFeed::after{content:'−'}
+#journal .subscription div{display:flex;max-width:385px;margin:auto;justify-content:center;gap:6px}
+#journal .feedURL,#journal .feedCopy{height:auto;min-height:44px;box-sizing:border-box;font:15px/1.5 system-ui;min-width:0;border-radius:4px;border:1px solid #af97ae;background:#201a31;color:#fff4e1;padding:10px}
+#journal .feedURL{flex:1;width:0}
+#journal .feedCopy{color:#ffda99;flex:none;width:auto;white-space:nowrap;cursor:pointer}
+@media(max-width:430px){#journal .subscription div{flex-direction:column}#journal .feedURL{width:100%;flex:none}}
+#journal .feedStatus{display:block}
+#journal .feedLink{display:inline-block;padding:12px;color:#ffda99;text-decoration:underline}
+#journal .journalFeed small{font:italic 16px Georgia,serif}
+#journal .journalFeed:hover,#journal .journalFeed:focus-visible{text-decoration:underline;text-underline-offset:5px}
+#journal .colophonKey{display:block;text-align:center;margin:28px auto 0;width:fit-content;padding:10px 16px;color:#ffda99;font:18px/1.8 "Yu Mincho",serif}
+#journal .colophonKey small{display:block;font-size:14px;letter-spacing:.07em;color:#d7c7df}
+#journal .colophonKey:hover{text-decoration:underline;text-underline-offset:4px}
+.up{display:table;margin:20px auto 0;padding:12px;font-size:15px}
+@media(max-width:1040px){
+ #hall{align-items:start}
+ #hall:has(#library:not([hidden])){min-height:0}
+ .wayfinding{margin-block:10px}
+ #library .invitation{margin-top:12px}
+ .postmarks a{font-size:15px}
+ .dispatches{gap:4%}
+ .dispatch{grid-template-columns:min(23%,145px) minmax(0,1fr)}
+ .dateline{letter-spacing:.03em;font-size:13px}
+}
+@media(max-width:880px){
+ .dispatches{display:block}
+ .frontispiece{max-width:460px;margin:24px auto 0}
+ .postmarks{display:grid;justify-content:stretch}
+ .postmarks span{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:4vw}
+}
+@media(max-width:760px){
+ .astrolabe{display:none}
+ .atlasHead svg{display:block;color:var(--gold);margin-right:8px}
+ .atlasHead h2{flex:1;font-size:clamp(17px,5.6vw,23px)}
+ .atlasBody{display:block;margin:12px 0 20px}
+ .atlasBody nav{column-gap:12px}
+ .atlasBody a{display:grid;gap:2px;font-size:16px;padding:8px 4px}
+ .elsewhere{font-size:14px;gap:0 1em}
+ .readingBar .atlasKey{letter-spacing:0;font-size:14px;gap:3px}
+ .mast i{display:none}
+ .mast{justify-content:space-between;gap:5px;margin-bottom:12px}
+ .mast h2{font-size:clamp(25px,7.8vw,32px)}
+ .dateline,#journal small{letter-spacing:.04em;font-size:13px}
+ .imprint{aspect-ratio:1}
+ .postmarks{margin-bottom:4px}
+ .postmarks a{font-size:14px;gap:5px}
+ .postmarks img{width:17px;height:17px}
+ .dispatch h3{font-size:17px}
+ .dateline{column-gap:.55em}
+ .dateline span:before{margin-right:.55em}
+}
+@media(max-width:420px){
+ .postmarks span{column-gap:3vw}
+ .dispatch{padding:14px 4px}
+ .dispatch h3{font-size:16px}
+ .dateline em{font-size:12px}
+ .mast small{letter-spacing:0}
+ .journalInner{width:91%}
+}
+@media(max-width:370px){
+ .postmarks img{display:none}
+ .postmarks span{column-gap:4vw}
+ .mast .atlasKey svg{display:none}
+}
+@media(max-width:560px){
+ .readingBar .atlasKey svg{display:none}
+ .readingBar{padding-inline:10px;gap:.65em}
+ #reader.atDesk .readingBar{justify-content:start;column-gap:.7em}
+ #reader.atDesk #readingSound:not([hidden]){margin-left:auto}
+}
+
+
+#instrument .strip button{min-height:28px}
+#spaceError,#simple{background:Canvas;color:CanvasText;padding:.65em 1em;text-align:center}
+#spaceError button,#simple button{background:ButtonFace;color:ButtonText;padding:.45em .8em;border:1px solid}
+html:not(.interactive) :is(#hall,#journal) button,html.interactive .plainMap{display:none!important}
+html:not(.interactive) #hall .invitation{visibility:hidden}
+#simple{position:relative;z-index:1}
+@media(forced-colors:active){
+ #library h1 svg :is(text,path){fill:CanvasText}
+ :focus-visible{outline:3px solid Highlight;outline-offset:2px}
+ .shelfNav [aria-current]{text-decoration:underline}
+}
+.plainMap{display:flex;flex-wrap:wrap;justify-content:center;background:#100f25;padding:1em}
+.plainMap a{padding:12px;color:var(--gold)}
+.dispatch h3{position:relative;padding-right:1.25em;text-wrap:pretty}
+@media(max-width:1040px){.wayfinding a{display:flex;align-items:center;min-height:44px}}
+@media(max-width:355px){.atlasHead button{font-size:13px}.atlasHead h2{letter-spacing:.07em}}
+
+
+@media(max-width:560px){
+ #reader.atDesk .readingBar:has(#trackBar:not([hidden])){justify-content:space-between}
+ #reader.atDesk .readingBar:has(#trackBar:not([hidden]))>i{display:block;flex:0 0 100%;height:0;overflow:hidden}
+ #reader.atDesk:has(#trackBar:not([hidden])) #readingSound:not([hidden]){margin-left:0;flex-basis:28%;justify-content:space-between}
+ #reader.atDesk #trackBar:not([hidden]){flex-basis:68%;gap:.25em}
+ #reader.atDesk #trackBar button{flex:none;width:24px}
+ #reader.atDesk #songSeek{width:12vw;flex:1}
+ #reader.atDesk #songTitle{max-width:18vw}
+}
+
+
+#printVolume{display:none}
+@media print{
+ @page{margin:18mm 18mm 20mm}
+ html:has(#printVolume),body:has(#printVolume){display:block!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;background:white!important;margin:0!important;padding:0!important}
+ body:has(#printVolume)>:not(#printVolume),body:has(#printVolume) dialog::backdrop{display:none!important}
+ #printVolume{display:block;color:black;background:white;text-align:left;font:10.5pt/1.75 "Yu Mincho",serif;overflow-wrap:anywhere}
+ #printVolume :is(h1,h2,h3){font-weight:bold;line-height:1.45;break-after:avoid}
+ #printVolume *{text-shadow:none!important;letter-spacing:normal}
+ #printVolume h1{font-size:19pt;margin:0 0 3mm}
+ #printVolume small{display:block;border-bottom:1pt solid;padding-bottom:3mm;margin-bottom:6mm}
+ #printVolume h2{font-size:14pt;margin:6mm 0 2mm}
+ #printVolume p{margin:2mm 0;orphans:2;widows:2}
+ #printVolume a{color:inherit;text-decoration:underline}
+ #printVolume section{all:revert}
+ #printVolume section:before,#printVolume section:after{content:none}
+ #printVolume .footnotes{font-size:9.5pt}
+ #printVolume pre{white-space:pre-wrap}
+}
+
+#journal .ledgerBook{margin-top:32px;border-block:1px solid var(--line);padding:0;position:static;width:auto;background:none}
+.ledgerBook summary{cursor:pointer;padding:16px 0;text-align:center;color:var(--gold);font:17px/1.65 "Yu Mincho",serif;letter-spacing:.08em}
+.ledgerBook a{display:grid;grid-template-columns:7em 5em 1fr;gap:1em;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);text-align:left}
+.ledgerBook time,.ledgerBook span{font:15px Georgia;color:var(--gold)}
+.ledgerBook b{font:normal 16px/1.75 Georgia,"Yu Mincho",serif;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .ledgerBook a{grid-template-columns:auto 1fr;gap:5px 14px}
+ .ledgerBook b{grid-column:1/-1}
+}
+
+#instrument #hint{text-wrap:pretty}
+#library #returnRoom:before{background:linear-gradient(90deg,#3d427d,#595997,#333968)}
+.studyWillPause .studyLink:after{content:'開くと書庫の演奏を休止します';flex-basis:100%;color:#dacde8;font:14px/1.6 "Yu Gothic UI",sans-serif}
+.studyWillPause .atlasBody a[href="/music-box/notes/"] small{font-size:0}
+.studyWillPause .atlasBody a[href="/music-box/notes/"] small:after{content:'演奏を休止';font-size:14px}
+.machineTitle a small{display:block;visibility:hidden;font-size:.91em;line-height:1.45;color:#efdfef}
+.studyWillPause .machineTitle a small{visibility:visible}
+.studyLink{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;border-block:1px solid var(--border);background:linear-gradient(110deg,#4d345442,#26235255);color:#fff2d7;text-decoration:none;padding:22px 3%;margin-top:26px}
+.studyLink span,.studyLink small{font:14px/1.7 "Yu Mincho",serif;color:var(--gold)}
+.studyLink strong{font:normal clamp(19px,2vw,26px)/1.6 "Yu Mincho",serif;text-wrap:balance}
+.studyLink:is(:focus-visible,:hover) strong{color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+#reader .studyLink{max-width:1100px;width:90%;margin:12px auto 56px}
+#reader:not(.listening,.atShelf) .studyLink{display:none}
+@media(max-width:860px){.studyLink{display:grid;justify-content:start;padding:18px 4%}}
+#instrument #return{white-space:nowrap}
+@media(max-width:360px){
+ #instrument header{gap:.5em;letter-spacing:.04em}
+ #instrument .atlasKey svg{display:none}
+}
+
+#screening{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(1100px,100vw);height:fit-content;max-width:100vw;max-height:100dvh;overflow:auto;border:0;border-radius:0;outline:1px solid #b79159;color:#fff3d5;background:#121126;font:16px/1.5 'Yu Gothic UI',sans-serif}
+#screening::backdrop{background:#050516e8}
+#screening>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px}
+#screenTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+#screening button,#screening a{flex-shrink:0;display:block;color:#ffdc9b;line-height:44px}
+#screening a{width:fit-content;margin:auto}
+#screening .screen{width:100%;height:clamp(300px,min(56.25vw,619px),calc(100dvh - 88px));background:#060614;display:grid;place-items:center;text-align:center;text-wrap:balance}
+#screening iframe{width:100%;height:100%;border:none;display:block}
+@media(max-width:399px){#screening .screen{height:225px}}
+
+
+.roomKeys{display:flex;align-items:center;--side:1em}
+.roomKeys #shelf{border-right:1px solid var(--border);padding-right:var(--side)}
+.roomKeys .atlasKey{padding-left:var(--side)}
+.roomKeys button:focus-visible{outline-offset:-1px}
+#reader.atDesk #markMenu{top:calc(100% + 10px)}
+@media(max-width:680px){
+ #reader.atDesk #bookmark{position:static}
+ #reader.atDesk #markMenu{position:absolute;top:100%;max-height:calc(100dvh - 128px)}
+}
+:is(#returnBook,#returnRoom):not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 .75em;align-items:center;padding:0 1em .6em;color:#fff3d8;font:clamp(15px,1.18cqw,22px)/1.6 "Yu Mincho",serif;border-block:1px solid #e5bf7b99;background:linear-gradient(105deg,#16122af7,#120e29df);box-shadow:0 10px 30px #06062055;text-align:left}
+:is(#returnBook,#returnRoom):before{content:'✦';grid-row:1/3;align-self:start;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);padding:.4em .42em 1em;background:linear-gradient(90deg,#843752,#bb5267,#823247);color:#ffe2a0}
+:is(#returnBook,#returnRoom):after{content:'→';grid-area:1/3/3;align-self:center;color:#ffe2a0}
+:is(#returnBook,#returnRoom) span{font-size:.86em;letter-spacing:.14em;color:#ffdc9c;margin-top:.5em}
+:is(#returnBook,#returnRoom) b{grid-column:2;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#returnBook,#returnRoom):is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
+@container(min-width:1041px){:is(#returnBook,#returnRoom){position:absolute;bottom:0;left:115%;width:103%}}
+@container(max-width:1040px){:is(#returnBook,#returnRoom){margin-top:1em}}
+@media(max-width:950px){.roomKeys{--side:10px}}
+@media(max-width:480px){.roomKeys{--side:9px}}
+@media(min-width:900px){
+ .readingBar .atlasKey:after{content:'全室';font:12px/1.6 'Yu Gothic UI',sans-serif;color:#e4c18d;border:1px solid #d2aa705c;padding-inline:.48em;border-radius:2em}
+}
+@container(max-width:1040px){:is(#returnBook,#returnRoom) b{white-space:normal;text-wrap:pretty}}
+
+#instrument .readings{display:flex;color:#e8cfa7;font:1em "Yu Mincho",serif;letter-spacing:.04em;border-block:1px solid #e6bc733d;margin-top:.35em}
+#instrument .readings button{position:relative;flex:1;padding:.45em 0;min-height:34px}
+.readings button+button:before{content:'';position:absolute;left:0;inset-block:30%;border-left:1px solid #e6bc7355}
+#instrument .readings button[aria-pressed=true]{color:#ffe097;box-shadow:inset 0 -2px #ffcf79;background:linear-gradient(0deg,#f2bf6321,transparent)}
+#instrument .strip .notation{position:relative;height:1.7em}
+.notation svg{width:100%;height:100%;overflow:hidden}
+#instrument .notation i{position:absolute;inset-block:0;height:100%;width:1px;transform:none;opacity:1;background:#fff7dc;box-shadow:0 0 5px currentColor}
+.strip button[aria-pressed=false]+.notation{opacity:.36}
+@container(max-width:1040px){#instrument .readings button{min-height:42px}}
+.machineTitle{display:flex;align-items:baseline;justify-content:space-between;gap:.3em}
+#stellar .spec{line-height:1.6;font-variant-numeric:tabular-nums}
+#stellar #measure{min-height:1.6em}
+.machineTitle h1{font-size:2.55em;letter-spacing:.04em}
+.machineTitle a{color:var(--gold);font-size:.95em;white-space:nowrap;text-underline-offset:5px;padding-block:.4em;text-align:right;text-decoration:none}
+.machineTitle a small{margin-top:.15em}
+.machineTitle a::first-line{text-decoration:underline}
+.machineTitle a:is(:hover,:focus-visible){text-decoration:underline}
+@media(min-width:701px){
+ body:has(#instrument:not([hidden])){padding-bottom:74px}
+}
+@container(max-width:1040px){
+ #hall section:has(#instrument:not([hidden])){overflow:clip}
+ #hall section:has(#instrument:not([hidden])):before{
+  content:'';position:sticky;top:0;z-index:1;flex:none;background:#080b24;
+  height:var(--band,0px);margin-bottom:calc(-1 * var(--band,0px));
+ }
+ #hall section:has(#instrument:not([hidden])) figure{
+  position:sticky;top:0;z-index:2;background:#080b24;
+  transform-origin:73.055% 0;
+  transform:translateY(var(--offset,0px)) scale(var(--zoom,1));
+  clip-path:inset(0 0 calc(100% - var(--edge,100%)));
+  mask-image:linear-gradient(#000 calc(var(--edge,100%) - 32px),transparent var(--edge,100%)),
+             linear-gradient(to left,transparent,#000 6%,#000 42%,transparent 54%);
+  mask-composite:intersect
+ }
+ #instrument :is(button,a,input,select){scroll-margin-top:calc(22vh + 20px)}
+}
+@container(max-width:1040px){.machineTitle h1{font-size:min(2.2em,6.7cqw)}}
+
+#dial .coordinate{position:absolute;inset:-10%;display:block;pointer-events:none;opacity:.85;transition:opacity .24s}
+.coordinate .spindle,.coordinate svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.coordinate text{fill:#ffe9b9;font:bold 15px Georgia,serif;text-anchor:middle;letter-spacing:0}
+.coordinate .spindle{transform-style:preserve-3d;transform:perspective(95vw) rotateX(0deg);transition:transform .82s cubic-bezier(.45,.04,.32,1)}
+#dial[data-system="stars"] .spindle{transform:perspective(95vw) rotateX(180deg)}
+.coordinate .ringFace{backface-visibility:hidden}
+.coordinate .ringFace+svg{transform:rotateX(180deg)}
+.coordinate .glint{stroke-dasharray:14 110;stroke-dashoffset:16}
+#dial:is(:hover,:focus-visible,:active) .coordinate{opacity:1}
+#hall:has(#instrument[hidden]) .coordinate{display:none}
+#dial .cantus{position:absolute;inset:-14%;width:128%;height:128%;overflow:visible;fill:#ffeaba;pointer-events:none}
+#dial .cantus>g,#dial .cantus use{pointer-events:visiblePainted;touch-action:none}
+#hall:has(#instrument:not([hidden])) .cantus{display:none}
+#dial:is(:hover,:focus-visible) .cantus{fill:#fffce9;filter:drop-shadow(0 0 3px #ffca77)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes pluck{45%{fill:#fff;translate:0 -5px}}
+ #dial:is(:hover,:focus-visible) .cantus use{animation:pluck .48s calc(.09s * var(--note)) ease-out;transform-box:fill-box}
+}
+@media(prefers-reduced-motion:no-preference){
+ #dial:is(:hover,:focus-visible,:active) .glint{animation:ring-light 1.4s ease-out both}
+ @keyframes ring-light{from{stroke-dashoffset:16}to{stroke-dashoffset:-102}}
+}
+@media(prefers-reduced-motion:reduce){#dial .coordinate,.coordinate .spindle{transition:none}}
+
+.coordinate .axisMark text{fill:#fff3c1}
+.coordinate .axisMark tspan{font-size:13px;fill:#ffdc98}
+@container(max-width:640px){
+ .coordinate .axisMark tspan,.coordinate .degreeMark text{display:none}
+ .coordinate .axisMark text{font-size:25px;transform:translateY(3px)}
+ .coordinate .axisMark path{transform:scale(.87,1.62)}
+ .coordinate .degreeMark path{transform:scale(.43,.7);fill:#d49c5f}
+ .coordinate .direction{stroke-width:4.5}
+}
+
+#screening.lyricTheatre{width:min(1280px,98vw);max-height:98dvh;overflow:auto;background:#090816}
+#screening.lyricTheatre video{display:block;width:100%;max-height:calc(96dvh - 65px);aspect-ratio:16/9;background:black}
+#screening.lyricTheatre strong{font:normal clamp(14px,1.4vw,19px)/1.6 Georgia,"Yu Mincho",serif;color:#ffe2b1}
+#screening.lyricTheatre p{color:#ffd397;padding:1em}
+
+
+#library .newWork{display:flex;align-items:center;gap:.7em;min-height:44px;margin:.8em 0 0;padding:4px .25em;color:#f8e9d0;font:clamp(14px,1.04cqw,19px)/1.6 "Yu Mincho",serif;background:linear-gradient(100deg,transparent,#ad804420,transparent);border-block:1px solid #cdab704d;white-space:nowrap}
+.newWork span,.newWork time,.newWork i{color:var(--gold);font:normal 1em Georgia,"Yu Mincho",serif}
+.newWork b{font-weight:500;text-overflow:ellipsis;overflow:hidden}
+.newWork i{margin-left:auto}
+.newWork:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.25em}
+#library .newWork~nav{margin-top:.45em}
+@container (600px <= width <= 1040px){#library .newWork{grid-column:1/-1;grid-row:7;justify-content:center}#library .newWork i{margin-left:0}}
+@container (width < 600px){#library .newWork{margin-top:.55em;gap:.5em}#library .newWork span{font-size:0}#library .newWork span:before{content:'✦';font-size:14px}}
+@container (1040px < width < 1330px){#library .newWork span{display:none}}
+@container (width < 361px){#library .newWork span{display:none}#library .newWork{gap:.35em}}
+@container (width < 600px){
+ #library .newWork{margin-top:.45em}
+ #library .newWork~nav{margin-top:0}
+ #library .wayfinding{margin-block:2px}
+ #library .invitation{margin-top:6px}
+}
+#reader.atDesk .readingBar:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;transform:scaleX(var(--readThrough,0));transform-origin:left;background:linear-gradient(to right,#b38852,#ffdea0);pointer-events:none}
+@media(forced-colors:active){#reader.atDesk .readingBar:after{background:Highlight}}
+
+
+a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;padding:12px 8px;font:16px/1.65 'Yu Mincho',serif;text-decoration:underline;text-underline-offset:5px;color:inherit;text-align:center}

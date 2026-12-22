@@ -1,0 +1,27 @@
+{
+  "/essay/akuma-wa-jibun-wo-akuma-da-to-shiranai/": {
+    "title": "A Devil Doesn’t Know It’s a Devil",
+    "summary": "On Showing Someone a Possibility and the Loss That Never Was",
+    "quote": "It appears I was very nearly a pure devil."
+  },
+  "/essay/erigonomics-design/": {
+    "title": "Erigonomics Design",
+    "summary": "Before we understand the world, we pick and choose",
+    "quote": "In this essay I use the term “erigonomics design” for the way we select and rearrange both the objects of our attention and the surroundings we live in to suit our preferences."
+  },
+  "/essay/loosely-coupled-polyphony/": {
+    "title": "The Loosely Coupled Polyphony Usagi Loved",
+    "summary": "It seems I’ve fallen in love with the same thing over and over",
+    "quote": "In software development, I like the actor model."
+  },
+  "/essay/observer-is-not-outside-the-universe/": {
+    "title": "The Observer Is Not Outside the Universe",
+    "summary": "The block universe, quantum spacetime, thermodynamics, the simulation hypothesis, and the universe within",
+    "quote": "We often speak of “observing the universe.” Yet modern humans have no direct access to the universe itself."
+  },
+  "/essay/taste-geopolitics-fractality/": {
+    "title": "The Fractal Nature of the Geopolitics of Taste",
+    "summary": "On Regional Palates, the Power to Classify and the Recursive Emergence of Resistance",
+    "quote": "In this essay I venture to read the familiar “East versus West” account of taste in Japan as a geopolitics of taste, going beyond a simple description of regional differences."
+  }
+}

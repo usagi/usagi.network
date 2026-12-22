@@ -1,0 +1,85 @@
+main.stacksHost,body.direct #plain{width:100%;max-width:none;margin:0;background:#0e0c21;color:#ffefd7}
+body:not(.direct) #plain{display:none}
+#plain>header{padding:1em 5%}
+#plain>header a,.stacks a{color:inherit;text-decoration:none}
+.stacks{--amber:#efce90;min-height:calc(100svh - 119px);padding:clamp(24px,5vh,68px) 5vw 56px;text-align:center;color:#fff2dd;font:17px/1.8 Georgia,"Yu Mincho",serif;background:linear-gradient(#090a20a8,#110c23ab 55%,#09071bec),url(/atrium/library.webp) center/cover}
+.stacks :is(h1,h2,p){margin:0;color:inherit;text-shadow:none;letter-spacing:normal;font:inherit}
+.stacks .exlibris{font:14px/1.6 Georgia,"Yu Mincho",serif;color:var(--amber);letter-spacing:.18em}
+.stacks h1{font:normal clamp(50px,5.6vw,90px)/1.14 Georgia,serif}
+.stacks a:focus-visible{outline:2px solid #ffdc92;outline-offset:5px}
+.bays{display:grid;grid-template-columns:repeat(3,1fr);max-width:1220px;margin:clamp(26px,4vh,50px) auto 0}
+.bay{display:block;min-width:0}
+.shelfJacket{display:flex;flex-direction:column;align-items:center;aspect-ratio:3/4.65;width:100%;margin:auto;position:relative;container-type:inline-size;isolation:isolate;box-shadow:-5px 3px 0 #301918,-10px 9px 19px #060211bb,inset 3px 1px 2px #fff5bf44,inset -2px 0 3px #11091677;border-radius:6px 2px 2px 6px}
+.bay .shelfJacket{width:min(66%,32vh,264px)}
+.shelfJacket:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#18051770,transparent 2%,#f4ce9036 4%,#120e1a50 5%,transparent 7%,transparent 96%,#fff6d52b);border-radius:inherit}
+.shelfJacket img,.seal img{position:static;display:block;width:83%;height:auto;aspect-ratio:1;pointer-events:none}
+.shelfJacket small{font:5cqw/1.4 Georgia,serif;letter-spacing:.14em;color:inherit}
+.shelfJacket b{font:600 10.6cqw/1.45 "Yu Mincho",serif;letter-spacing:.04em}
+.cloth{color:#ffe8ae;background:#241331 url(/atrium/bindings.webp) left center/500% 100%}
+.cloth b{margin-top:13%;text-shadow:1px 2px 5px #000}
+.blueprint,.vellum{justify-content:space-between;padding-block:7%;outline:1px solid currentColor;outline-offset:-9px}
+.blueprint{color:#ffe4aa;background-color:#0a3342;background-image:linear-gradient(90deg,#81e4ff12 1px,transparent 1px),linear-gradient(#81e4ff12 1px,transparent 1px),radial-gradient(ellipse at 75% 35%,#194f62,#07152a);background-size:17px 17px,17px 17px,cover}
+.blueprint b{color:#fff6dc}
+.vellum,.register{background:repeating-linear-gradient(76deg,#633d2410 0,transparent 1px 4px),radial-gradient(ellipse at 68% 33%,#fff9e9,#f3e5c5 68%,#d9bc8f);color:#483127}
+.vellum b{font-size:13cqw;letter-spacing:.16em;margin:7% 0 0 .16em}
+.vellum i{font:italic 7cqw Georgia,serif}
+.vellum img{width:70%}
+.sill{position:relative;height:22px;margin:-2px -1px 18px;background:linear-gradient(#61351c,#bd8152 23%,#edbd74 28%,#261019 32%,#7a462e 56%,#2b120d 65%,#a67a4d 78%,#281210 84%);box-shadow:0 12px 15px #020111aa}
+.bay h2{font-size:clamp(20px,1.8vw,29px);letter-spacing:.09em}
+.bay small:not(.shelfJacket small){color:var(--amber);font:14px Georgia,"Yu Mincho",serif;margin-left:12px}
+.bay p{font-size:15px;color:#e1d6ee}
+.bay:hover h2,.specimen a:hover{color:var(--amber)}
+@media(prefers-reduced-motion:no-preference){
+ .shelfJacket{transition:transform .2s,filter .2s}
+ .stacks a:is(:hover,:focus-visible) .shelfJacket{transform:translateY(-7px);filter:brightness(1.12)}
+}
+.stacks.plan{background-size:32px 32px,32px 32px,cover;background-color:#0c1b2a;background-image:linear-gradient(90deg,#81e4ff0a 1px,transparent 1px),linear-gradient(#81e4ff0a 1px,transparent 1px),radial-gradient(ellipse at 20% 25%,#193849,#0b1022 76%)}
+.layout,.register{display:grid;align-items:center;grid-template-columns:41% 1fr;gap:8%;width:min(100%,1060px);margin:2vh auto}
+.easel{width:min(92%,38vh,360px);margin:auto;transform:rotate(-4deg)}
+.easel .blueprint{padding-block:10%}
+.specimen{text-align:left}
+.specimen h1{font:500 clamp(24px,3vw,42px)/1.55 "Yu Mincho",serif;margin:15px 0;text-wrap:balance}
+.specimen p{color:#d9e3eb;font-size:16px}
+.specimen .openStudy{display:inline-block;border:1px solid #ebc47d;margin:22px 0;padding:8px 22px;color:#ffe0a6}
+.specimen .openStudy:hover{background:#fdd691;color:#171127}
+.holdStudy{display:none;font-size:14px;margin-left:10px}
+:host-context(.studyWillPause) .holdStudy{display:inline}
+.studyIndex a{display:flex;align-items:baseline;padding:9px 0;gap:10px;border-top:1px solid #accfd83d}
+.studyIndex small{color:var(--amber);flex:none;width:3em;font-size:14px}
+.researchDesk{display:grid;place-items:center;background:linear-gradient(#160d1970,#0d082083),url(/atrium/desk.webp) center/cover}
+.register{grid-template-columns:1fr 1fr;gap:0;box-shadow:0 3px #8c684a,0 6px #e7cba0,0 10px #573024,0 20px 45px #120716;outline:1px solid #997f52;outline-offset:-13px;border-radius:5px;position:relative}
+.register:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 39%,#5d391828 48%,#4c2e1470 50%,#58351f28 52%,transparent 60%)}
+.seal,.leaf{padding:12%}
+.seal{font-size:14px;letter-spacing:.18em}
+.seal img{width:83%;margin:10% auto}
+.leaf{text-align:left}
+.leaf .exlibris{color:#815028}
+.leaf h1{margin:8% 0;line-height:.98}
+.leaf p{font-size:16px}
+.leaf hr{margin:1.5em 0;border:none;border-top:1px solid #76553875}
+.leaf a{display:inline-block;color:#744126;padding:12px 0;text-decoration:underline;text-underline-offset:6px}
+.leaf a:focus-visible{outline-color:#65472a}
+@media(max-width:760px){
+ .stacks{font-size:16px}
+ .bays{grid-template-columns:1fr;gap:24px;max-width:480px}
+ .bay{display:grid;grid-template-columns:38% 1fr;align-items:end;gap:0 6%;text-align:left;padding:0 3% 0 6%}
+ .bay .shelfJacket{width:100%;grid-row:1/3;text-align:center}
+ .bay .sill{grid-row:3;grid-column:1/-1;margin:0 -5% 0 -7%;height:14px}
+ .bay p{align-self:start;margin:5px 0;font-size:14px}
+ .bay small:not(.shelfJacket small){margin-left:6px;font-size:12px}
+ .blueprint,.vellum{padding-block:11%;outline-offset:-5px}
+ .layout,.register{grid-template-columns:1fr;gap:0}
+ .easel{width:min(45vw,200px);margin-bottom:32px}
+ .register:before{display:none}
+ .seal{padding:26px 0 0;font-size:12px}
+ .seal img{width:96px;margin:10px auto}
+ .leaf{padding:24px 10% 32px}
+ .leaf h1{font-size:clamp(36px,10vw,48px);margin:12px 0}
+ .specimen .openStudy{margin:14px 0}
+ .holdStudy{display:none;margin:0}
+ .studyIndex{margin-top:12px}
+}
+
+a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;padding:12px 8px;font:16px/1.65 'Yu Mincho',serif;text-decoration:underline;text-underline-offset:5px;color:inherit;text-align:center}
+
+:lang(en) h2 small{display:block;line-height:1.25;margin:.45em 0;letter-spacing:0}

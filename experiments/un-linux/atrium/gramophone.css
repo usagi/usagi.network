@@ -1,0 +1,184 @@
+.salon{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:max(calc(100dvh - 61px),50vw);display:flex;flex-direction:column;justify-content:center;padding:3vw 0 3vw 6vw;color:#fff0d9;font-family:Georgia,"Yu Mincho",serif;--gold:#ffda94;--label:#3f7253}
+[data-disc=hotaru]{--label:#704182}
+.scene{position:absolute;z-index:-1;width:100%;aspect-ratio:3/2;left:0;top:50%;transform:translateY(-50%);background:url(gramophone.webp) center/cover}
+.scene svg{display:block;width:100%;pointer-events:none}
+.platter{position:absolute;left:54%;top:57%;width:35%;height:11%;border-radius:50%}
+.platter:hover,.platter:focus-visible{box-shadow:0 0 22px #ffc35d77,inset 0 -2px #ffe1a8}
+.wax{animation:revolve 1.8s linear infinite paused}
+.running .wax{animation-play-state:running}
+@keyframes revolve{to{transform:rotate(360deg)}}
+.arm{transform-origin:1384px 607px;transform:rotate(7deg);transition:transform .35s ease;filter:drop-shadow(2px 4px 3px #000a)}
+.running .arm{transform:rotate(0)}
+.salon .cover{padding:0;margin:0 0 2.2vw;width:35vw}
+.salon .cover:after{display:none}
+.salon small{color:var(--gold);font:normal 1vw Georgia;letter-spacing:.18em}
+.salon h1{font-size:7.5vw;line-height:1.1;margin:.35vw 0;text-shadow:0 0 35px #a579e077}
+.salon .cover p{display:flex;align-items:center;gap:.9em;margin:0;font-size:1.3vw;color:#eed5b0;letter-spacing:.24em}
+.salon .cover p:after{content:"✧";padding-left:10vw;background:linear-gradient(90deg,#e6b667,transparent) left center/90% 1px no-repeat}
+.salon section{display:flex;gap:2vw;border:none;width:36vw}
+.salon .song{display:block;position:relative;width:17vw;padding:0;border:0;color:#fff0df}
+.song .sleeve{position:relative;isolation:isolate;width:77%;aspect-ratio:1;box-shadow:0 10px 18px #000b}
+.sleeve:after{content:"";position:absolute;top:2%;left:22%;width:96%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,#121125 2%,var(--label) 2% 15%,transparent 16%),repeating-radial-gradient(circle,#0003 0 1px,transparent 1px 3px),conic-gradient(#080611,#56617f 11%,#090712 19%,#070612 36%,#c79b78 46%,#101121 54%,#060512 90%,#080611);border:1px solid #b7988377;transition:transform .26s}
+.sleeve img{width:100%;height:100%;display:block;outline:1px solid #fcdf9080;outline-offset:-1px}
+.song:is(:hover,:focus-visible,.selected) .sleeve:after{transform:translateX(12%)}
+.salon .song:hover{background:none;color:var(--gold)}
+.song:is(:hover,.selected) img{outline:2px solid var(--gold);box-shadow:0 0 20px #ffbf5544}
+.salon .song strong{display:block;font-size:1.25vw;padding:0;margin:.82vw 0 .18vw 1.7vw;line-height:1.5}
+.salon .song span{display:block;font:1vw Georgia;color:#cdc2dd}
+.salon .song b{position:absolute;left:0;top:14.12vw;font:1vw "Segoe UI Symbol",sans-serif}
+.salon time{display:none}
+.deck{width:35vw;margin-top:2.2vw;border-top:1px solid #d8ac695e;padding-top:1.3vw;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.6vw;color:var(--gold)}
+.tune strong{display:block;font-size:1.55vw;font-weight:500;letter-spacing:.06em}
+.tune span{font:1vw Georgia;color:#e7dbf3}
+.deck button{font-size:1.3vw;width:3vw;color:var(--gold)}
+.transport{display:flex;align-items:center}
+.deck .spin{border:1px solid var(--gold);border-radius:50%;width:3.7vw;height:3.7vw;background:#160e2b;box-shadow:inset 0 0 0 3px #160e2b,inset 0 0 0 4px #b48b54}
+.deck button:hover,.deck .spin:focus-visible{background:var(--gold);color:#211329}
+.groove{display:flex;align-items:center;gap:1em;grid-column:1/-1;font:1vw Georgia}
+.groove output{color:#e6d5c5}
+.groove input{appearance:none;flex:1;height:28px;background:linear-gradient(90deg,var(--gold) var(--fill),#73647c var(--fill)) center/100% 2px no-repeat}
+.groove input::-webkit-slider-thumb{appearance:none;background:var(--gold);width:11px;height:11px;transform:rotate(45deg);box-shadow:0 0 8px #fbda7980}
+@media(min-width:981px) and (min-aspect-ratio:3/2){
+ .scene{width:90%;left:10%;top:0;transform:none;mask-image:linear-gradient(to right,transparent,black 35%)}
+}
+@media(max-width:980px),(max-aspect-ratio:5/6){
+ .salon{padding:0 6vw 5vw;justify-content:start;min-height:0;align-items:center}
+ .scene{width:min(172vw,1100px);top:0;left:52%;transform:translateX(-72%);mask-image:linear-gradient(black 72%,transparent)}
+ .salon .cover{position:absolute;left:5%;top:3vw;width:auto;text-shadow:0 2px 8px black}
+ .salon small,.salon .cover p:after{display:none}
+ .salon h1{font-size:clamp(36px,8vw,66px)}
+ .salon .cover p{font-size:clamp(13px,3vw,20px)}
+ .deck{order:1;margin-top:min(91vw,578px);padding:12px 0 0;width:min(88vw,530px);gap:0;border:none}
+ .deck .spin{width:46px;height:46px}
+ .deck button{width:34px;font-size:16px}
+ .tune strong{font-size:clamp(16px,4.6vw,24px)}
+ .tune span,.groove{font-size:clamp(12px,2.9vw,16px)}
+ .salon section{order:2;width:min(88vw,530px);gap:5%;margin-top:18px}
+ .salon .song{width:47.5%}
+ .salon .song strong{font-size:clamp(14px,3.6vw,20px);margin:10px 0 2px 1.5em}
+ .salon .song b{top:calc(min(88vw,530px)*.36575 + 13px);font-size:13px}
+ .salon .song span{font-size:clamp(12px,2.9vw,16px)}
+}
+@media(min-width:636px) and (max-width:980px){
+ .scene{mask-image:linear-gradient(black 72%,transparent),linear-gradient(to left,transparent,black 12%);mask-composite:intersect}
+}
+@media(prefers-reduced-motion:reduce){.wax{animation:none}.arm,.sleeve:after{transition:none}}
+.stardust{pointer-events:none;filter:drop-shadow(0 0 3px #ffb849) drop-shadow(0 0 7px #f5922b)}
+
+.salon .song[hidden]{display:none}
+.salon .rack{display:flex;width:36vw;align-items:center;gap:.45em;margin:-1.4vw 0 1.1vw;font-size:clamp(13px,1vw,19px)}
+.rack button{width:auto;height:auto;white-space:nowrap;font:inherit;color:#efe0cf;padding:.45em;border-bottom:1px solid transparent}
+.rack button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold)}
+.rack button:nth-of-type(3){margin-left:auto}
+.rack button:nth-of-type(n+3){font:1.4em Georgia;padding:.2em .45em}
+.rack output{color:var(--gold);font-variant-numeric:tabular-nums}
+.rack button:disabled{opacity:.32}
+.jacket{background:radial-gradient(ellipse at 28% 20%,hsl(var(--hue) 50% 47%),transparent 67%),linear-gradient(135deg,#150e2e,hsl(calc(var(--hue) + 47) 60% 20%),#151328);border:1px solid #fed99e}
+.jacket svg{display:block;width:100%}
+.personal:is(:hover,.selected) .jacket{outline:2px solid var(--gold);box-shadow:0 0 20px #ffda8544}
+.salon .personal strong,.salon .tune strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tune{min-width:0}
+@media(max-width:980px),(max-aspect-ratio:5/6){
+ .salon .rack{order:2;width:min(88vw,530px);margin:15px 0 -6px;gap:.25em}
+ .salon .rack button{min-height:38px}
+}
+
+
+.salon .toDiscs{order:4;width:fit-content;font:16px "Yu Mincho",serif;color:#ffdc99;border:0;border-bottom:1px solid #e4bc7599;padding:12px 3px;margin:1.5vw 0 0;background:none;cursor:pointer}
+.salon .toDiscs:hover{color:white;border-color:white}
+.publicDiscs{padding:3em max(6vw,(100vw - 1240px)/2) 6em;color:#fff1d6;background:radial-gradient(ellipse at 45% 0,#301e3a,transparent 68%),#09091f;font:16px/1.7 "Yu Gothic UI",sans-serif;border-top:1px solid #bb9365;scroll-margin-top:0}
+.publicDiscs .labelHead{display:flex;align-items:center;gap:24px;justify-content:space-between}
+.publicDiscs h2{margin:0;display:flex;align-items:center;gap:24px;flex:1;font:normal clamp(25px,3vw,46px) Georgia,"Yu Mincho",serif;letter-spacing:.1em}
+.labelHead h2:after{content:'';flex:1;height:1px;background:#cfac785e}
+.publicDiscs a,.publicDiscs summary{color:#ffdb94;cursor:pointer}
+.publicDiscs a:hover,.publicDiscs summary:hover{color:white}
+.publicDiscs p{color:#d2c9df;overflow-wrap:anywhere;font-size:15px}
+.crate{display:flex;flex-wrap:wrap;justify-content:center;gap:46px 4%;margin-top:38px;align-items:start}
+.press{min-width:0;flex:0 0 22%}
+.recordLink{display:block;text-decoration:none}
+.envelope{display:block;position:relative;isolation:isolate;aspect-ratio:1;width:82%;background:#201934;box-shadow:0 12px 26px #030210bb}
+.envelope:before{content:'';position:absolute;inset:1% auto auto 19%;width:98%;aspect-ratio:1;z-index:-1;border-radius:50%;background:radial-gradient(circle,#080412 1%,#ab7560 1% 14%,transparent 14%),repeating-radial-gradient(circle,transparent 0 1px,#0006 1px 3px),conic-gradient(#0f0d20,#877194 12%,#080615 22%,#121127 48%,#d9a272 58%,#090817 68%,#121024);border:1px solid #cea67966}
+.envelope img{display:block;width:100%;height:100%;object-fit:contain;outline:1px solid #f8ce9d77;outline-offset:-1px}
+.envelope:after{content:'';position:absolute;inset:auto -20% -10px -2%;height:6px;background:linear-gradient(#c89c66,#553027 50%,#231424);box-shadow:0 5px 7px #010315}
+.recordLink:is(:hover,:focus-visible) .envelope:before{transform:translateX(6%)}
+.recordLink:is(:hover,:focus-visible) img{outline:2px solid #ffdd97}
+@media(prefers-reduced-motion:no-preference){.envelope:before{transition:transform .2s ease-out}}
+.matrix{display:block;margin:26px 0 7px;color:#eac591;font:15px/1.6 Georgia;letter-spacing:.04em}
+.press .matrix:after{content:' ↗';white-space:nowrap}
+.recordLink strong{font:normal clamp(17px,1.25vw,21px)/1.45 Georgia,"Yu Mincho",serif;color:#fff0de;text-wrap:pretty}
+.recordLink:hover strong{color:#ffdf96}
+.publicDiscs summary{padding:10px 0;font:14px/1.7 "Yu Mincho",serif}
+.publicDiscs details p{white-space:pre-line;line-height:1.9}
+@media(max-width:930px){.press{flex-basis:47%}.salon .toDiscs{margin-top:22px}}
+@media(max-width:540px){
+ .publicDiscs{padding:30px 5% 60px}
+ .publicDiscs .labelHead{gap:10px}
+ .crate{gap:25px 6%}
+ .matrix{font-size:12px;letter-spacing:0;line-height:1.5;margin-top:19px}
+ .recordLink strong{font-size:16px}
+ .publicDiscs summary{font-size:13px}
+}
+
+
+.publicDiscs .openNotes,.liner button{width:auto;height:auto;min-height:44px;white-space:nowrap;border:0;background:none;color:#ffdb94;font:15px/1.6 "Yu Mincho",serif;padding:10px 0;cursor:pointer}
+.publicDiscs .openNotes:hover,.liner button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.liner{width:min(950px,94vw);max-height:90dvh;padding:0;border:1px solid #cba267;background:linear-gradient(120deg,#21142c,#0b0b20);color:#fff2d9;overscroll-behavior:contain}
+.liner::backdrop{background:#030318d9;backdrop-filter:blur(6px)}
+.linerBar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:#161127;border-bottom:1px solid #b7915377;padding:4px 5%;color:#ecce93;font:14px Georgia;letter-spacing:.2em}
+.spreadNote{display:grid;grid-template-columns:44% 50%;gap:6%;padding:4% 5%}
+.publicDiscs .spreadNote p{margin:0;white-space:pre-line;font:16px/2 "Yu Mincho",serif;color:#fff0db;max-height:60dvh;overflow:auto;padding-right:1em;scrollbar-color:#aa8664 #1b1024}
+.listenAt{display:block;margin-top:1em;font-size:15px}
+@media(max-width:680px){
+ .spreadNote{display:block;padding:6%}
+ .spreadNote .envelope{max-width:220px;width:66%;margin-left:10%}
+ .publicDiscs .spreadNote p{max-height:none;overflow:visible;padding:1em 0 0;border-top:1px solid #b8925866;margin-top:1em}
+ .publicDiscs .openNotes{font-size:13px}
+}
+
+.publicDiscs .toPlayer{display:block;width:auto;height:auto;margin:44px auto 0;padding:12px 20px;background:none;border:none;border-bottom:1px solid #b58a5c88;color:#ffdb94;cursor:pointer;font:16px "Yu Mincho",serif}
+
+.envelope .editionBand{position:absolute;bottom:7%;left:-3px;padding:.28em .72em;border-block:1px solid #f7d697;color:#ffebbf;background:linear-gradient(105deg,#422348,#25162cf5);box-shadow:0 2px 5px #0009;font:600 clamp(12px,1vw,16px)/1.4 "Yu Mincho",serif;letter-spacing:.08em}
+
+/* Brass selector on the edge of the turntable. */
+.editions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.editions[hidden]{display:none}
+.editions>div{display:flex;gap:2px;border:1px solid #d8b27577;border-radius:36px;padding:3px;background:#09091d9c}
+.salon .editions button{width:auto;min-height:36px;padding:5px clamp(11px,1.2vw,21px);border-radius:25px;font:500 clamp(14px,1.05vw,18px)/1.5 "Yu Mincho",serif;color:#e5d3ba}
+.salon .editions button[aria-pressed=true]{background:linear-gradient(#ffe5aa,#d5ad72);color:#211525;box-shadow:inset 0 0 0 1px #231326,inset 0 0 0 3px #ffe4a0}
+.salon .editions button:not([aria-pressed=true]):hover{background:#51405b;color:white}
+.salon .editions a:not([hidden]){color:#ffdc9c;display:inline-flex;align-items:center;min-height:42px;font-size:clamp(14px,1.1vw,18px);text-decoration:underline;text-underline-offset:.4em;text-decoration-color:#997654}
+.editions :focus-visible{outline:2px solid #ffdf98;outline-offset:4px}
+.etchedLabel{display:grid;place-content:center;gap:8px;position:absolute;inset:0;text-align:center;letter-spacing:.25em;color:#ffe7b7;font:16px Georgia;background:radial-gradient(circle at center,transparent 42%,#ffe0ab99 42.5%,transparent 43%,transparent 47%,#fff7 47.5%,transparent 48%),repeating-radial-gradient(circle at 5% 95%,transparent 0 6px,#ffffff13 7px 8px),linear-gradient(135deg,hsl(var(--hue) 32% 39%),#161433)}
+.etchedLabel i{font-size:clamp(26px,3.8vw,52px);letter-spacing:.03em}
+@media(max-width:375px){.salon .editions button{font-size:13px;padding:5px 8px}.salon .editions a{font-size:13px}.editions{gap:3px}}
+@media(forced-colors:active){.salon .editions button[aria-pressed=true]{outline:2px solid Highlight;text-decoration:underline}}
+
+a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;padding:12px 8px;font:16px/1.65 'Yu Mincho',serif;text-decoration:underline;text-underline-offset:5px;color:inherit;text-align:center}
+
+
+.publicDiscs .press{position:relative;display:flex;flex-direction:column}
+.press .curator{color:#f4ce96;font:15px/1.6 "Yu Mincho",serif;letter-spacing:.06em;margin-bottom:14px}
+.press:has(.curator){border-top:1px solid #bb936577;padding-top:14px}
+.press .takePicker{order:2;width:100%;font:inherit;font-size:15px;min-height:44px;border:1px solid #b8926288;border-radius:3px;padding:0 8px;background:#211830;color:#ffe2ac;cursor:pointer}
+.press .takePicker:focus-visible{outline:2px solid #ffe1a6;outline-offset:3px}
+.press:not(:has(.takePicker)) .take+.take:not([hidden]){margin-top:1em}
+.press:has(.takePicker) .take{margin-top:0}
+.press .take[hidden]{display:none}
+@media(max-width:540px){.press .curator{font-size:13px;letter-spacing:0}.publicDiscs .labelHead h2 small{display:block}}
+
+
+.publicDiscs .listeningNote{margin:.5em 0 0;font:14px/1.85 "Yu Mincho",serif;color:#ecd4b4}
+.salon section:has(.song[data-disc="horizon-of-recognition"]:not([hidden])){gap:5%}
+.salon section:has(.song[data-disc="horizon-of-recognition"]:not([hidden])) .song{width:30%;min-width:0;overflow-wrap:anywhere}
+.salon section:has(.song[data-disc="horizon-of-recognition"]:not([hidden])) .song b{top:9.35vw}
+@media(max-width:980px),(max-aspect-ratio:5/6){
+ .salon section:has(.song[data-disc="horizon-of-recognition"]:not([hidden])) .song b{top:calc(min(88vw,530px)*.231 + 12px)}
+ .salon section:has(.song[data-disc="horizon-of-recognition"]:not([hidden])) .song strong{margin-left:0}
+ .salon section:has(.song[data-disc="horizon-of-recognition"]:not([hidden])) .song b{display:none}
+}
+@media(max-width:540px){
+ .publicDiscs .labelHead h2{display:block;letter-spacing:.04em;white-space:nowrap}
+ .publicDiscs .labelHead h2 small{font-size:13px;margin-top:.45em}
+ .publicDiscs .labelHead{gap:4px}
+ .publicDiscs .labelHead a{font-size:13px}
+}

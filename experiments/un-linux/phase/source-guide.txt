@@ -1,0 +1,57 @@
+書庫の奥付　／　ソースをひらく
+
+端末の uname -r から
+BusyBox の coreutils/uname.c にある uname_main が、C ライブラリーの uname を呼ぶ。
+カーネル側は Linux の kernel/sys.c で newuname を探すとよい。
+ブラウザーでこの仕組みを動かす工夫は、unkernel の kernel/patches/linux/series から読める。
+
+照合と展開
+四つのアーカイブとこの手引き、SHA256SUMS、sources.json、licenses.json を
+同じ空の作業ディレクトリーに保存する。GNU/Linux 上で、一般ユーザーとして実行する。
+Linux は展開すると数 GB の領域が必要になる。
+
+    sha256sum -c SHA256SUMS
+    tar xf unkernel-8c60aa603a3e57e385b2abc7217702faf9a6cf81.tar.gz
+    tar xf linux-7.3.8.tar.xz
+    tar xf busybox-1.37.0.tar.bz2
+    tar xf alpine-busybox-b52cea3aa8201f39769a614bd1a3d422eafc8a1c.tar.gz
+
+Linux 7.3.8 と unkernel 0.3.0-261211-8c60aa6
+Git 管理外で、展開直後の Linux に移植差分を順番に適用する例。
+
+    (
+      set -e
+      patches="$PWD/unkernel-8c60aa603a3e57e385b2abc7217702faf9a6cf81/kernel/patches/linux"
+      cd linux-7.3.8
+      while read -r p
+      do
+        git apply --whitespace=nowarn "$patches/$p"
+      done < "$patches/series"
+      ls arch/wasm/configs/kw_defconfig
+    )
+
+上流のビルドを追う場合は unkernel の .github/workflows/release.yml と kernel/build.sh を参照。
+スクリプト自身も Linux を取得してパッチを適用する。上の読解用ツリーへの二重適用に注意。
+https://github.com/pithings/unkernel/tree/8c60aa603a3e57e385b2abc7217702faf9a6cf81
+https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz
+
+BusyBox 1.37.0 と Alpine Linux 3.24 aarch64
+main/busybox/ は Alpine の aports から当該ディレクトリーだけを収録。
+APKBUILD の source、prepare、build と busyboxconfig を参照。
+Alpine の abuild 環境で busybox-static 1.37.0-r32 を作るためのレシピと差分を含む。
+unkernel の guest/base/pins.sh と guest/base/build.sh がパッケージと取り込み方を示す。
+https://busybox.net/downloads/busybox-1.37.0.tar.bz2
+https://github.com/alpinelinux/aports/tree/b52cea3aa8201f39769a614bd1a3d422eafc8a1c/main/busybox
+
+照合した範囲
+sources.json の wasm、apk、busybox はそれぞれ unkernel.wasm、Alpine パッケージ、
+その中の bin/busybox.static の SHA-256。実行ファイル全体が Wasm 内に一度現れる。
+npm の配布物と来歴情報、上流の固定版、各入力のハッシュを照合した。
+ビルドには別途ツールチェーンと依存物が要る。再ビルドによるバイト一致は未確認。
+SHA256SUMS は手元のファイル確認用。署名の検証は含まない。
+
+利用条件
+unkernel の LICENSE-MIT、LICENSE、THIRD-PARTY.md、Linux の COPYING と LICENSES、
+BusyBox の LICENSE、各ファイルの表示を参照。Alpine の各パッチにも原著者の記載がある。
+unkernel の npm 表記は MIT AND GPL-2.0-only。THIRD-PARTY.md は独自部分を
+GPL-2.0-or-later、SDK を MIT と記している。構成要素ごとの原文を奥付に収録した。

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "@xterm/addon-fit",
+    "version": "0.11.0",
+    "scope": "addon-fit",
+    "license": "MIT",
+    "digest": "c434897a5a6c56ce8b89647531e8f25396ff288e331277615c895916ac2e6d25"
+  },
+  {
+    "name": "@xterm/xterm",
+    "version": "6.0.0",
+    "scope": "xterm",
+    "license": "MIT",
+    "digest": "3474bccef5e42b233c8241e6b4fc2b78555f8a775a9e5a84d0d4b1cf724b20d9"
+  },
+  {
+    "name": "unkernel",
+    "version": "0.3.0-261211-8c60aa6",
+    "scope": "kernel",
+    "license": "MIT AND GPL-2.0-only",
+    "digest": "25ee2244116a250c17798f903cebafa8da41f310ee732b6f594c53217e8e3965"
+  }
+]

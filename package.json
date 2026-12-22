@@ -1,25 +1,16 @@
 {
- "scripts": {
-  "build:ogp": "node scripts/build-ogp.cjs",
-  "build": "node scripts/normalize-software-media.cjs && npm run build:ogp && node scripts/build-latest-activity.cjs && astro build && node scripts/copy-static-assets.cjs",
-  "build:artwork": "python scripts/build-artwork-webp.py",
-  "build:latest": "node scripts/build-latest-activity.cjs",
-  "check:content": "node scripts/check-content.cjs",
-  "serve:dist": "node scripts/serve-static.cjs dist 4173",
-  "smoke:site": "node scripts/smoke-site.cjs",
-  "fetch:stream": "node scripts/fetch-stream-data.cjs",
-  "fetch:soundcloud": "node scripts/fetch-soundcloud-data.cjs",
-  "refresh:software": "node scripts/refresh-software-releases.cjs",
-  "refresh:dictionary": "node scripts/refresh-dictionary-data.cjs"
- },
- "devDependencies": {
-  "@astrojs/sitemap": "^3.7.3",
-  "astro": "^7.0.4",
-  "gray-matter": "^4.0.3",
-  "marked": "^18.0.5",
-  "marked-footnote": "^1.4.0",
-  "playwright": "^1.60",
-  "sharp": "^0.35.3",
-  "wrangler": "^4.95"
- }
+  "name": "usagi-network",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "cd experiments/un-linux && node serve.mjs rc5p"
+  },
+  "dependencies": {
+    "sharp": "0.35.3",
+    "parse5": "7.3.0",
+    "marked": "18.0.5",
+    "gray-matter": "4.0.3",
+    "marked-footnote": "1.4.0"
+  }
 }

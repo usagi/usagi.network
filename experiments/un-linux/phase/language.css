@@ -1,0 +1,56 @@
+.langKey{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:40px;padding:0 .55em;color:#ffe0a3;border:1px solid #dfbd775e;background:#100e23aa;border-radius:2em;letter-spacing:.06em;font:15px Georgia,serif;cursor:pointer}
+.langKey:hover,.langKey:focus-visible{background:#503552;color:#fff}
+.langKey:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wayfinding .langKey{margin-left:1em}
+.roomKeys .langKey{font-size:13px;min-height:34px;margin-inline:6px}
+:lang(en) #library nav small{display:none}
+:lang(en) #library nav a{justify-content:center}
+:lang(en) #library .by small{letter-spacing:0}
+:lang(en) #directory nav a small{display:none}
+:lang(en) #directory nav a{font-family:Georgia,serif;letter-spacing:.01em}
+:lang(en) #library .by span{letter-spacing:0}
+:lang(en) #instrument :is(button,label){letter-spacing:0}
+:lang(en) .readingBar{letter-spacing:0;gap:.4em}
+:lang(en) .readingBar button{letter-spacing:0}
+:lang(en) #reader .shelfNav{letter-spacing:0}
+:lang(en) .atlasKey{letter-spacing:0}
+:lang(en) .wayfinding{font-family:Georgia,serif}
+:lang(en) #journal :is(h2,strong,summary){letter-spacing:0;text-wrap:balance}
+@media(max-width:680px){
+ .roomKeys .langKey{display:none}
+ .wayfinding .langKey{margin-left:6px;font-size:13px}
+ .wayfinding a{padding-left:8px}
+ .wayfinding .atlasKey{padding-right:8px}
+ :lang(en) .readingBar button{font-size:13px}
+ :lang(en) .shelfNav a{font-size:13px}
+ :lang(en) #library .by span{max-width:13em;font-size:11px}
+ :lang(en) .atlasHead h2{font-size:18px;letter-spacing:0}
+}
+@media print{.langKey{display:none}}
+
+
+html:lang(en) .readingBar .atlasKey:after{display:none}
+html:lang(en) .studyWillPause .studyLink:after{content:'Opening pauses playback'}
+html:lang(en) .studyWillPause .atlasBody a[href="/music-box/notes/"] small:after{content:'Pauses music'}
+html:lang(en) #library .by small{margin-left:-.23em}
+@media(max-width:680px){
+ html:lang(en) #ribbon b:after{content:'Mark';font-size:13px}
+ html:lang(en) #reader.atDesk .readingBar{column-gap:5px}
+ html:lang(en) #reader.atDesk .roomKeys{gap:4px}
+}
+
+
+
+@media(max-width:540px){
+ #directory .atlasHead{gap:.6em}
+ #directory .atlasHead>svg{display:none}
+ #directory .atlasHead .langKey{margin-right:.4em}
+ html:lang(en) #reader.atDesk .roomKeys{--side:5px}
+ html:lang(en) #reader.atDesk #otherShelf{font-size:0;min-width:30px}
+ html:lang(en) #reader.atDesk #otherShelf:after{content:'♫';font-size:18px}
+ html:lang(en) #reader.atDesk #ribbon{min-width:28px}
+ html:lang(en) #reader.atDesk #ribbon b:after{display:none}
+ html:lang(en) #reader.atDesk .readingBar{gap:4px}
+}
+@media(max-width:380px){#directory .atlasHead h2{font-size:16px}}
+

@@ -1,0 +1,467 @@
+main.workshop,#plain{width:100%;max-width:none;margin:0;outline:none}
+#plain>header{padding:18px 5%;color:#fbd897}
+#plain a{color:inherit}
+body:not(.direct) #plain{display:none}
+.atelier,.atelier *{box-sizing:border-box}
+.atelier{--honey:#ffdb94;--edge:#d5af704d;--silk:#fff2db;--quiet:#c6c1d9;--night:#090b21;color:var(--silk);font:16px/1.75 'Segoe UI','Yu Gothic UI',sans-serif;background:radial-gradient(ellipse at 74% 12%,#302446,transparent 65%),var(--night);min-height:100vh;padding-bottom:90px;overflow-wrap:anywhere}
+.atelier :is(article,section,header,nav){position:static;inset:auto;display:block;max-width:none;width:auto;height:auto;aspect-ratio:auto;margin:0;padding:0;font:inherit;letter-spacing:normal;animation:none;background:none;overflow:visible;border:none}
+.atelier [hidden]{display:none!important}
+.atelier img,.atelier canvas{position:static;max-width:100%;height:auto;display:block}
+.atelier a,.atelier summary,.atelier button{color:var(--honey);cursor:pointer;text-decoration:none;text-underline-offset:5px}
+.atelier a:hover,.atelier summary:hover,.atelier button:hover{color:white;text-decoration:underline}
+.atelier :focus-visible{outline:2px solid #ffdc94;outline-offset:3px}
+.atelier :focus:not(:focus-visible){outline:none}
+.atelier .lane{display:flex;justify-content:center;align-items:center;background:#0d0c20;border-bottom:1px solid var(--edge)}
+.atelier .lane a{padding:12px clamp(12px,3vw,48px);font:16px Georgia,serif;color:var(--quiet);position:relative}
+.atelier .lane a{text-align:center}
+.atelier .lane small{display:block;font:14px/1.4 "Yu Mincho",serif;margin-top:3px}
+.atelier .lane a+a:before{content:'';position:absolute;left:0;top:33%;height:34%;border-left:1px solid var(--edge)}
+.atelier .lane a[aria-current]{color:var(--honey);box-shadow:inset 0 -2px var(--honey)}
+.atelier .benchHero{position:relative;height:clamp(235px,23vw,405px);background:linear-gradient(90deg,#08091f77,#09091c33 38%,transparent 62%),url(/workshop.webp) 50% 48%/100% auto;border-bottom:1px solid #ae8347;display:grid;align-items:center;text-shadow:0 2px 6px #06051c}
+.benchHero>div{padding-left:max(5%,(100% - 1300px)/2)}
+.benchHero span,.atelier .serial{color:var(--honey);font:600 13px/1.65 Georgia,'Yu Mincho',serif;letter-spacing:.14em}
+.atelier .benchHero :is(h1,a){margin:10px 0 14px;color:var(--silk);display:block;width:fit-content;font:normal clamp(58px,7.8vw,145px)/1 Georgia,serif;letter-spacing:-.045em}
+.benchHero p{font:clamp(14px,1.2vw,20px)/1.7 'Yu Mincho',serif;margin:0}
+.atelier .benchHero canvas{position:absolute;inset:auto auto 28% 59%;width:26%;height:75%;pointer-events:none;filter:drop-shadow(0 0 6px #c8a0ff)}
+.atelier .bench{width:min(92%,1300px);margin:clamp(27px,3vw,52px) auto;display:grid;grid-template-columns:minmax(260px,24%) minmax(0,1fr);gap:4%}
+.bench aside{position:static;inset:auto;background:none;padding:0;border-right:1px solid var(--edge);padding-right:clamp(12px,2vw,32px)}
+.atelier .serial{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.serial small{font:13px/1.6 Georgia,serif;letter-spacing:.07em;color:var(--quiet)}
+.atelier .lookup{display:flex;align-items:center;gap:10px;margin:12px 0 3px;color:#efd39c;border-block:1px solid var(--edge);font-size:23px;padding-left:6px}
+.atelier .lookup input{width:100%;min-width:0;min-height:42px;background:transparent;color:var(--silk);border:0;font:15px 'Yu Gothic UI',sans-serif}
+.lookup input::placeholder{color:#aaa6c3}
+.bench output{display:block;font:14px/2 sans-serif;color:var(--honey)}
+.atelier .tool{display:grid;align-items:center;grid-template-columns:22px 37px 1fr;gap:10px;padding:13px 6px;border-bottom:1px solid #ffffff15;color:var(--silk)}
+.atelier .tool[aria-current]{text-decoration:none;color:var(--honey);background:linear-gradient(90deg,#f4c17024,transparent);box-shadow:inset 2px 0 var(--honey)}
+.atelier .tool:not([aria-current]):is(:hover,:focus-visible){color:#fff;text-decoration:none;background:linear-gradient(90deg,#c2b6ff19,transparent)}
+.atelier .tool:not([aria-current]):is(:hover,:focus-visible) b{text-decoration:underline;text-decoration-color:#cec0ec;text-underline-offset:.2em}
+.atelier .tool:focus-visible{outline:2px solid #bdefff;outline-offset:-2px}
+.tool i{font:13px Georgia;text-align:center;color:var(--honey)}
+.tool b{font:600 17px/1.1 Georgia}
+.tool span span{display:block;font-size:13px;color:var(--quiet)}
+.atelier .tool img,.tool svg{width:37px;height:37px;object-fit:contain;border-radius:8px}
+.companion .diagram{display:grid;place-items:center;color:var(--honey);background:radial-gradient(ellipse,#44355a77,transparent 70%)}
+.companion .diagram svg{width:min(80%,220px);stroke-width:.32}
+@media(max-width:800px){.companion .diagram svg{width:122px}}
+.atelier .plate{outline:none;margin-bottom:45px}
+.atelier .plate :is(h1,h2){font:clamp(32px,3.3vw,58px)/1.13 Georgia,serif;letter-spacing:-.025em;margin:14px 0 22px;text-wrap:balance}
+.atelier .plate h2 a{color:inherit}
+.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:4%;align-items:start}
+.layout strong{font:600 clamp(17px,1.4vw,23px)/1.65 'Yu Mincho',serif}
+.layout p,.annex p{color:#ded9e8;line-height:1.95;margin:10px 0 18px}
+.actions,.feature__actions,.dictionary-actions,.atelier .index-nav{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.atelier .actions a,.atelier .btn,.atelier .terms button{display:inline-flex;align-items:center;min-height:44px;font-size:15px;width:auto}
+.atelier .actions a:first-child,.atelier .dictionary-actions a:first-child,.atelier .terms :is(button,a.btn){padding:0 18px;color:#241729;background:linear-gradient(115deg,#fff1c9,#eabb72);border:1px solid #ffe4a1;border-radius:2px;font-weight:600}
+.atelier .glass{display:block;position:relative;border:1px solid #c49a5f;padding:6px;box-shadow:inset 0 0 0 3px #151126,inset 0 0 0 4px #99744299,0 16px 30px #08051977;background:#100f21;cursor:zoom-in}
+.atelier .glass img{width:100%;object-fit:contain;background:#090816}
+.layout .glass img{aspect-ratio:1.62}
+.glass span{display:block;text-align:center;padding:7px 0 2px;font-size:13px;letter-spacing:.12em}
+.atelier .plate ul{display:flex;flex-wrap:wrap;gap:6px 20px;margin:25px 0 18px;padding:17px 0;border-block:1px solid var(--edge);list-style:none;color:var(--quiet);font-size:14px}
+.plate li:before{content:'✧';margin-right:.5em;color:var(--honey)}
+.exitLine{display:flex;justify-content:space-between;gap:24px;text-align:right}
+.exitLine a:first-child:not(:last-child){text-align:left}
+.exitLine a:last-child{margin-left:auto}
+.detailPage .exitLine a:only-child{margin-left:0}
+.atelier .loupe{padding:0;max-width:96vw;max-height:96dvh;background:#100f21;border:1px solid #bc985c;color:var(--silk)}
+.loupe::backdrop{background:#030317e8}
+.atelier .loupe button{position:sticky;top:0;display:block;width:100%;background:#16112b;font-size:16px;text-align:right;padding:0 18px;height:44px}
+.atelier .loupe img{width:auto;max-width:100%;max-height:calc(96dvh - 50px);cursor:zoom-out;object-fit:contain}
+.annex{max-width:1140px;margin:auto;padding:5vw min(5vw,48px);background:linear-gradient(#0d0d20a6,#0d0d20 320px),url(/workshop.webp) top center/auto 330px no-repeat}
+.atelier .annex h1{font:clamp(40px,6vw,84px)/1.14 Georgia;margin:12px 0 22px;letter-spacing:-.03em}
+.annex h2{font:32px/1.3 Georgia,'Yu Mincho',serif;color:var(--honey);margin:26px 0 18px}
+.annex h3{font-size:21px;margin:10px 0}
+.atelier .annex :is(.dictionary-section,.strip,.feature){border-top:1px solid var(--edge);margin-top:32px;padding-top:10px;scroll-margin-top:110px}
+.atelier .annex :is(.feature,.dictionary-hero,.dictionary-fields,.dictionary-use__methods,.dictionary-ime-guides){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.annex .samples{align-self:center}
+.samples a{display:block;margin:10px 0}
+.dictionary-stats,.dictionary-provenance dl,.dictionary-specimen__row,.dictionary-field__meta{display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between}
+.dictionary-stats dd,.annex dd{margin:0}
+.dictionary-stats dd{font:26px Georgia}
+.dictionary-specimen{border:1px solid var(--edge);background:#16142bde;padding:24px;align-self:center}
+.atelier .dictionary-specimen img{display:none}
+.dictionary-specimen__row{border-top:1px solid var(--edge);padding:10px 0}
+.annex :is(dt,.sub,.dictionary-eyebrow,.dictionary-field__meta,.dictionary-specimen__head){color:var(--honey);font-size:14px;letter-spacing:.05em}
+.atelier .index-nav{margin:30px 0}
+.atelier .terms{width:100%;margin:0;position:static}
+.atelier .terms summary{font:16px/1.7 'Yu Gothic UI',sans-serif}
+.terms>div{margin:15px 0;max-height:50vh;overflow:auto;background:#ffefd7;color:#30202d;padding:18px}
+.atelier .terms div :is(h2,a){color:#77412b;font-size:inherit;text-decoration:underline}
+@media(max-width:1050px){.layout{grid-template-columns:1fr;gap:22px}.atelier .benchHero{background-size:cover}.benchHero p{max-width:43%}}
+@media(max-width:820px){
+ .atelier .bench,.atelier .annex :is(.feature,.dictionary-hero,.dictionary-fields,.dictionary-use__methods,.dictionary-ime-guides){grid-template-columns:1fr;gap:24px}
+ .bench aside{border:0;padding:0}
+ .tools{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+ .atelier .tool{grid-template-columns:30px 1fr;gap:6px;line-height:1.3;padding:11px 5px}
+ .tool i{display:none}.tool b{font-size:15px}.tool span span{font-size:12px;margin-top:4px}
+ .atelier .tool img,.tool svg{width:29px;height:29px}
+ .plates{min-width:0}
+ .atelier .benchHero{height:clamp(190px,36vw,265px);background-size:cover;background-position:62% 50%}
+ .atelier .benchHero canvas{left:54%;width:40%;height:65%;bottom:32%}
+ .atelier .benchHero :is(h1,a){font-size:clamp(38px,10vw,58px)}
+ .benchHero p{font-size:13px}.benchHero span{font-size:11px}
+ .atelier .lane a{font-size:15px;padding-inline:10px}
+ .atelier .serial{font-size:12px;letter-spacing:.06em}
+ .atelier .annex .feature{gap:8px}
+ .annex .samples{display:flex;flex-wrap:wrap;gap:5px}
+ .samples .glass{width:48%}
+}
+@media(max-width:400px){.atelier .tool{grid-template-columns:23px 1fr;padding:8px 2px}.atelier .tool img,.tool svg{width:23px;height:23px}.tool b{font-size:14px}}
+@media(max-width:820px){.benchHero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#060823ed,transparent 64%)}.benchHero>div{position:relative}.benchHero span{font-size:10px;letter-spacing:.07em}}
+
+
+
+.dictionary-specimen__head,.dictionary-specimen__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 0;letter-spacing:.05em}
+.dictionary-specimen__foot{font-size:12px;color:var(--quiet)}
+.dictionary-specimen__row{display:grid;grid-template-columns:1fr 1fr .6fr .8fr;gap:8px}
+.annex .terms div h2{margin:1em 0 .4em;text-decoration:none;font-weight:bold}
+.annex .terms div p{color:#30202d}
+.annex .terms div li{margin:.5em 0}
+@media(max-width:820px){
+ .detailPage .plates{grid-row:1}
+ .detailPage .benchHero{height:134px}
+ .dictionary-specimen__row{grid-template-columns:1fr 1fr}
+ .dictionary-specimen__row :is(small,em){font-size:13px;color:var(--quiet)}
+ .dictionary-specimen__foot{display:none}
+ .atelier .detailPage .plate{margin-bottom:0}
+ .atelier .index-nav{gap:4px 14px}
+ .atelier .index-nav a{padding:0;border:0}
+}
+@media(max-width:480px){
+ .detailPage .benchHero p{display:none}
+ .layout p{font-size:15px}
+ .atelier .plate :is(h1,h2){font-size:29px}
+}
+
+/* Product comparison uses the same catalogue and links as the single view. */
+.atelier :is(.compare,.domains button,.turn button,.dictionary-field button){
+ font:15px/1.5 'Yu Gothic UI',sans-serif;height:auto;width:auto;min-height:40px;padding:4px 8px;border:0;background:none
+}
+.atelier .bench aside .compare{margin:0 0 0 auto;width:auto;min-height:44px;padding:6px 8px;color:var(--honey);font-size:14px;letter-spacing:normal}
+.atelier .compare:before{content:'';display:inline-block;width:13px;height:10px;border:1px solid currentColor;background:linear-gradient(to right,transparent 46%,currentColor 46% 54%,transparent 54%);margin-right:7px}
+.atelier .bench aside .compare[aria-pressed=true]{color:#211432;background:#ffda91}
+.comparing .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:24px 4%}
+.atelier .comparing .plate{border-top:1px solid #a48353;position:relative;margin:0;padding:15px 0 24px}
+.comparing .plate .layout{display:contents}
+.comparing .serial{letter-spacing:.03em}
+.atelier .comparing h2{font-size:clamp(23px,2vw,30px);margin:10px 0}
+.comparing .layout :is(p,.actions),.comparing .glass span,.comparing .exitLine{display:none}
+.comparing .layout strong{font-size:15px}
+.comparing .glass{margin-top:12px;padding:3px}
+.comparing .glass img{aspect-ratio:2}
+.atelier .comparing .plate ul{margin:12px 0 0;border:0;padding:0;gap:0 14px}
+ .comparing .plate h2 a:after{content:' ›';color:var(--honey);font-size:.72em}
+.atelier:has(.lexicon){background:radial-gradient(ellipse 70% 740px at 70% 12%,#26244b,transparent),#090e21}
+.atelier .lexicon{max-width:1330px;background:none;padding-block:clamp(24px,3vw,50px)}
+.atelier .dictionary-hero{align-items:start}
+.starIndex{min-width:0;padding-inline:3%;color:var(--silk)}
+.atelier .starIndex canvas{height:auto;width:min(100%,540px);margin:-2% auto 0;background:radial-gradient(ellipse closest-side,#19133122 30%,#73579021 75%,transparent)}
+.starCaption{text-align:center;font:15px 'Yu Mincho',serif;letter-spacing:.15em;color:#ebd9ba;margin:6px 0 18px}
+.starIndex label{display:flex;align-items:center;gap:12px;padding:5px 12px;border-block:1px solid #eed39980;background:#05091b66;color:var(--honey);font-size:14px}
+.starIndex input{background:none;color:var(--silk);font:16px 'Yu Gothic UI',sans-serif;min-width:0;flex:1;height:40px;border:none}
+.starIndex input::placeholder{color:var(--quiet)}
+.domains,.turn{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;padding-block:5px}
+.atelier .domains button{color:var(--field);font-size:14px}
+.domains button:before{content:'✦';padding-right:4px}
+.domains button.pointed,.domains button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor;background:#ffffff0c}
+.starIndex ol{padding:0;margin:0}
+.starIndex li{display:grid;grid-template-columns:1fr 1fr .9fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #ededff21;font-size:15px}
+.starIndex li b{font:600 17px 'Yu Mincho',serif}
+.starIndex li small,.matches{color:var(--quiet);font-size:14px}
+.turn{justify-content:space-between}
+.turn button:disabled{opacity:.45;cursor:default}
+.dictionary-specimen.withStars{padding:8px 15px}
+@media(min-width:821px){
+ .atelier .annex .dictionary-hero:has(.withStars){grid-template-rows:auto 1fr}
+ .starIndex{grid-column:2;grid-row:1/3}
+ .dictionary-specimen.withStars{grid-column:1;align-self:start}
+}
+.dictionary-field{border-top:1px solid var(--edge);padding-top:12px}
+.atelier .stage{background:none;max-width:1350px;padding-top:0}
+.atelier .soundStage{margin:0 calc(-1 * min(5vw,48px));padding:0 min(5vw,48px);display:flex;align-items:center;min-height:clamp(220px,26vw,365px);background:linear-gradient(90deg,#101026 5%,#101026f5 25%,transparent 64%),url(/assets/beatsaber/custom_saber/vulpisfoglia/image/0.jpg) right 50%/70% auto no-repeat,#101026;border-bottom:1px solid var(--edge)}
+.soundStage span{font:13px Georgia;letter-spacing:.13em;color:var(--honey)}
+.atelier .soundStage h1{font-size:clamp(46px,7vw,107px);text-shadow:0 0 18px #171329}
+.stage .music-note{margin-top:24px;color:#e0dbea}
+.atelier .stage .feature{grid-template-columns:1.3fr 1fr;align-items:start;gap:4%;border:none;margin-top:0}
+.atelier .stage .samples{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;align-self:start}
+.atelier .stage .samples a{margin:0}
+.atelier .stage .glass{width:100%;padding:4px}
+.atelier .stage .samples:has(.glass+.glass){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.stage .samples .watchSample{grid-column:1/-1;justify-self:start}
+.stage .samples .glass span{letter-spacing:.04em}
+@media(min-width:821px){
+ .atelier .stage .feature:has(.glass){grid-template-columns:1.8fr 1fr}
+}
+.atelier .stage .glass img{aspect-ratio:16/9}
+.stage .trace{margin:0;background:radial-gradient(ellipse at center,#241e45,#090921);border-block:1px solid #977a5c;width:100%}
+.stage .trace svg{display:block;width:100%}
+.stage figcaption{color:var(--quiet);text-align:center;padding:8px;font-size:14px}
+@media(max-width:1050px){
+ .comparing .plates{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+ .atelier .stage .feature{grid-template-columns:1fr;gap:20px}
+ .atelier .starIndex canvas{max-width:450px}
+ .starIndex{padding:0}
+ .atelier .soundStage{background-size:auto,85% auto;background-position:center,right top;align-items:end;padding-bottom:14px;background-image:linear-gradient(30deg,#0c0b23 15%,transparent 75%),url(/assets/beatsaber/custom_saber/vulpisfoglia/image/0.jpg)}
+ .atelier .soundStage h1{margin:4px 0}
+ .soundStage span{font-size:11px}
+ .comparing .tools{display:none}
+ .comparing .plate .layout{display:block}
+ .comparing .plate .glass{width:32%;float:right;margin:0 0 4px 8px}
+ .comparing .plate .layout>div{float:left;width:64%}
+ .comparing .plate ul{clear:both}
+}
+
+.atelier .bench{scroll-margin-top:88px}
+.atelier .plate li button{font:inherit;width:auto;height:auto;padding:4px 0;background:none;border:none;text-decoration:underline dotted;text-underline-offset:4px}
+.atelier .plate li button[aria-pressed=true]{color:#a2f8ef;text-decoration-style:solid}
+.atelier .plate ul{align-items:center}
+.atelier .loupe:has(.frameStrip){width:min(94vw,150dvh);margin:auto}
+.atelier .loupe .frameStrip{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-right:105px;background:#16112b;text-align:center;font-size:14px}
+.atelier .loupe .frameStrip button{width:auto;padding:0 10px;font-size:14px;white-space:nowrap}
+.atelier .loupe .frameStrip+button{position:absolute;top:0;right:0;width:auto}
+.atelier .loupe .frameStrip~img{margin:auto;max-height:calc(94dvh - 90px)}
+@media(max-width:660px){
+ .atelier .loupe .frameStrip{padding:0 80px 0 0;flex-wrap:wrap;gap:0}
+ .frameStrip span{order:-1;width:100%;padding:8px 0 0 10px;text-align:left}
+ .atelier .loupe .frameStrip+button{padding:0 6px;font-size:14px}
+}
+
+
+/* Keep the lookup and its answers together above the star chart on phones. */
+@media(max-width:820px){
+ .atelier .lexicon{padding-top:12px}
+ .atelier .lexicon h1{margin:6px 0 12px;font-size:clamp(30px,7.7vw,48px)}
+ .lexicon .dictionary-hero__copy p{line-height:1.65;margin:8px 0}
+ .lexicon .dictionary-stats{margin:12px 0}
+ .lexicon .dictionary-download-note{font-size:14px}
+ .atelier .lexicon .dictionary-hero{gap:10px}
+ .starIndex{display:flex;flex-direction:column}
+ .starIndex .starCaption,.starIndex canvas{order:1}
+ .atelier .starIndex canvas{margin:8px auto 0}
+ .starIndex .starCaption{margin:5px 0 16px}
+}
+
+.atelier .stage .index-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.atelier .stage .index-nav a{display:flex;flex-direction:column;gap:5px;padding:0 0 9px;border:0;border-bottom:1px solid var(--edge);color:var(--silk);font:15px/1.5 "Yu Mincho",serif}
+.atelier .stage .index-nav :is(svg,img){display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0d0d26;margin-bottom:6px}
+.atelier .stage .index-nav b{font:normal clamp(17px,1.75vw,24px) Georgia;color:var(--honey)}
+.atelier .stage .index-nav a:hover{border-color:var(--honey)}
+.atelier .stage .index-nav a:last-child{grid-column:1/-1;justify-self:end;color:var(--honey);border:none;padding:6px 0}
+.atelier .stage .watchSample{color:var(--honey);padding:12px 0;min-height:44px;border-bottom:1px solid var(--edge)}
+.watchSample small{color:var(--quiet);font:14px Georgia}
+.atelier .stage .strip{scroll-margin-top:0}
+@media(max-width:820px){
+ .atelier .stage .index-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .atelier .stage .index-nav a:last-child{grid-column:auto;align-self:center;justify-self:center}
+ .atelier .stage .samples .watchSample{width:100%}
+}
+
+.atelier .plate :is(h1,h2){margin-bottom:9px}
+.compat{font:15px/1.65 "Yu Gothic UI",sans-serif;color:#e7e0ed;margin:0 0 18px}
+.compat span{color:var(--honey);font-size:13px;margin-right:.5em}
+.comparing .compat{font-size:14px;margin-bottom:8px}
+.atelier .fieldNotes{border-left:2px solid var(--honey);padding:0 0 0 1.25em;margin:2em 0}
+.atelier .plate .fieldNotes h2{color:var(--silk);font:600 clamp(19px,2vw,26px)/1.45 "Yu Mincho",serif;margin:0}
+.fieldNotes b{font-weight:500;color:var(--honey)}
+.fieldNotes p{line-height:1.95;max-width:42em;margin:.65em 0;color:#ded9e8}
+.termNote:not(:empty){color:var(--quiet);font:14px/1.7 "Yu Gothic UI",sans-serif;margin:4px 0 14px}
+.atelier .plate .toIndex{display:none}
+@media(max-width:820px){
+ .atelier .plate .toIndex{display:inline-flex;align-items:center;min-height:42px;padding:0;background:none;border:0;font:14px/1.5 "Yu Gothic UI",sans-serif;color:var(--honey);width:auto}
+ .atelier .plate .serial small{order:2;flex-basis:100%}
+ .atelier .plate .serial{gap:0 6px}
+ .atelier .plate .serial span{letter-spacing:.06em}
+}
+
+a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;padding:12px 8px;font:16px/1.65 'Yu Mincho',serif;text-decoration:underline;text-underline-offset:5px;color:inherit;text-align:center}
+
+/* 展示室の案内帯。通常リンクは静的な本文にも通じる。 */
+.atelier .departments{display:block;width:min(92%,1300px);margin:auto;position:relative;border-bottom:1px solid var(--edge)}
+.atelier .departments nav{display:flex;margin-right:15rem}
+.atelier .departments nav a{flex:1;position:relative;display:grid;justify-content:center;padding:14px 6px;color:var(--quiet);text-align:center}
+.departments nav a+a:before{content:"";height:36%;width:1px;background:var(--edge);position:absolute;left:0;top:32%}
+.departments b{font:600 17px/1.55 "Yu Mincho",serif;letter-spacing:.08em}
+.departments small{font:13px/1.6 "Yu Gothic UI",sans-serif}
+.atelier .departments a[aria-current]{color:var(--honey);background:linear-gradient(0deg,#ffce6917,transparent 90%);box-shadow:inset 0 -2px var(--honey)}
+.departments a[aria-current]:after{content:"";width:7px;height:7px;position:absolute;bottom:-2px;left:50%;background:var(--honey);transform:rotate(45deg);box-shadow:0 0 12px #ffcd63}
+.atelier .packageDesk{position:static;margin:0;font-size:14px;color:var(--quiet)}
+.atelier .packageDesk summary{position:absolute;right:0;top:12px;padding:12px 0;min-height:44px;list-style:none}
+.packageDesk>div{padding:18px 0;border-top:1px solid var(--edge);max-width:72ch}
+.atelier .packageDesk summary::before,.packageDesk summary::marker{content:none}
+.atelier .diagram .expression{stroke-width:1;width:min(100%,365px);font:16px Georgia,"Yu Mincho",serif}
+.packageDesk summary:after{content:" ＋";margin-left:.5em}
+.packageDesk[open] summary:after{content:" －"}
+.packageDesk p{margin:6px 0 12px}
+.atelier .departments+.bench{margin-top:26px}
+.atelier .references{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:960px){
+ .atelier .departments nav{margin:0}
+ .atelier .packageDesk summary{position:static;padding:10px 4px;text-align:right}
+ .atelier .departments+.bench{margin-top:4px}
+ .atelier .lookup{margin-top:0}
+}
+@media(max-width:650px){
+ .departments small{display:none}
+ .departments b{font-size:clamp(13px,3.5vw,16px);letter-spacing:0}
+ .atelier .departments nav a{flex:auto;padding:14px 1px;white-space:nowrap}
+ .atelier .benchHero{height:165px}
+ .atelier .benchHero p{max-width:50%}
+ .atelier .benchHero canvas{bottom:24%}
+ .atelier .bench:not(.comparing) .tool{min-height:56px}
+}
+
+/* ELES — each branch carries the number of surviving works. */
+.atelier .comparing .elesLab,.atelier .bench:not(.comparing) .labReady .diagram{display:none}
+.atelier .bench:not(.comparing) .labReady .layout{display:block}
+.atelier .bench:not(.comparing) .labReady h2{font-size:clamp(24px,3vw,40px);margin-bottom:12px}
+.elesLab{color:var(--silk);margin:14px 0 22px;min-width:0;line-height:1.55}
+.elesLab .formulaHead,.elesLab .samplesRow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.elesLab .formulaHead{color:var(--honey);font:15px/2 Georgia,"Yu Mincho",serif}
+.formulaHead span{color:var(--quiet);font-size:12px;letter-spacing:.1em}
+.atelier .elesLab input{width:100%;height:48px;font:clamp(16px,1.5vw,21px)/1.5 Consolas,monospace;color:var(--silk);border:1px solid #bb955a99;border-radius:3px;background:#08091eaa;padding:0 12px}
+.elesLab input[aria-invalid=true]{border-color:#ffa598}
+.elesLab .samplesRow{justify-content:start;gap:4px 16px}
+.atelier .elesLab button{background:none;border:0;width:auto;height:auto;min-height:42px;padding:2px;font:14px/1.5 "Yu Gothic UI",sans-serif;color:var(--quiet)}
+.atelier .elesLab button[aria-pressed=true]{color:var(--honey);text-decoration:underline;text-underline-offset:5px}
+.elesLab .logicDesk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(210px,1fr);border-block:1px solid var(--edge);background:radial-gradient(ellipse at 28% 45%,#352e53,#10112677 63%)}
+.underLens{min-width:0;padding:12px 0 8px}
+.treeWindow{overflow:auto;max-height:340px;scrollbar-color:#9e865c #17132a}
+.branchMap{position:relative;min-width:100%}
+.atelier .branchMap svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#eac78c;stroke-width:1}
+.branchMap path{vector-effect:non-scaling-stroke}
+.atelier .branchMap button{position:absolute;transform:translate(-50%,-50%);width:82px;height:48px;border:1px solid #aa9067;background:#19162f;color:#ffdc9c;border-radius:50%;font:600 15px/1.25 Georgia,"Yu Mincho",serif}
+.atelier .branchMap button.literal{border-radius:4px;border-color:#9d98b8;color:#f7f1ff;background:#252340}
+.branchMap button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.branchMap path.outside{stroke-dasharray:3 5;stroke-opacity:.46}
+.atelier .branchMap button.outside{background:#121326;color:#c2bbd2;border-color:#71677f}
+.atelier .branchMap button small{color:inherit;display:block;font:13px/1.25 "Yu Gothic UI",sans-serif}
+.atelier .branchMap button[aria-pressed=true]{color:#241a2e;text-decoration:none;background:linear-gradient(130deg,#fff0c7,#eac27d);box-shadow:0 0 22px #f9c88144}
+.atelier .branchMap button:hover{border-color:white;text-decoration:none;box-shadow:0 0 14px #ffde99aa}
+.underLens p,.matchesPane p,.elesLab details p{margin:6px 10px;color:var(--quiet);font-size:14px}
+.underLens p{text-align:center}
+.underLens .prompt{color:#ffceae;padding:30px 4px}
+.matchesPane{min-width:0;border-left:1px solid var(--edge);padding:14px 16px;background:#090a1f4d}
+.hitCount{font:600 16px/2 Georgia,"Yu Mincho",serif;color:var(--honey)}
+.atelier .elesLab .whole{color:var(--honey);text-decoration:underline;text-underline-offset:4px}
+.atelier .hitLinks a{display:flex;gap:10px;align-items:center;min-height:44px;border-top:1px solid #cec1de33;color:var(--silk);font:16px/1.4 Georgia,serif;padding:6px 0}
+.hitLinks a small,.hitLinks a span:last-child{color:var(--honey);font-size:13px}
+.hitLinks a span:last-child{margin-left:auto}
+.elesLab details{font-size:14px}
+.elesLab summary{padding:11px 0;min-height:44px}
+@media(max-width:1190px){
+ .elesLab .logicDesk{grid-template-columns:100%}
+ .matchesPane{border:0;border-top:1px solid var(--edge);padding:10px}
+ .elesLab .samplesRow{gap:0 8px}
+ .atelier .elesLab input{padding-inline:6px}
+}
+@media(forced-colors:active){
+ .branchMap path{stroke:CanvasText}
+ .atelier .branchMap button[aria-pressed=true]{outline:3px double Highlight}
+}
+.labSources,.labPages,.termGroup{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.labSources{border-bottom:1px solid var(--edge);margin-bottom:8px}
+.atelier .labSources button[aria-pressed=true]{box-shadow:inset 0 -2px var(--honey);text-decoration:none}
+.elesLab .elapsed,.elesLab .clearFormula{margin-left:auto}
+.elapsed,.labPages span,.dictMatch small{font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.elesLab .clearFormula{color:var(--honey)}
+.termMenu{padding:4px 16px}
+.termMenu b{display:block;margin:6px 0;color:var(--honey);font:16px/1.6 "Yu Mincho",serif}
+.termGroup{gap:6px;margin:5px 0 12px}
+.atelier .elesLab .termChoice{border:1px solid #9085a982;border-radius:4px;padding:4px 10px;color:var(--silk);background:#25203b}
+.atelier .elesLab .termChoice:hover{border-color:var(--honey)}
+.elesLab .termChoice small{color:var(--honey);font-size:13px}
+#logicHelp .termGroup{justify-content:center}
+.labPages{justify-content:space-between}
+.atelier .labPages button:disabled{opacity:.5;cursor:default}
+.dictMatch{display:grid;grid-template-columns:1fr auto;gap:0 8px;border-top:1px solid var(--edge);padding:5px 0}
+.dictMatch span{grid-column:1;font-size:14px;color:var(--quiet)}
+.dictMatch small{grid-area:1/2/3/3;align-self:center;max-width:10em}
+@media(max-width:650px){
+ .termMenu{padding:0 6px}
+ .labSources{gap:0 9px}
+ .atelier .labSources button,.atelier .samplesRow button{font-size:13px}
+ .atelier .elesLab .termChoice{padding:3px 7px}
+ .elesLab .elapsed{font-size:12px}
+ .treeWindow:has(.termMenu){max-height:none}
+ .elesLab .samplesRow{gap:0 6px}
+}
+
+/* Dictionary · vocabulary constellation */
+.skyMode .logicDesk{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+.skyMode .matchesPane{grid-column:1/-1;border-left:0;border-top:1px solid var(--edge)}
+.skyMode .underLens{align-self:center}
+.skyMode .hitLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.skyMode .hitCount{display:inline-block;margin-right:12px}
+.skyMode .elapsed{color:var(--honey);font:600 18px Georgia,serif}
+.skyStats{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:6px 0 10px;font-size:14px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.skyStats .median{color:var(--honey)}
+.skyStats .median:empty{display:none}
+.atelier .skyStats button{color:var(--honey);border:1px solid var(--edge);padding:0 12px;border-radius:4px;min-height:36px}
+.sky{align-self:center;padding:10px 8px;min-width:0;color:var(--quiet);text-align:center;background:radial-gradient(ellipse,#30213e33,#080c20aa);border-left:1px solid var(--edge)}
+.skyCaption{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font:16px/1.55 Georgia,"Yu Mincho",serif;color:var(--honey);overflow-wrap:anywhere}
+.atelier .sky canvas{width:100%;max-width:460px;margin:auto;cursor:crosshair}
+.skyLegend{display:flex;flex-wrap:wrap;gap:3px 14px;justify-content:center;font-size:13px}
+
+.skyLegend b{color:var(--silk);font-variant-numeric:tabular-nums}
+@media(max-width:1190px){
+ .skyMode .logicDesk{grid-template-columns:100%}
+ .sky{border-left:none;border-top:1px solid var(--edge)}
+ .atelier .sky canvas{max-width:400px}
+}
+@media(max-width:650px){
+ .skyMode .hitLinks{grid-template-columns:100%}
+ .skyMode .elapsed{font:14px Georgia,serif}
+ .skyStats{font-size:13px;gap:5px 10px}
+ .skyLegend{gap:3px 9px}
+ .skyMode .underLens{padding:4px 0}
+}
+.skyDial{position:relative;width:100%;max-width:460px;margin:auto}
+.skyPin{position:absolute;width:22px;height:22px;pointer-events:none;border:1px solid white;box-shadow:0 0 9px var(--honey);border-radius:50%;transform:translate(-50%,-50%)}
+.skyGuide{font-size:13px;color:var(--quiet);margin:2px auto 6px}
+.atelier .skyLegend button{font-size:13px;min-height:38px;border-bottom:1px solid var(--edge);padding:3px}
+.skyLegend button:before{content:"";display:inline-block;background:var(--star);width:8px;height:8px;border-radius:50%;margin:0 5px 1px 0;box-shadow:0 0 5px var(--star)}
+.atelier .skyPick{margin-top:12px;background:#121026;border-block:1px solid var(--edge);padding:4px 10px 10px}
+.pickHead,.pickWords,.pickTerms,.pickActions{display:flex;align-items:center;justify-content:center;gap:4px 10px;flex-wrap:wrap}
+.pickHead{justify-content:space-between;color:var(--silk);text-align:left;font:16px/1.5 Georgia,"Yu Mincho",serif;flex-wrap:nowrap}
+.atelier .pickHead button{min-width:42px;font-size:21px}
+.pickWords{font-size:13px}
+.atelier .pickWords button{max-width:100%;overflow-wrap:anywhere}
+.atelier .pickTerms button{padding:2px 14px}
+.pickRule{font-size:14px;margin:4px auto 10px;color:var(--honey)}
+.pickActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px}
+.atelier .pickActions button{background:#292440;border:1px solid #b8a0c380;border-radius:4px;min-height:50px;color:var(--silk)}
+.atelier .pickActions button:hover{border-color:var(--honey)}
+.pickActions small{display:block;color:var(--honey);font-size:13px}
+.atelier .pickActions button:disabled{opacity:.55;cursor:default}
+.atelier .elesLab button.dictMatch{width:100%;border-top:1px solid var(--edge);padding:6px 2px;text-align:left;color:var(--silk);letter-spacing:normal}
+.atelier .elesLab button.dictMatch:hover{background:#ffdd9b0f}
+.atelier .elesLab .skyUndo{color:var(--honey)}
+@media(max-width:1190px){.skyDial{max-width:400px}}
+@media(max-width:650px){.pickActions{grid-template-columns:repeat(2,minmax(0,1fr))}.skyLegend{gap:2px 8px}.skyGuide{font-size:12px}}
+
+.skyFormula,.pickSource{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--silk)}
+.skyFormula{margin-top:10px}
+.atelier .skyLegend button[aria-pressed=true]{border-color:var(--star)}
+
+/* Change one branch while keeping the surrounding expression visible. */
+#branch-editor,.branchHistory{margin:10px 12px 2px;padding:6px 10px;border-block:1px solid var(--edge);background:#100f25bd}
+.branchTitle,.branchHistory{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.branchTitle b{color:var(--honey);font:16px/1.4 "Yu Mincho",serif}
+.atelier .branchTitle button{width:42px;font-size:21px}
+.branchText,.branchPreview,.branchHistory span{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.branchText{color:var(--silk)}
+.branchScope{font-size:13px;font-variant-numeric:tabular-nums;color:var(--quiet);margin:3px 0 8px}
+.branchActions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.atelier .branchActions button{grid-column:span 2;border:1px solid #a092b680;background:#28243e;border-radius:4px;min-height:50px;font:15px Georgia,"Yu Gothic UI",sans-serif;color:var(--silk)}
+.atelier .branchActions :is(.prune,.negate){grid-column:span 3;font-size:14px}
+.atelier .branchActions .prune{color:#ffc7bb}
+.atelier .branchActions .present{background:#463451;border-color:var(--honey);color:var(--honey)}
+.atelier .branchActions small{display:block;font:12px/1.5 sans-serif;color:var(--quiet)}
+.atelier .branchActions button:enabled:hover{border-color:var(--honey);text-decoration:none;background:#382e4f}
+.atelier .branchActions button:disabled{cursor:default;text-decoration:none}
+.branchPreview span{grid-area:1/1}
+.branchPreview .previewSize{visibility:hidden}
+.branchPreview{display:grid;grid-template-columns:minmax(0,1fr);margin:7px 0 3px;color:var(--quiet);font-size:13px}
+.atelier .branchHistory button{color:var(--honey);flex-shrink:0}
+@media(max-width:650px){.branchHistory{flex-wrap:wrap}.branchHistory button{margin-left:auto}}

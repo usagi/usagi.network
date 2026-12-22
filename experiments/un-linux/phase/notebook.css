@@ -1,0 +1,79 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdb98;--edge:#ebc17b50;--ink:#fff0d8}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 16% 22%,#143c4a,transparent 52%),#0b1022;background-attachment:fixed;font:17px/2.05 "Yu Mincho","Hiragino Mincho ProN",serif}
+header,main{width:min(91%,1110px);margin:auto}
+header,.current,.transport,label,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font:15px Georgia,serif;letter-spacing:.06em;border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:3;background:#0e0e23fa}
+header a,header #back{padding:0;line-height:48px;border:0;color:var(--gold);font-family:inherit;font-size:inherit;background:none;white-space:nowrap}
+header #back:hover{text-decoration:underline;text-underline-offset:6px}
+article section[id]{scroll-margin-top:58px}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:6px}
+main{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:start;gap:8%;padding-block:60px 115px}
+aside{position:sticky;top:64px;font:15px/1.5 "Yu Gothic UI",sans-serif;min-width:0}
+.art{margin:auto;width:min(100%,44vh);position:relative;background:linear-gradient(90deg,#97d9ed16 1px,transparent 1px),linear-gradient(#97d9ed16 1px,transparent 1px),radial-gradient(closest-side,#0b2238 70%,#19495c 88%,transparent);background-size:18px 18px,18px 18px,cover;filter:drop-shadow(0 5px 22px #0a081ab3)}
+.art svg{display:block;stroke:#f7c68073;fill:none}.art path{opacity:.32}
+#drawing{stroke-width:1.45;filter:drop-shadow(0 0 4px #eca65085)}
+.current{margin:20px 0 10px;font-variant-numeric:tabular-nums}.current strong{font:20px Georgia,"Yu Mincho",serif;color:var(--gold)}
+#roll{position:relative;height:clamp(78px,14vh,130px);background:#080a1b96;border-block:1px solid var(--edge);margin:10px 0 18px}
+#roll svg,#seek{position:absolute;width:100%;height:100%;inset:0;margin:0}
+#seek{opacity:0;cursor:crosshair}#roll:focus-within{outline:2px solid #92e9ef}#roll i{position:absolute;height:100%;width:1px;background:white;box-shadow:0 0 6px #fff}
+button{cursor:pointer;color:var(--ink);font:inherit;border:1px solid #cfa66387;padding:5px 12px;min-height:44px;background:#201b33;border-radius:3px}
+button:hover{border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid #90eaf7;outline-offset:3px}
+button[aria-pressed=true],#toggle{background:linear-gradient(120deg,#fff1c5,#ecc081);color:#231833}
+#toggle{min-width:6em;border-radius:40px;font-weight:bold}#rewind{border:none;font-size:21px;padding:0 6px;background:none}
+label{margin-left:auto}#level{width:clamp(70px,9vw,132px);accent-color:var(--gold)}
+#retryScore:not([hidden]){display:block;font-size:14px;padding:.4em .9em;margin-top:.3em}
+aside:has(#retryScore:not([hidden])) #notice{display:block;max-width:none}
+#notice{color:#ccbfd8;font-size:13px;margin-top:12px}
+.kicker,section>b{font:15px/1.6 Georgia,"Yu Mincho",serif;letter-spacing:.18em;color:var(--gold)}
+h1,h2{font-weight:500;text-wrap:balance}h1{font-size:clamp(40px,5.2vw,74px);line-height:1.28;letter-spacing:.04em;margin:.4em 0 .55em}
+h2{font-size:clamp(25px,2.4vw,36px);line-height:1.52;margin:.45em 0 .9em}
+article{min-width:0}p{color:#e3ddea;margin:1em 0;text-wrap:pretty}.intro{font-size:1.18em;color:var(--ink)}
+.cue{padding:1px 16px;background:#ffda9210;border-left:2px solid #edc37b}
+.cue .pair{margin-top:0}.cue button{color:var(--gold);font-size:14px}
+.note,.cue,details{font:15px/1.9 "Yu Gothic UI",sans-serif;color:#c6bed5}summary{color:var(--gold);cursor:pointer}
+section{margin-top:65px;padding-top:40px;border-top:1px solid var(--edge)}
+.pair{margin:24px 0 14px;flex-wrap:wrap;gap:8px}.pair button{flex:auto;font:16px/1.5 "Yu Mincho",serif;padding:11px 8px}
+.pair button:before{content:'▶ ';font-size:.69em}
+.formula{border-left:2px solid #d9b07980;background:linear-gradient(90deg,#fac9740b,transparent);padding:12px 1em;color:var(--gold);font:1.07em/1.8 Georgia,serif}
+.enter{display:block;padding:10px 0;border-bottom:1px solid var(--edge)}
+@media(max-width:820px),(max-height:570px){
+ header{font-size:13px;gap:4px;letter-spacing:0}
+ main{display:block;max-width:640px;padding-top:0}
+ aside{top:49px;z-index:2;background:#0b2333fa;padding:12px 0;box-shadow:0 8px 14px #08081b50;border-bottom:1px solid var(--edge)}
+ .art{width:68px;margin:0;float:left}.current{margin:0 0 4px 80px;gap:4px;font-size:12px}.current strong{font-size:16px}
+ #roll{height:44px;margin:4px 0 8px 80px}#notice{margin:0;font-size:12px}#level{width:24vw}article{margin-top:32px}
+ body{font-size:16px}.pair button{font-size:14px}.formula{font-size:15px}
+ article section[id]{scroll-margin-top:233px}section{margin-top:42px;padding-top:26px}
+}
+@media(max-height:440px){.art,#roll,#notice{display:none}.current{margin:0}aside{padding:4px 0}article section[id]{scroll-margin-top:134px}}
+
+#carrier line{stroke:#ffe39a;stroke-width:1.8}
+#carrier circle{stroke:#ffdb91;fill:#1a1530;stroke-width:3}
+.engraved{color:#ffd58a}
+.engraved path{stroke:currentColor;opacity:1}
+.engraved rect{fill:#181329;stroke:#c5955d}
+.engraved text{fill:#fff0c4;stroke:none;font:bold 20px Georgia,serif;text-anchor:middle}
+#axisRing{transform-origin:0 0}
+.art.sky #axisRing{transform:scaleY(-1)}
+#axisRing text{transform-origin:0 197px}
+.art.sky #axisRing text{transform:scaleY(-1)}
+@media(prefers-reduced-motion:no-preference){
+ #axisRing{transition:transform .72s ease-in-out}
+ #axisRing text{transition:transform .72s steps(2,jump-none)}
+}
+#orientation{display:none}
+@media(max-width:820px),(max-height:570px){
+ .art{position:static;filter:none}
+ .art svg{width:68px}
+ #orientation{display:block;position:absolute;right:0;bottom:12px;color:var(--gold);font-size:12px}
+ .engraved text,.engraved rect{display:none}
+ .engraved path{stroke-width:7}
+ #carrier circle{r:14px;stroke-width:6}
+ #drawing circle{r:10px}
+ #drawing polyline{stroke-width:3}
+ #notice{max-width:52%}
+}
+@media(max-height:440px){#orientation{display:none}}
+.studyCredits{border-top:1px solid #c69b6555;margin-top:3em;padding:1em 0;font-size:.91em;line-height:2}
+.studyCredits a,.note a{color:inherit;text-decoration:underline;text-underline-offset:.25em}

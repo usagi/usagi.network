@@ -1,0 +1,34 @@
+.translationCredit{display:none}
+:lang(en) .translationCredit{display:block;margin:1.3em auto 1.6em;max-width:46em;border-block:1px solid #ab865c80;padding:.75em 0;font:italic 15px/1.55 Georgia,serif;letter-spacing:.01em;text-align:center;color:inherit}
+.translationCredit button{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:.24em;cursor:pointer;font:14px/2 serif}
+:lang(en) .volume .text{font:1.23rem/1.77 Georgia,serif;letter-spacing:0;overflow-wrap:break-word}
+:lang(en) .volume .text h2{font-size:1.32em;line-height:1.3}
+:lang(en) .volume h1{letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif;line-height:1.2}
+:lang(en) .volume :is(.bookTools,.contents,.edition) button{letter-spacing:0}
+:lang(en) :is(.plate,.wing,.publicDiscs,.volume,.bookshelf,.imprint) :is(h2,h3,p,strong,button,small){letter-spacing:normal;overflow-wrap:anywhere}
+:lang(en) .publicDiscs .labelHead h2{letter-spacing:0;white-space:normal}
+:lang(en) .publicDiscs .labelHead h2 small{white-space:normal}
+:lang(en) .salon .song strong{overflow-wrap:normal}
+:lang(en) .press .curator{letter-spacing:0}
+:lang(en) .translationCredit+small{margin-bottom:1em}
+@media print{.translationCredit button{display:none}}
+
+
+.translationCredit button{display:inline-block;width:auto!important;height:auto!important;white-space:nowrap;padding:.25em .6em;letter-spacing:.05em}
+:lang(en) .catalogueCard blockquote:before{content:'Opening lines'}
+:lang(en) .volume h1{font-size:clamp(1.85rem,4vw,3.6rem)}
+:lang(en) .volume h1 + .translationCredit + p{text-align:center;font-style:italic}
+:lang(en) .volume h1 + .translationCredit + p:empty{display:none}
+:lang(en) .salon .song span{line-height:1.35}
+
+
+
+:lang(en) .catalogueCard .miniature{overflow-wrap:normal}
+:lang(en) .volume .contents summary{letter-spacing:.08em}
+:lang(en) .volume .translationCredit{margin-block:.85em}
+:lang(en) .volume article .text{line-height:1.73;letter-spacing:0}
+:lang(en) .volume article p{overflow-wrap:break-word}
+@media(max-width:500px){:lang(en) .volume article .text{font-size:1.1rem}}
+
+
+html:lang(ja) .untranslated,:host(:lang(ja)) .untranslated{display:none}

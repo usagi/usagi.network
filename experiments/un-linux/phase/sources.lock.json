@@ -1,0 +1,29 @@
+{
+  "version": "0.3.0-261211-8c60aa6",
+  "unkernel": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+  "linux": "5c986616994475d0e5f56f22dfddd2fadcd2c07b",
+  "aports": "b52cea3aa8201f39769a614bd1a3d422eafc8a1c",
+  "wasm": "462be42ae29e3b0797dbb49fd55bf1a092d8b7f31c4dcd781c42038edd52d61b",
+  "apk": "677be92640c267bb276d96701dbda9c771fcfea7a08a8b7b43d3b2c67e520834",
+  "busybox": "3870333852b87ff1c399508cba64ce1ad929ee452abba12ac5df0eb835b96619",
+  "npmSha512": "8d3f45d0922c9a67579a2db6d7bb602160da1391edaae11492b963f268452c174a853aa55de6e4654a958286af1ba6144e1bca30e401f5d9d9ade10eae99fef2",
+  "files": {
+    "unkernel-8c60aa603a3e57e385b2abc7217702faf9a6cf81.tar.gz": {
+      "size": 5212804,
+      "sha256": "007b34370ac4c6376f071da8b91fd16b6307edaed3bf1ee2a5078e5fb0653d24"
+    },
+    "linux-7.3.8.tar.xz": {
+      "size": 162697748,
+      "sha256": "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"
+    },
+    "busybox-1.37.0.tar.bz2": {
+      "size": 2565764,
+      "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4"
+    },
+    "alpine-busybox-b52cea3aa8201f39769a614bd1a3d422eafc8a1c.tar.gz": {
+      "size": 75494,
+      "sha256": "37c73c66d6e1ecf02fa319bd21fc5320af7fd2cd83a98353c6359cf64de6b46f"
+    }
+  },
+  "licenses": "45d8de8d4d100bd6f1129c0a1deaa51e77bc3190fc33f44c4cc536a78111bd31"
+}

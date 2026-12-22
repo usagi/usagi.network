@@ -13,6 +13,7 @@ function fetchJson(url, opts = {}){
       let data = '';
       res.on('data', (c) => data += c);
       res.on('end', () => {
+        if(res.statusCode!==200)return reject(new Error('HTTP '+res.statusCode));
         try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
       });
     });
@@ -63,7 +64,8 @@ async function getTwitchVods(user_id, token, limit = 12){
 async function getYouTubeVideos(channelId, apiKey, limit = 12){
   const searchUrl = `https://www.googleapis.com/youtube/v3/search?key=${apiKey}&channelId=${channelId}&maxResults=${limit}&order=date&part=snippet&type=video`;
   const res = await fetchJson(searchUrl);
-  return (res.items || []).map(it => ({
+  if(!Array.isArray(res.items))throw Error('YouTube response');
+  return res.items.map(it => ({
     provider: 'youtube', kind: 'archive', id: it.id.videoId, title: it.snippet.title, date: it.snippet.publishedAt,
     thumbnail_url: it.snippet.thumbnails && (it.snippet.thumbnails.high?.url || it.snippet.thumbnails.medium?.url || it.snippet.thumbnails.default?.url),
   }));
@@ -87,10 +89,10 @@ async function getYouTubeVideos(channelId, apiKey, limit = 12){
         fs.writeFileSync(path.join(outDir, 'twitch-vods.json'), JSON.stringify(vods, null, 2));
         console.log('Wrote twitch JSON');
       } else {
-        console.warn('Twitch user not found');
+        throw Error('Twitch user not found');
       }
     } else {
-      console.warn('Skipping Twitch: missing env');
+      throw Error('Missing Twitch configuration');
     }
 
     // YouTube
@@ -99,10 +101,10 @@ async function getYouTubeVideos(channelId, apiKey, limit = 12){
       fs.writeFileSync(path.join(outDir, 'youtube-archives.json'), JSON.stringify(yt, null, 2));
       console.log('Wrote youtube JSON');
     } else {
-      console.warn('Skipping YouTube: missing env');
+      throw Error('Missing YouTube configuration');
     }
   } catch (e){
-    console.error('Fetcher failed', e);
+    console.error('Stream fetch failed', e.message.match(/^HTTP [0-9]+$/)?.[0] || 'invalid response');
     process.exitCode = 1;
   }
 })();
