@@ -134,7 +134,7 @@ export function catalogueRows(){
 function departments(){
  return '<div class="departments"><nav aria-label="展示を選ぶ">'+sections.map(([id,title,sub])=>
   '<a href="/software/#'+id+'" data-section="'+id+'"><b>'+title+'</b><small>'+sub+'</small></a>').join('')+
-  '</nav><details class="packageDesk"><summary>UNPM でアプリを管理</summary><div><b>U.N. Package Manager</b><p>対応アプリを探して、インストールや更新ができます。Windows で Virtual Eye Tracker を導入するには、UNPM の「製品カタログ」で製品を選び、保存先の親フォルダーを指定します。</p><p>カタログの取得には通信が必要です。「対応配布なし」の製品はまだインストールできません。</p><a href="/software/un-virtual-eye-tracker/">Virtual Eye Tracker を見る　→</a></div></details></div>'
+  '</nav><details class="packageDesk"><summary>UNPM でアプリを管理</summary><div><b>U.N. Package Manager</b><p>対応アプリを探して、インストールや更新ができます。Windows で Virtual Eye Tracker を導入するには、UNPM の「製品カタログ」で製品を選び、保存先の親フォルダーを指定します。</p><p>カタログの取得には通信が必要です。「対応配布なし」の製品はまだインストールできません。</p><a href="/software/un-virtual-eye-tracker/">Virtual Eye Tracker を見る　→</a></div></details><div class="makerLink"><a href="/software/usagi-avatar-maker/">うさぎアバターメーカー　→</a><a href="/software/usagi-avatar-maker/en/">Usagi Avatar Maker　→</a></div></div>'
 }
 function dictionary(){
  const tree=parse(text('../../baseline/dictionary/index.html'))

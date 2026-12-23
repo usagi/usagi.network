@@ -19,7 +19,23 @@ const keep=p=>!p.startsWith('_astro/')&&!p.startsWith('assets/js/')&&p!=='assets
 const notices=['LICENSE','LICENSE-MIT','THIRD-PARTY.md']
 import {jacketFiles} from './records.mjs'
 const media=[...jacketFiles,'films/hotaru.webp']
-const candidate=[...media,...baseline.filter(keep),...added,...notices.map(f=>'kernel/'+f)]
+const makerFiles=[
+ "software/usagi-avatar-maker/en/index.html",
+ "software/usagi-avatar-maker/en/terms/index.html",
+ "software/usagi-avatar-maker/en/terms/usagi-terms-1.0-en.txt",
+ "software/usagi-avatar-maker/french-angora.jpg",
+ "software/usagi-avatar-maker/holland-lop.jpg",
+ "software/usagi-avatar-maker/index.html",
+ "software/usagi-avatar-maker/lepus-timidus.jpg",
+ "software/usagi-avatar-maker/maker.css",
+ "software/usagi-avatar-maker/og-en.png",
+ "software/usagi-avatar-maker/og-ja.png",
+ "software/usagi-avatar-maker/terms/index.html",
+ "software/usagi-avatar-maker/terms/usagi-terms-1.0.txt",
+ "software/usagi-avatar-maker/utatchi.png"
+]
+const makerPages=makerFiles.filter(p=>p.endsWith("/index.html")).map(p=>p.slice(0,-11))
+const candidate=[...makerFiles,...media,...baseline.filter(keep),...added,...notices.map(f=>'kernel/'+f)]
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex')
 function inventory(dir,allowed){
  const files=readdirSync(dir,{recursive:true}).map(p=>p.replaceAll('\\','/')).filter(p=>{
@@ -39,8 +55,8 @@ function copy(src,dest,p){
 function audit(dir){
  const map=read(dir+'/sitemap-0.xml')
  const urls=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
- assert.equal(urls.length,openStudy?25:24)
- assert.equal(new Set(urls).size,openStudy?25:24)
+ assert.equal(urls.length,(openStudy?25:24)+makerPages.length)
+ assert.equal(new Set(urls).size,(openStudy?25:24)+makerPages.length)
  assert.equal(read(dir+'/CNAME').trim(),'usagi.network')
  assert(read(dir+'/robots.txt').includes(host+'/sitemap-index.xml'))
  for(const path of candidate.filter(p=>p.endsWith('.html'))){
@@ -117,10 +133,11 @@ if(process.argv.includes('--check')){
   }
   for(const p of baseline)copy(dist,next+'/rollback',p)
   for(const p of [...baseline.filter(keep),...added])copy(stage,dir,p)
+  for(const p of makerFiles)copy("inputs",dir,p)
   for(const p of notices)copy('node_modules/unkernel',dir+'/kernel',p)
   for(const p of added.filter(p=>p.startsWith('kernel/')))assert.equal(sha(dir+'/'+p),sha('node_modules/unkernel/dist/'+p.slice(7)),p)
   const map=dir+'/sitemap-0.xml'
-  const shelves=['library','technical','research','colophon',...(openStudy?['music-box/notes']:[])].map(s=>'<url><loc>'+host+'/'+s+'/</loc></url>').join('')
+  const shelves=[...makerPages,'library','technical','research','colophon',...(openStudy?['music-box/notes']:[])].map(s=>'<url><loc>'+host+'/'+s+'/</loc></url>').join('')
   writeFileSync(map,read(map).replace('</urlset>',shelves+'</urlset>'))
   assert.deepEqual(before,inventory(dist,baseline))
   writeFileSync(next+'/manifest.json',verify(next))
@@ -129,4 +146,4 @@ if(process.argv.includes('--check')){
   rmSync(work,{recursive:true,force:true})
  }
 }
-console.log('LOCAL ONLY',candidate.length,'candidate files,',baseline.length,'rollback files,',openStudy?'25 sitemap entries':'24 sitemap entries + noindex study')
+console.log('LOCAL ONLY',candidate.length,'candidate files,',baseline.length,'rollback files,',openStudy?'29 sitemap entries':'28 sitemap entries + noindex study')

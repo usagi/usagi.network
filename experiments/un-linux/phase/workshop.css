@@ -465,3 +465,6 @@ a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;paddi
 .branchPreview{display:grid;grid-template-columns:minmax(0,1fr);margin:7px 0 3px;color:var(--quiet);font-size:13px}
 .atelier .branchHistory button{color:var(--honey);flex-shrink:0}
 @media(max-width:650px){.branchHistory{flex-wrap:wrap}.branchHistory button{margin-left:auto}}
+
+.atelier .makerLink a{display:inline-flex;align-items:center;min-height:44px;color:var(--honey);text-decoration:underline;text-underline-offset:4px}
+.atelier .makerLink:lang(en) a:first-child,.atelier .makerLink:not(:lang(en)) a:last-child{display:none}

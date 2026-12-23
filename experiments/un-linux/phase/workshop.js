@@ -397,7 +397,7 @@ export function mount(root,reader,worker,go){
  }
  root.addEventListener('click',e=>{
   const a=e.target.closest('a')
-  if(!a||a.hasAttribute('download')||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.origin!==location.origin)return
+  if(!a||a.closest('.makerLink')||a.hasAttribute('download')||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.origin!==location.origin)return
   if(a.classList.contains('glass')){
    e.preventDefault()
    display(a)
