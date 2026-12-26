@@ -1,3 +1,4 @@
+attackDisplay=noteLights
 const gearHint=$('#hint').textContent
 const ratios=[50,48,32,45,42,72]
 const studyReturn=site&&history.state?.studyInstrument
@@ -151,7 +152,7 @@ worker.onmessage=({data})=>{
  if(data.error)return problem(data.error)
  if(data.index!==undefined){receivePage(data.score,data.index);return}
  pages.clear();pendingPages.clear();phrases.clear()
- const old=score
+ const old=score,previousPath=pattern,geometry=old?.frames?skyGeometry():wheelGeometry()
  score=data.score
  const resume=resumePoint?.id===job?resumePoint:null
  resumePoint=null
@@ -168,6 +169,8 @@ worker.onmessage=({data})=>{
   if(score.reading||old?.reading||study)$('#hint').textContent=info
  }
  configure(score)
+ noteLights.clear()
+ beginTransfer(old,previousPath,geometry)
  site?.setRing?.(!!score.frames)
  if(score.frames)prefetch()
  const compare=study&&old?.bars&&score.bars
@@ -359,10 +362,10 @@ function hand(delta){
  const hits=[]
  cross(before,anchor,(e,b)=>hits.push([e,b]))
  hits.sort((a,b)=>Math.sign(delta)*(a[1]-b[1]))
- for(const [e] of hits){
+ for(const [e,b] of hits){
   if(!voices[e[1]])continue
   const t=ac.currentTime
-  chime(e,t)
+  chime(e,t,false,b)
   if(!manual.length)takeStart=t
   if(manual.length<4096)manual.push([t-takeStart,...e.slice(1)])
  }
@@ -424,6 +427,7 @@ function tick(t){
  ambient=requestAnimationFrame(tick)
 }
 function showInstrument(visible){
+ if(!visible){endTransfer();noteLights.clear()}
  if(site&&visible){site.rememberShelf('/#music-box');site.machine()}
  if(!visible&&playing&&!continuing())stop()
  instrument.hidden=!visible
@@ -533,6 +537,7 @@ background.onclick=()=>{
 }
 document.onvisibilitychange=()=>{
  if(document.hidden){
+  endTransfer();noteLights.clear()
   cancelAnimationFrame(anim)
   endReplay()
   if(playing&&!continuing())stop()
@@ -545,7 +550,7 @@ document.onvisibilitychange=()=>{
  }
  syncClock()
 }
-motion.onchange=()=>{if(score)paint();syncClock()}
+motion.onchange=()=>{endTransfer();noteLights.clear();if(score)paint();syncClock()}
 instrument.addEventListener('click',e=>{
  if(e.target.closest('#stars,#gears,#systems button,#variants button,#low,#high,#home,#mute,#background'))touchSession()
 })

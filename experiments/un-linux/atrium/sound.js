@@ -1,5 +1,5 @@
 // The AudioContext clock drives both the two voices and the visible gear.
-let ac,master,send,scope
+let ac,master,send,scope,attackDisplay
 const voices=[true,true],sources=new Set()
 function audioBus(ac){
   const master=ac.createGain(),send=ac.createGain(),scope=ac.createAnalyser()
@@ -26,6 +26,7 @@ function volume(){
  $('#mute').ariaLabel=level?'消音':'消音解除'
 }
 function quiet(onlyFuture=false){
+ attackDisplay?.clear(onlyFuture)
  if(!ac)return
  for(const g of sources){
   if(onlyFuture&&g.startTime<=ac.currentTime)continue
@@ -33,9 +34,10 @@ function quiet(onlyFuture=false){
   g.gain.setTargetAtTime(0,ac.currentTime,.012)
  }
 }
-function chime(event,at,recorded=false){
+function chime(event,at,recorded=false,absolute=event[0]){
  if(!recorded&&!voices[event[1]])return
- synth({ac,master,send},event,at,speed,true)
+ const onset=synth({ac,master,send},event,at,speed,true)
+ if(!recorded)attackDisplay?.strike(event,onset,absolute)
 }
 function synth({ac,master,send},[beat,voice,note,pan,duration,velocity=82,soft=false],at,bpm,live){
 
@@ -68,6 +70,7 @@ function synth({ac,master,send},[beat,voice,note,pan,duration,velocity=82,soft=f
   if(live&&ratio===1)osc.onended=()=>{sources.delete(node);node.disconnect();p.disconnect()}
   osc.start(t);osc.stop(t+tail+.02)
  }
+ return t
 }
 function cross(first,end,callback){
  const length=score.bars?32:score.turns*4
@@ -96,7 +99,7 @@ function schedule(){
   trackWindow(from)
   cursor=cross(from,end,(e,b)=>{
    if(voices[e[1]])rememberNote(e,b)
-   chime(e,origin+(b-anchor)*60/speed)
+   chime(e,origin+(b-anchor)*60/speed,false,b)
   })??end
  }
 }

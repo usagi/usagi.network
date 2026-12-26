@@ -131,12 +131,13 @@ let trails,paths,prevTrails,prevPaths
 function orbitScale(s){
  return 155/Math.max(...s.frames.flat().map(([x,y])=>Math.hypot(x,y)))
 }
+function projectStar([x,y],scale){
+ const r=Math.hypot(x,y)*scale
+ const k=scale*(r<=155?1:(155+17*Math.tanh((r-155)/17))/r)
+ return [x*k,-y*k]
+}
 function projectOrbit(page,scale){
- return page.masses.map((_,i)=>page.frames.map(row=>{
-  const [x,y]=row[i],r=Math.hypot(x,y)*scale
-  const k=scale*(r<=155?1:(155+17*Math.tanh((r-155)/17))/r)
-  return [x*k,-y*k]
- }))
+ return page.masses.map((_,i)=>page.frames.map(row=>projectStar(row[i],scale)))
 }
 function setupOrbit(s){
  s.viewScale??=orbitScale(s)
@@ -153,40 +154,43 @@ function setupOrbit(s){
  prevTrails=prev?projectOrbit(prev,s.viewScale):null
  prevPaths=prevTrails?.map(pathOf)
 }
-function locate(i,a){
+function skyGeometry(){return {trails,paths,prevTrails,prevPaths}}
+function locate(i,a,{trails,prevTrails}=skyGeometry()){
  const track=a<0&&prevTrails?prevTrails[i]:trails[i],k=Math.min(track.length-1,mod(a/(T*8),1)*(track.length-1)),j=Math.min(Math.floor(k),track.length-2)
  return track[j].map((v,d)=>v+(track[j+1][d]-v)*(k-j))
 }
-function drawOrbit(){
- const axis=score.angle*T/360
+function drawOrbit(angle=theta,system=score,sky=skyGeometry()){
+ const {trails,paths,prevTrails,prevPaths}=sky
+ const opacity=c.globalAlpha
+ const axis=system.angle*T/360
  c.save();c.rotate(axis)
  c.setLineDash([2,5]);ink(circle(161),'#c1beff88',1)
  c.strokeStyle='#ffdf9580';c.beginPath();c.moveTo(-171,0);c.lineTo(171,0);c.stroke()
  c.setLineDash([]);star(169,0,8,au);c.restore()
- const stars=trails.map((_,i)=>locate(i,theta))
+ const stars=trails.map((_,i)=>locate(i,angle,sky))
  const web=new Path2D()
  stars.forEach(([x,y],i)=>{for(const p of stars.slice(0,i)){web.moveTo(x,y);web.lineTo(...p)}})
  ink(web,'#edefff48',.8)
  c.globalCompositeOperation='lighter'
  paths.forEach((path,i)=>{
   const col=colors[i]
-  const blend=prevPaths?Math.min(1,theta/T):1
+  const blend=prevPaths?Math.min(1,angle/T):1
   if(blend<1){
-   c.globalAlpha=1-blend
+   c.globalAlpha=opacity*(1-blend)
    ink(prevPaths[i],col+'1c',3.2);ink(prevPaths[i],col+'82',.92)
   }
-  c.globalAlpha=blend
+  c.globalAlpha=opacity*blend
   ink(path,col+'1c',3.2);ink(path,col+'82',.92)
-  c.globalAlpha=1
+  c.globalAlpha=opacity
   const tail=new Path2D()
   for(let j=34;j>=0;j--){
-   const a=theta-j*T/96
-   if(a>=0||prevTrails)tail.lineTo(...locate(i,a))
+   const a=angle-j*T/96
+   if(a>=0||prevTrails)tail.lineTo(...locate(i,a,sky))
   }
   ink(tail,col+'4c',5);ink(tail,col,1.75)
  })
  stars.forEach(([x,y],i)=>{
-  const col=colors[i],size=5+score.masses[i]*5
+  const col=colors[i],size=5+system.masses[i]*5
   glow(x,y,size*3.5,col+'c0');glow(x,y,size*1.5,col+'fb')
   star(x,y,size*2.4,col);dot(x,y,size*.5,iv)
  })
