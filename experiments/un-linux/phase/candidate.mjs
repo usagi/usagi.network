@@ -20,6 +20,8 @@ const notices=['LICENSE','LICENSE-MIT','THIRD-PARTY.md']
 import {jacketFiles} from './records.mjs'
 const media=[...jacketFiles,'films/hotaru.webp']
 const makerFiles=[
+ "software/usagi-avatar-maker/coat-colors.webp",
+ "software/usagi-avatar-maker/dutch.webp",
  "software/usagi-avatar-maker/ear-wash.webp",
  "software/usagi-avatar-maker/en/index.html",
  "software/usagi-avatar-maker/en/terms/index.html",
@@ -28,9 +30,13 @@ const makerFiles=[
  "software/usagi-avatar-maker/holland-lop.webp",
  "software/usagi-avatar-maker/index.html",
  "software/usagi-avatar-maker/lepus-timidus.webp",
+ "software/usagi-avatar-maker/lionhead.webp",
  "software/usagi-avatar-maker/maker.css",
+ "software/usagi-avatar-maker/mini-rex.webp",
+ "software/usagi-avatar-maker/netherland-dwarf.webp",
  "software/usagi-avatar-maker/og-en.png",
  "software/usagi-avatar-maker/og-ja.png",
+ "software/usagi-avatar-maker/oryctolagus-cuniculus.webp",
  "software/usagi-avatar-maker/ready-to-go.webp",
  "software/usagi-avatar-maker/terms/index.html",
  "software/usagi-avatar-maker/terms/usagi-terms-1.0.txt",
