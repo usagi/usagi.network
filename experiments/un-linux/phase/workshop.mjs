@@ -74,9 +74,9 @@ function product(p,i){
    `<article class="plate" id="${key}"><div class="serial">№ ${no}　 /　 Unity · VRChat</div><h2><a href="${url}">${short}</a></h2><div class="layout"><div><strong>まばたきも、微笑みも、ひとつずつ。</strong><div class="actions"><a href="${url}">表情を整える</a><a href="${url}#install">VCC ↓</a></div></div><a href="${url}"><img loading="lazy" src="${p.media.screenshot}" alt="U.N. VRC PerfectSync"></a></div></article>`,'']
  }
  if(key==='un-virtual-avatar-connect'){
-  return [key,'un-connect u.n. connect unc unvac vac virtual avatar connect twitch flowgraph obs チャット 配信 共演者 字幕 読み上げ 報酬 フロー',
+  return [key,'un-connect u.n. connect unc unvac vac virtual avatar connect twitch flowgraph obs チャット 配信 AI共演者 字幕 読み上げ 報酬 フロー 翻訳 音声認識 チャネポ レイド ボット 連携',
    entry.replace(p.media.icon,'/software/un-connect/icon.png'),
-   `<article id="${key}" class="plate"><div class="serial">№ ${no}　 /　 Windows x64</div><h2><a href="/software/un-connect/">${short}</a></h2><div class="layout"><div><strong>チャットのひと言で、配信が動く。</strong>${specsLine(key)}<div class="actions"><a href="/software/un-connect/">配信を組み立てる →</a><a href="/software/un-connect/#start">UNPM ↓</a></div></div><a href="/software/un-connect/"><img loading="lazy" src="/software/un-virtual-avatar-connect/manual-live.png" alt="U.N. Connect"></a></div></article>`,'']
+   `<article id="${key}" class="plate"><div class="serial">№ ${no}　 /　 Windows x64</div><h2><a href="/software/un-connect/">${short}</a></h2><div class="layout"><div><strong>配信を、配線しよう。</strong>${specsLine(key)}<div class="actions"><a href="/software/un-connect/">配信を組み立てる →</a><a href="/software/un-connect/#start">UNPM ↓</a></div></div><a href="/software/un-connect/"><img loading="lazy" src="/software/un-virtual-avatar-connect/manual-live.png" alt="U.N. Connect"></a></div></article>`,'']
  }
  if(key==='un-avatar'||key==='un-motion'||key==='un-virtual-eye-tracker'){
   const label=rooms.find(r=>r[0]===key)

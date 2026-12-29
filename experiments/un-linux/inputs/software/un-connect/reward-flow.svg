@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 800" width="1780" height="800" font-family="Segoe UI,sans-serif" fill="#ffefd9"><rect width="1780" height="800" fill="#101429"/><text x="28" y="37" font-size="23">Connect 3.0.2   /   EventSub fixture    ·    15 nodes    /    18 edges</text>
+<path d="M255 171 C303 171 267 339 315 339" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M255 384 C303 384 267 360 315 360" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M540 339 C588 339 557 374 605 374" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M540 494 C588 494 557 395 605 395" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M830 374 C878 374 852 171 900 171" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M255 150 H900" fill="none" stroke="#ffd184" stroke-width="4"/>
+<path d="M1125 150 C1173 150 1442 150 1490 150" fill="none" stroke="#ffd184" stroke-width="4"/>
+<path d="M1415 379 C1463 379 1442 171 1490 171" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M1415 524 H1461 V213 H1490" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M1415 259 C1463 259 1442 192 1490 192" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M540 339 C588 339 557 654 605 654" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M540 714 C588 714 557 675 605 675" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M830 654 C878 654 852 570 900 570" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M1125 171 H1156 V238 H872 V549 H900" fill="none" stroke="#ffd184" stroke-width="4"/>
+<path d="M1125 549 C1173 549 1442 609 1490 609" fill="none" stroke="#ffd184" stroke-width="4"/>
+<path d="M1415 379 H1435 V630 H1490" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M1415 524 C1463 524 1442 672 1490 672" fill="none" stroke="#82dedb" stroke-width="2"/>
+<path d="M1415 694 C1463 694 1442 651 1490 651" fill="none" stroke="#82dedb" stroke-width="2"/>
+<rect x="30" y="76" width="225" height="110" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="42" y="100" font-size="17" fill="#bfadff">ingress.twitch_eventsub</text>
+<text x="42" y="125" font-size="19" fill="#ffdfaa">EventSub</text>
+<text x="170" y="155" font-size="17" fill="#ffefd9">exec_out</text>
+<text x="179" y="176" font-size="17" fill="#ffefd9">payload</text>
+<rect x="30" y="310" width="225" height="89" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="42" y="334" font-size="17" fill="#bfadff">literal.string</text>
+<text x="42" y="359" font-size="19" fill="#ffdfaa">reward.id</text>
+<text x="197" y="389" font-size="17" fill="#ffefd9">value</text>
+<rect x="315" y="265" width="225" height="110" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="327" y="289" font-size="17" fill="#bfadff">json.get</text>
+<text x="327" y="314" font-size="19" fill="#ffdfaa">reward.id</text>
+<text x="325" y="344" font-size="17" fill="#ffefd9">value</text>
+<text x="325" y="365" font-size="17" fill="#ffefd9">path</text>
+<text x="473" y="344" font-size="17" fill="#ffefd9">result</text>
+<rect x="1190" y="305" width="225" height="89" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="1202" y="329" font-size="17" fill="#bfadff">literal.string</text>
+<text x="1202" y="354" font-size="19" fill="#ffdfaa">Python</text>
+<text x="1357" y="384" font-size="17" fill="#ffefd9">value</text>
+<rect x="1190" y="450" width="225" height="89" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="1202" y="474" font-size="17" fill="#bfadff">literal.bool</text>
+<text x="1202" y="499" font-size="19" fill="#ffdfaa">true</text>
+<text x="1357" y="529" font-size="17" fill="#ffefd9">value</text>
+<rect x="315" y="420" width="225" height="89" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="327" y="444" font-size="17" fill="#bfadff">literal.json</text>
+<text x="327" y="469" font-size="19" fill="#ffdfaa">atelier-wave</text>
+<text x="482" y="499" font-size="17" fill="#ffefd9">value</text>
+<rect x="605" y="300" width="225" height="110" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="617" y="324" font-size="17" fill="#bfadff">compare.eq</text>
+<text x="617" y="349" font-size="19" fill="#ffdfaa">wave</text>
+<text x="615" y="379" font-size="17" fill="#ffefd9">a</text>
+<text x="615" y="400" font-size="17" fill="#ffefd9">b</text>
+<text x="763" y="379" font-size="17" fill="#ffefd9">result</text>
+<rect x="900" y="76" width="225" height="110" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="912" y="100" font-size="17" fill="#bfadff">flow.branch</text>
+<text x="912" y="125" font-size="19" fill="#ffdfaa">wave?</text>
+<text x="910" y="155" font-size="17" fill="#ffefd9">exec_in</text>
+<text x="910" y="176" font-size="17" fill="#ffefd9">cond</text>
+<text x="1076" y="155" font-size="17" fill="#ffefd9">then</text>
+<text x="1076" y="176" font-size="17" fill="#ffefd9">else</text>
+<rect x="1190" y="185" width="225" height="89" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="1202" y="209" font-size="17" fill="#bfadff">literal.strings</text>
+<text x="1202" y="234" font-size="19" fill="#ffdfaa">bridge.py wave</text>
+<text x="1357" y="264" font-size="17" fill="#ffefd9">value</text>
+<rect x="1490" y="76" width="225" height="152" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="1502" y="100" font-size="17" fill="#bfadff">process.spawn</text>
+<text x="1502" y="125" font-size="19" fill="#ffdfaa">wave</text>
+<text x="1500" y="155" font-size="17" fill="#ffefd9">exec_in</text>
+<text x="1500" y="176" font-size="17" fill="#ffefd9">command</text>
+<text x="1500" y="197" font-size="17" fill="#ffefd9">args</text>
+<text x="1500" y="218" font-size="17" fill="#ffefd9">wait</text>
+<rect x="315" y="640" width="225" height="89" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="327" y="664" font-size="17" fill="#bfadff">literal.json</text>
+<text x="327" y="689" font-size="19" fill="#ffdfaa">atelier-change</text>
+<text x="482" y="719" font-size="17" fill="#ffefd9">value</text>
+<rect x="605" y="580" width="225" height="110" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="617" y="604" font-size="17" fill="#bfadff">compare.eq</text>
+<text x="617" y="629" font-size="19" fill="#ffdfaa">change</text>
+<text x="615" y="659" font-size="17" fill="#ffefd9">a</text>
+<text x="615" y="680" font-size="17" fill="#ffefd9">b</text>
+<text x="763" y="659" font-size="17" fill="#ffefd9">result</text>
+<rect x="900" y="475" width="225" height="110" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="912" y="499" font-size="17" fill="#bfadff">flow.branch</text>
+<text x="912" y="524" font-size="19" fill="#ffdfaa">change?</text>
+<text x="910" y="554" font-size="17" fill="#ffefd9">exec_in</text>
+<text x="910" y="575" font-size="17" fill="#ffefd9">cond</text>
+<text x="1076" y="554" font-size="17" fill="#ffefd9">then</text>
+<rect x="1190" y="620" width="225" height="89" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="1202" y="644" font-size="17" fill="#bfadff">literal.strings</text>
+<text x="1202" y="669" font-size="19" fill="#ffdfaa">bridge.py change</text>
+<text x="1357" y="699" font-size="17" fill="#ffefd9">value</text>
+<rect x="1490" y="535" width="225" height="152" rx="9" fill="#1f2440" stroke="#797696"/>
+<text x="1502" y="559" font-size="17" fill="#bfadff">process.spawn</text>
+<text x="1502" y="584" font-size="19" fill="#ffdfaa">change</text>
+<text x="1500" y="614" font-size="17" fill="#ffefd9">exec_in</text>
+<text x="1500" y="635" font-size="17" fill="#ffefd9">command</text>
+<text x="1500" y="656" font-size="17" fill="#ffefd9">args</text>
+<text x="1500" y="677" font-size="17" fill="#ffefd9">wait</text>
+<circle cx="255" cy="171" r="4" fill="#82dedb"/>
+<circle cx="315" cy="339" r="4" fill="#82dedb"/>
+<circle cx="255" cy="384" r="4" fill="#82dedb"/>
+<circle cx="315" cy="360" r="4" fill="#82dedb"/>
+<circle cx="540" cy="339" r="4" fill="#82dedb"/>
+<circle cx="605" cy="374" r="4" fill="#82dedb"/>
+<circle cx="540" cy="494" r="4" fill="#82dedb"/>
+<circle cx="605" cy="395" r="4" fill="#82dedb"/>
+<circle cx="830" cy="374" r="4" fill="#82dedb"/>
+<circle cx="900" cy="171" r="4" fill="#82dedb"/>
+<circle cx="255" cy="150" r="4" fill="#ffd184"/>
+<circle cx="900" cy="150" r="4" fill="#ffd184"/>
+<circle cx="1125" cy="150" r="4" fill="#ffd184"/>
+<circle cx="1490" cy="150" r="4" fill="#ffd184"/>
+<circle cx="1415" cy="379" r="4" fill="#82dedb"/>
+<circle cx="1490" cy="171" r="4" fill="#82dedb"/>
+<circle cx="1415" cy="524" r="4" fill="#82dedb"/>
+<circle cx="1490" cy="213" r="4" fill="#82dedb"/>
+<circle cx="1415" cy="259" r="4" fill="#82dedb"/>
+<circle cx="1490" cy="192" r="4" fill="#82dedb"/>
+<circle cx="540" cy="339" r="4" fill="#82dedb"/>
+<circle cx="605" cy="654" r="4" fill="#82dedb"/>
+<circle cx="540" cy="714" r="4" fill="#82dedb"/>
+<circle cx="605" cy="675" r="4" fill="#82dedb"/>
+<circle cx="830" cy="654" r="4" fill="#82dedb"/>
+<circle cx="900" cy="570" r="4" fill="#82dedb"/>
+<circle cx="1125" cy="171" r="4" fill="#ffd184"/>
+<circle cx="900" cy="549" r="4" fill="#ffd184"/>
+<circle cx="1125" cy="549" r="4" fill="#ffd184"/>
+<circle cx="1490" cy="609" r="4" fill="#ffd184"/>
+<circle cx="1415" cy="379" r="4" fill="#82dedb"/>
+<circle cx="1490" cy="630" r="4" fill="#82dedb"/>
+<circle cx="1415" cy="524" r="4" fill="#82dedb"/>
+<circle cx="1490" cy="672" r="4" fill="#82dedb"/>
+<circle cx="1415" cy="694" r="4" fill="#82dedb"/>
+<circle cx="1490" cy="651" r="4" fill="#82dedb"/>
+<text x="32" y="762" font-size="22" fill="#ffcf87">process.spawn   →   bridge.py   →   U.N. Avatar 3.0.2     /     play_motion  ·  set_wardrobe</text></svg>

@@ -12,7 +12,7 @@ export const rooms=[
  ['un-denoise','DeNoise','GPUはゲームに。雑音除去はCPUに。','Save your GPU for the game. Clean up your mic on CPU.','音を聴き比べる','Compare audio','/software/un-denoise/icon.png','#82e9ff'],
  ['un-avatar','Avatar','あなたの姿を、配信の舞台へ。','Bring your avatar to the stage.','アバターを動かす','Animate the guide','/software/un-avatar/icon.png','#ffb9dd'],
  ['un-motion','Motion','まばたきから、指先まで。','Capture a blink or a wave.','動きを捉える','Track motion','/software/un-motion/icon.png','#6cebd0'],
- ['un-virtual-avatar-connect','Connect','チャットのひと言で、配信が動く。','Turn chat into action on stream.','配信を組み立てる','Build a stream','/software/un-connect/icon.png','#cbafff'],
+ ['un-virtual-avatar-connect','Connect','配信を、配線しよう。','Wire up your stream.','配信を組み立てる','Build a stream','/software/un-connect/icon.png','#cbafff'],
  ['un-virtual-eye-tracker','Virtual Eye Tracker','顔を向けて、ミラーを確かめる。','Turn your head to check the mirror.','視点を動かす','Move the camera','/software/un-virtual-eye-tracker/icon.png','#ff996f'],
  ['un-vrc-perfectsync','VRC PerfectSync','まばたきも、微笑みも、ひとつずつ。','Fine-tune every blink and smile.','表情を整える','Set up expressions',assets['un-vrc-perfectsync'],'#94bcff'],
  ['usagi-avatar-maker','うさぎアバターメーカー','毛色と耳を選んで、あの子を一羽。','Choose a coat and ears for your rabbit.','うさぎをつくる','Make a rabbit','/software/usagi-avatar-maker/holland-lop.webp','#ffc282'],
@@ -125,4 +125,3 @@ export function integrate(out,exhibits,routes,inventory,rows){
 }
 import {mkdirSync} from 'node:fs'
 function mkdir(path){mkdirSync(path,{recursive:true})}
-
