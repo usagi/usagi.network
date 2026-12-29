@@ -285,19 +285,11 @@ a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;paddi
 .departments small{font:13px/1.6 "Yu Gothic UI",sans-serif}
 .atelier .departments a[aria-current]{color:var(--honey);background:linear-gradient(0deg,#ffce6917,transparent 90%);box-shadow:inset 0 -2px var(--honey)}
 .departments a[aria-current]:after{content:"";width:7px;height:7px;position:absolute;bottom:-2px;left:50%;background:var(--honey);transform:rotate(45deg);box-shadow:0 0 12px #ffcd63}
-.atelier .packageDesk{position:static;margin:0;font-size:14px;color:var(--quiet)}
-.atelier .packageDesk summary{position:absolute;right:0;top:12px;padding:12px 0;min-height:44px;list-style:none}
-.packageDesk>div{padding:18px 0;border-top:1px solid var(--edge);max-width:72ch}
-.atelier .packageDesk summary::before,.packageDesk summary::marker{content:none}
 .atelier .diagram .expression{stroke-width:1;width:min(100%,365px);font:16px Georgia,"Yu Mincho",serif}
-.packageDesk summary:after{content:" ＋";margin-left:.5em}
-.packageDesk[open] summary:after{content:" －"}
-.packageDesk p{margin:6px 0 12px}
 .atelier .departments+.bench{margin-top:26px}
 .atelier .references{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:960px){
  .atelier .departments nav{margin:0}
- .atelier .packageDesk summary{position:static;padding:10px 4px;text-align:right}
  .atelier .departments+.bench{margin-top:4px}
  .atelier .lookup{margin-top:0}
 }
@@ -466,5 +458,49 @@ a.useKey{display:block;width:fit-content;max-width:100%;margin:1.2rem auto;paddi
 .atelier .branchHistory button{color:var(--honey);flex-shrink:0}
 @media(max-width:650px){.branchHistory{flex-wrap:wrap}.branchHistory button{margin-left:auto}}
 
-.atelier .makerLink a{display:inline-flex;align-items:center;min-height:44px;color:var(--honey);text-decoration:underline;text-underline-offset:4px}
-.atelier .makerLink:lang(en) a:first-child,.atelier .makerLink:not(:lang(en)) a:last-child{display:none}
+/* The front of the workshop is a purpose index. Keep the same links in detail view. */
+.atelier .getManager{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;gap:9px;font-size:15px}
+.atelier .localized:lang(en)>:first-child,.atelier .localized:not(:lang(en))>:last-child,.tool>small,.browse .plates{display:none}
+.atelier .catalogArt{text-align:center;color:var(--quiet);font-size:14px}
+.atelier .catalogArt>img{width:55%;margin:12px auto}
+.atelier .managed .layout{grid-template-columns:1.1fr 1fr}
+.atelier .managed .actions>a,.atelier .managed .localized a{padding:10px 14px;line-height:1.5}
+.atelier .managed .actions>a:nth-child(2){border:1px solid var(--edge);border-radius:2px}
+.atelier .firstStep summary{padding:12px 0;border-top:1px solid var(--edge)}
+.atelier .tool[data-tool=usagi-avatar-maker] img{object-fit:cover;aspect-ratio:1}
+.atelier .bench.browse{display:block}
+.browse aside{padding:0;border:none;display:grid;grid-template-columns:1fr minmax(260px,34%);gap:0 3%}
+.atelier .browse .lookup{margin:0}
+.browse aside>:not(.lookup,.serial){grid-column:1/-1}
+.atelier .browse .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;margin-top:20px}
+.atelier .browse .tool{position:relative;padding:21px 10px 18px;grid-template-columns:clamp(46px,4.6vw,70px) 1fr;gap:6px 14px;background:linear-gradient(110deg,#b197f512,transparent);border-top:1px solid var(--edge);border-bottom:0}
+.atelier .browse .tool::after{content:"";width:6px;height:6px;background:var(--honey);transform:rotate(45deg);position:absolute;left:0;top:-3px}
+.atelier .browse .tool:is(:hover,:focus-visible){background:linear-gradient(110deg,#ebba632e,#b197f512);border-color:var(--honey)}
+.browse .tool i{display:none}
+.atelier .browse .tool :is(img,svg){width:100%;height:auto;grid-row:1/3}
+.browse .tool>span{display:flex;flex-direction:column-reverse;gap:6px}
+.browse .tool b{font:16px/1.25 Georgia;color:var(--honey)}
+.browse .tool span span{font:600 17px/1.5 "Yu Mincho",serif;color:var(--silk);margin:0;text-wrap:balance}
+.browse .tool>small{display:block;grid-column:2;font:13px/1.45 "Segoe UI",sans-serif;color:var(--quiet)}
+@media(min-width:961px){.atelier:not(.detailPage) .benchHero{height:clamp(205px,17vw,295px)}}
+@media(max-width:1140px){.atelier .browse .tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.atelier .getManager{position:static;min-height:50px;justify-content:center;border-top:1px solid var(--edge)}.atelier .getManager img{width:30px}}
+@media(max-width:820px){.atelier .browse .tools{grid-template-columns:repeat(2,minmax(0,1fr))}.atelier .managed .layout{grid-template-columns:1fr;gap:16px}}
+@media(max-width:620px){
+ .browse aside,.atelier .browse .tools{grid-template-columns:1fr}
+ .atelier .browse .tools{gap:0;margin-top:12px}
+ .atelier .browse .tool{grid-template-columns:48px 1fr;gap:2px 15px;padding:13px 10px}
+ .browse .tool>span{gap:2px}.browse .tool b{font-size:15px}
+ .atelier .browse .tool::after{width:4px;height:4px;top:-2px}
+ .atelier .departments nav a{white-space:normal}
+}
+
+.atelier .handoff a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;text-decoration:underline}
+.atelier .comparing :is(.firstStep,.handoff,.managed .layout a:not(.glass)){display:none}
+.atelier .managed .localized a{background:none;color:var(--honey);border:0;padding-left:0;text-decoration:underline}
+.atelier .makerLink .localized a{background:none;color:var(--honey);border:none;padding:0 6px}
+.atelier .managed .catalogArt .glass{padding:4px}
+.atelier .managed .catalogArt .glass img{aspect-ratio:auto;object-fit:contain}
+.atelier .layout,.atelier .layout>*{min-width:0}
+
+.atelier .companion .serial span{margin-right:auto}

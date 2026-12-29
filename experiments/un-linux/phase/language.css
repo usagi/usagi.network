@@ -18,6 +18,7 @@
 :lang(en) #journal :is(h2,strong,summary){letter-spacing:0;text-wrap:balance}
 @media(max-width:680px){
  .roomKeys .langKey{display:none}
+ .atWorkshop .roomKeys .langKey{display:inline-flex;margin-inline:3px;min-width:34px;padding:0 5px;font-size:12px}
  .wayfinding .langKey{margin-left:6px;font-size:13px}
  .wayfinding a{padding-left:8px}
  .wayfinding .atlasKey{padding-right:8px}

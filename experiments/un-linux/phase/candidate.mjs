@@ -42,8 +42,19 @@ const makerFiles=[
  "software/usagi-avatar-maker/terms/usagi-terms-1.0.txt",
  "software/usagi-avatar-maker/utatchi.png"
 ]
+import {perfectAssets} from './perfectsync.mjs'
+import {extra} from './exhibit.mjs'
+import {files as icons} from './distribution.mjs'
+import {connectAssets} from './connect.mjs'
+import {screenAssets} from './screen-assets.mjs'
+import {motionAssets} from './motion.mjs'
+import {avatarAssets} from './avatar.mjs'
+import {assets,samples} from './denoise.mjs'
+const speechHashes=JSON.parse(read('phase/speech-hashes.json'))
 const makerPages=makerFiles.filter(p=>p.endsWith("/index.html")).map(p=>p.slice(0,-11))
-const candidate=[...makerFiles,...media,...baseline.filter(keep),...added,...notices.map(f=>'kernel/'+f)]
+makerPages.push(...extra.filter(p=>!p.includes("usagi-avatar-maker")).map(p=>p.slice(1,-1)))
+const special=extra.map(p=>p.slice(1)+"index.html")
+const candidate=[...perfectAssets,...connectAssets,...screenAssets,...motionAssets,...avatarAssets,...assets,...icons,...special,...makerFiles.filter(p=>!special.includes(p)),...media,...baseline.filter(keep),...added,...notices.map(f=>'kernel/'+f)]
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex')
 function inventory(dir,allowed){
  const files=readdirSync(dir,{recursive:true}).map(p=>p.replaceAll('\\','/')).filter(p=>{
@@ -104,8 +115,18 @@ function audit(dir){
   assert(image.origin===host&&candidate.includes(image.pathname.slice(1)),path)
  }
  for(const p of candidate){
-  if(/(?:[a-z]:[\\/]Users[\\/]|\/home\/[a-z0-9_.-]+\/|\/mnt\/[a-z]\/|codex:\/\/threads\/)/i.test(readFileSync(dir+'/'+p).toString('latin1'))){
+  let content=readFileSync(dir+'/'+p).toString('latin1')
+  if(p==='software/un-motion/vision_wasm_internal.wasm'){
+   // The unmodified MediaPipe 0.10.35 npm binary embeds OpenCV build metadata.
+   assert.equal(sha(dir+'/'+p),'6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc')
+   content=content.replace(/\/home\/vrabaud\/(?=opencv\/src\/opencv_contrib\/modules|CUDA\/lib64|CUDNN\/lib)/g,'')
+  }
+  if(/(?:[a-z]:[\\/]Users[\\/]|\/home\/[a-z0-9_.-]+\/|\/mnt\/[a-z]\/|codex:\/\/threads\/)/i.test(content)){
    throw Error(p+' contains a local path')
+  }
+  if(samples.includes(p)){
+   assert.equal(sha(dir+'/'+p),speechHashes[p.split('/').pop()],p)
+   continue
   }
   if(media.includes(p)){
    assert(lstatSync(dir+'/'+p).size<90_000_000,p)
@@ -141,7 +162,8 @@ if(process.argv.includes('--check')){
   }
   for(const p of baseline)copy(dist,next+'/rollback',p)
   for(const p of [...baseline.filter(keep),...added])copy(stage,dir,p)
-  for(const p of makerFiles)copy("inputs",dir,p)
+  for(const p of special)copy(stage,dir,p)
+  for(const p of [...perfectAssets,...connectAssets,...screenAssets,...motionAssets,...avatarAssets,...assets,...icons,...makerFiles.filter(p=>!special.includes(p))])copy("inputs",dir,p)
   for(const p of notices)copy('node_modules/unkernel',dir+'/kernel',p)
   for(const p of added.filter(p=>p.startsWith('kernel/')))assert.equal(sha(dir+'/'+p),sha('node_modules/unkernel/dist/'+p.slice(7)),p)
   const map=dir+'/sitemap-0.xml'
@@ -154,4 +176,4 @@ if(process.argv.includes('--check')){
   rmSync(work,{recursive:true,force:true})
  }
 }
-console.log('LOCAL ONLY',candidate.length,'candidate files,',baseline.length,'rollback files,',openStudy?'29 sitemap entries':'28 sitemap entries + noindex study')
+console.log('LOCAL ONLY',candidate.length,'candidate files,',baseline.length,'rollback files,',openStudy?'34 sitemap entries':'28 sitemap entries + noindex study')

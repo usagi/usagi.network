@@ -1,0 +1,55 @@
+U.N. Avatar  ·  製品の画面とアイコン / Product screens and icon
+Copyright (c) USAGI.NETWORK / U.N. Avatar Contributors
+製品コードは MIT。公式ロゴとアプリアイコンは別の利用条件に従います。
+Product code is MIT licensed. Separate terms apply to official logos and app icons.
+https://github.com/usagi/un-avatar/tree/3.0.1
+https://github.com/usagi/un-avatar/blob/3.0.1/unpm-catalog.toml
+
+展示映像と画面内のモデル・衣装 / Models and outfits in recordings and screenshots
+各モデル・衣装はそれぞれの権利者に帰属します。映像と画像のみの展示です。
+The models and outfits remain with their respective rights holders. Only rendered footage and images are shown.
+
+Dr.USAGI 2027 / Nocturne Regalia — 権利者 / Rights holder: Dr.USAGI
+Nocturne Regalia — 一点ものの衣装 / One-of-a-kind outfit. 制作 / Created by 1st Trimester
+https://first-trimester.booth.pm/
+
+ルナリィ Lunary / オリジナル3Dモデル — mellow pink
+https://booth.pm/ja/items/8273065
+Blanca;Redo — 黒宇佐クルル（アトリエ・クルル）
+https://booth.pm/ja/items/3290555
+瑞希 / Mizuki — ©Paryi（IKUSIA）
+https://booth.pm/ja/items/5132797
+ライム / Lime — あまとうさぎ（こまど / komado）
+https://booth.pm/ja/items/4876459
+小さな物書き / Little Writer — CYCR (Cyber Critter)
+https://booth.pm/ja/items/6269179
+Field Drape — CYCR (Cyber Critter)
+https://booth.pm/ja/items/8362173
+
+製品・映像・第三者素材の利用条件はそれぞれ異なります。以下はWeb体験のライブラリーの許諾です。
+The license below covers the web demo library, not the models, artwork or recordings.
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Three.js r180 — https://threejs.org/ (bundled in puppet.js)
+Three.js is used only for the interactive web demo.
+Moon guide / 月の案内人 — USAGI.NETWORK, original procedural model for this web exhibit.

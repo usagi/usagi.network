@@ -584,7 +584,7 @@ export async function mountLab(host,works,signal,geometry){
  function results(hits,title){
   chart(hits,title)
   status.textContent=title+'　'+number(hits.length)+(hits===rows?'':' / '+number(rows.length))+(mode?' 語':' 件')
-  const limit=mode?6:13
+  const limit=mode?6:rows.length
   let page=0
   function display(){
    list.replaceChildren()

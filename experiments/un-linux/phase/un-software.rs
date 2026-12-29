@@ -15,12 +15,17 @@ fn document(path: &str) -> Option<String> {
     if let Some((_, html)) = EXHIBITS.iter().find(|row| row.0 == path) {
         return Some(html.to_string());
     }
+    let &(_, portal, lane) = FRAMES.iter().find(|r| r.0 == path)?;
     let listing = path == "/software/";
     let mut index = String::new();
     let mut plates = String::new();
     for &(slug, _, entry, summary, detail) in PRODUCTS {
-        let url = format!("/software/{slug}/");
-        let target = if detail.is_empty() {
+        let url = if slug == "un-virtual-avatar-connect" { "/software/un-connect/".to_owned() } else { format!("/software/{slug}/") };
+        let target = if EXHIBITS.iter().any(|r| r.0 == url)
+            || FRAMES.iter().any(|r| r.0 == url && !r.1.is_empty())
+        {
+            url.clone()
+        } else if detail.is_empty() {
             format!("/software/#{slug}")
         } else if listing {
             format!("#{slug}")
@@ -44,12 +49,20 @@ fn document(path: &str) -> Option<String> {
     } else {
         "<a href=\"/software/\">Software</a>"
     };
+    let intro = if portal.is_empty() {
+        format!(
+            r#"<div class="benchHero"><div><span>USAGI.NETWORK　 /　 製作工房</span>{heading}<p>配信とゲームのアプリ、創作と設計の道具。</p></div><canvas aria-hidden="true"></canvas></div>
+    "#
+        )
+    } else {
+        String::new()
+    };
     Some(format!(
-        r#"<div class="benchHero"><div><span>USAGI.NETWORK　 /　 製作工房</span>{heading}<p>配信とゲームのアプリ、創作と設計の道具。</p></div><canvas aria-hidden="true"></canvas></div>
-    <div class="bench"><aside><div class="serial">製品索引 <small>01 ─ {:02}</small></div>
+        r#"{portal}<div class="atelier" id="details">{lane}{intro}{DEPARTMENTS}<div class="bench"><aside><div class="serial">製品索引 <small>01 ─ {:02}</small></div>
     <label class="lookup" hidden>⌕ <input type="search" maxlength="80" placeholder="用途・技術から探す" aria-label="製品を検索"></label>
     <output role="status"></output><div class="tools">{index}</div></aside>
-    <div class="plates">{plates}</div></div>"#, PRODUCTS.len()
+    <div class="plates">{plates}</div></div><a class="useKey" href="/colophon/#programs">ソフトウェアの利用について　→</a></div>"#,
+        PRODUCTS.len()
     ))
 }
 fn main() {
@@ -73,6 +86,7 @@ fn main() {
                 let reply = match cmd {
                     "PID" => std::process::id().to_string(),
                     "FIND" => find(arg),
+                    "OPEN" => document(arg).unwrap_or_else(|| "ERROR unknown room".into()),
                     _ => "ERROR unknown command".into(),
                 };
                 write!(out, "{reply}\0").unwrap();

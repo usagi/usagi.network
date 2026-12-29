@@ -1,3 +1,6 @@
+import {extra} from './exhibit.mjs'
+
+import {translations} from './distribution.mjs'
 import {guest as buildGuest} from './guest-build.mjs'
 import {execFileSync} from 'node:child_process'
 import {colophon} from './colophon.mjs'
@@ -8,7 +11,7 @@ import {pages,data} from './catalogue.mjs'
 import {furnish} from './journal.mjs'
 import {collections,shelfNav} from './library.mjs'
 import {archive,musicShelf} from './archive.mjs'
-import {compile,wrap} from './workshop.mjs'
+import {compile} from './workshop.mjs'
 import {readFileSync as read, writeFileSync as write, mkdirSync,cpSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {parse} from 'parse5'
@@ -93,7 +96,8 @@ const art=read('inputs/thumb.webp')
 write(out+'/atrium/instrument.css',text('atrium/instrument.css').replace('url(library.png)','url(library.webp)'))
 const routes=JSON.parse(text('site/routes.json'))
 const bodies={'/':''}
-await compile(out,routes)
+await compile(out,routes,inventory)
+paths.push(...extra)
 archive(out,routes,inventory['/'],movies)
 const rooms=path=>['/artwork/','/stream/','/about/'].includes(path)
 const workshop=path=>/^\/(software|dictionary|beatsaber)\//.test(path)
@@ -117,12 +121,13 @@ try{
   for(const path of (await run('--routes')).trim().split('\n')){
    assert(paths.includes(path)&&Object.hasOwn(routes,path)&&!Object.hasOwn(bodies,path),path)
    const html=await run('--document',path)
-   bodies[path]=workshop(path)?wrap(path,html):path==='/music/'?html+musicShelf(featured):html
+   bodies[path]=path==='/music/'?html+musicShelf(featured):html
    assert(bodies[path].includes('<h1'))
   }
  }
 }finally{await vm.stop()}
 assert.deepEqual(Object.keys(bodies).sort(),paths.sort())
+
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const samples={}
 for(const path of paths.filter(p=>/^\/essay\/[^/]+\/$/.test(p))){
@@ -147,12 +152,14 @@ const headData=Object.fromEntries(Object.keys(bodies).map(path=>[path,{
  title:routes[path]?.title||'USAGI.NETWORK　｜　Dr.USAGI',
  description:(shelves[path]||inventory[path]).description,
  sample:samples[path],preview:previews[path],keywords:inventory[path]?.keywords,
- image:path==='/'||workshop(path)||rooms(path)||shelves[path]?host+'/ogp/atrium-2027.png':host+path+'cover.png'
+ image:inventory[path]?.cover?host+inventory[path].cover:path==='/'||workshop(path)||rooms(path)||shelves[path]?host+'/ogp/atrium-2027.png':host+path+'cover.png'
 }]))
 write(out+'/site.js',text(out+'/site.js')+'\nwindow.atriumSite.chapters='+JSON.stringify(chapters)+'\nwindow.atriumSite.heads='+JSON.stringify(headData))
 if(featured)write(out+'/site.js',text(out+'/site.js')+'\nwindow.atriumSite.editions=true\nwindow.atriumSite.movies='+JSON.stringify(movies))
 if(catalogueOnly)write(out+'/site.js',text(out+'/site.js')+'\nwindow.atriumSite.catalogueOnly=true')
-const language=text('phase/language.js').replace('__MESSAGES__',()=>text('phase/en/interface.json'))
+write(out+'/workshop.css',text(out+'/workshop.css')+'\n'+text('phase/exhibit.css'))
+write(out+'/workshop.js',text(out+'/workshop.js')+'\n'+text('phase/exhibit.js'))
+const language=text('phase/language.js').replace('__MESSAGES__',()=>JSON.stringify({...JSON.parse(text('phase/en/interface.json')), ...translations}))
 write(out+'/site.js',language+';\n'+text(out+'/site.js'))
 write(out+'/site.css',text(out+'/site.css')+'\n'+text('phase/language.css'))
 write(out+'/atrium/books.css',text(out+'/atrium/books.css')+'\n'+text('phase/language-paper.css'))
@@ -205,6 +212,7 @@ if(window.atriumSite){
  document.body.append(runtime)
 }else showSimple()
 function showSimple(){
+ document.documentElement.classList.remove('preparing')
  const banner=$('#simple')
  document.body.prepend(banner)
  banner.hidden=false
@@ -214,7 +222,8 @@ for(const [path,body] of Object.entries(bodies)){
  const page=shelves[path]||inventory[path],title=path==='/'?'USAGI.NETWORK　｜　Dr.USAGI':routes[path].title+'　｜　USAGI.NETWORK'
  const image=headData[path].image
  if(body&&!workshop(path)&&!rooms(path)&&!shelves[path])cpSync('site'+path+'cover.png',out+path+'cover.png')
- const meta='<meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><title>'+esc(title)+'</title><link rel="canonical" href="'+host+path+'"><meta name="description" content="'+esc(page.description)+'">'+
+ const png=read(existsSync(out+new URL(image).pathname)?out+new URL(image).pathname:'inputs'+new URL(image).pathname)
+ const meta='<meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="'+png.readUInt32BE(16)+'"><meta property="og:image:height" content="'+png.readUInt32BE(20)+'"><title>'+esc(title)+'</title><link rel="canonical" href="'+host+path+'"><meta name="description" content="'+esc(page.description)+'">'+
   Object.entries({'og:title':title,'og:url':host+path,'og:image':image,'og:type':path.startsWith('/essay/')&&body.includes('<article')?'article':'website','og:description':page.description,'og:site_name':'USAGI.NETWORK'}).map(([k,v])=>'<meta property="'+k+'" content="'+esc(v)+'">').join('')
  let html=shell.replace(/<title>.*?<\/title>/,()=>meta)
  // The small, inert shelf is generated from the same source as the direct URL.
@@ -226,11 +235,22 @@ for(const [path,body] of Object.entries(bodies)){
  if((shelves[path]&&path!=='/colophon/')||path==='/essay/')html=html.replace('<div id="content">',shelfNav(path)+'$&')
  if(shelves[path])html=html.replace('id="document"','id="plain"').replace('</head>','<link rel="stylesheet" href="/'+(path==='/colophon/'?'colophon':'library')+'.css"></head>')
  if(rooms(path))html=html.replace('id="document"','id="plain"').replace('</head>','<link rel="stylesheet" href="/rooms.css"></head>')
- if(workshop(path))html=html.replace('id="document"','id="plain"').replace('</head>','<link rel="stylesheet" href="/workshop.css"></head>')
+ if(workshop(path)){
+  const app=body.match(/class="immersive" data-id="([a-z-]+)"/)?.[1]
+  if(app&&['un-avatar','un-motion','un-connect','un-virtual-eye-tracker','un-denoise','un-vrc-perfectsync'].includes(app)&&!path.includes('un-virtual-avatar-connect')){
+   const base='/software/'+app+'/'
+   if(path.endsWith('/en/'))html=html.replace('<html lang="ja"','<html lang="en"').replace('← 書庫へ','← Home')
+   html=html.replace('</head>','<link rel="alternate" hreflang="ja" href="'+host+base+'"><link rel="alternate" hreflang="en" href="'+host+base+'en/"></head>')
+  }
+  const preload=app?'<link rel="preload" as="style" href="/software/'+app+'/'+(app==='usagi-avatar-maker'?'maker':'style')+'.css">':''
+  html=html.replace('id="document"','id="plain"').replace('</head>',preload+`<link rel="stylesheet" href="/workshop.css">
+<style>body.direct{background:#101328}html.preparing body.direct #plain{visibility:hidden}#plain img{max-width:100%;height:auto}</style>
+<script>document.documentElement.classList.add('preparing');setTimeout(()=>document.documentElement.classList.remove('preparing'),3000)</script></head>`)
+ }
  html=html.replace(/<script src="(\/(?:atrium\/)?[\w-]+\.js)"/g,(_,src)=>'<script src="'+src+'?v='+version(src)+'"')
  write(out+path+'index.html',html)
  assert.equal(inspect(html).canonical,host+path)
- assert(existsSync(out+new URL(image).pathname),image)
+ assert(existsSync(out+new URL(image).pathname)||existsSync('inputs'+new URL(image).pathname),image)
 }
 console.log('baseline',paths.length,'ELF documents',paths.length-1,'+ Home +',Object.keys(shelves).length,'library and colophon views')
 

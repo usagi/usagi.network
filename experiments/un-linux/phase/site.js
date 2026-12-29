@@ -27,7 +27,12 @@ window.atriumSite=(()=>{
    css.rel='stylesheet';css.href='/'+module+'.css';css.id=module+'Style';sheet.append(css)
   }
   if(module==='colophon'||module==='library')return Promise.resolve()
-  return import('/'+module+'.js')
+  const style=sheet.getElementById(module+'Style')
+  const loaded=style.sheet?Promise.resolve():new Promise(resolve=>{
+   style.addEventListener('load',resolve,{once:true})
+   style.addEventListener('error',resolve,{once:true})
+  })
+  return Promise.all([import('/'+module+'.js'),loaded]).then(([code])=>code)
  }
  function mount(data){
   if(imprint(location.pathname)){
@@ -45,11 +50,21 @@ window.atriumSite=(()=>{
   }
   paper.className=rooms(location.pathname)?'rooms':'workshop'
   const path=location.pathname
+  const expected=requestNumber
+  paper.style.visibility='hidden'
+  const show=()=>{if(expected===requestNumber)paper.style.removeProperty('visibility')}
   pendingSpace.then(module=>{
+   if(expected!==requestNumber)return
    if(!reader.open||path!==loadedPath||bench)return
    bench=module.mount(paper,reader,worker,go)
-   placeReader()
-  }).catch(err=>failedSpace(path,err))
+   const finish=reveal
+   return Promise.resolve(bench.ready).then(()=>{
+    if(path!==loadedPath||!reader.open||expected!==requestNumber)return
+    placeReader()
+    show()
+    finish?.()
+   })
+  }).catch(err=>{show();failedSpace(path,err)})
  }
  function select(){
   if(imprint(loadedPath)){
@@ -262,9 +277,25 @@ window.atriumSite=(()=>{
    return (await indexedDB.databases()).some(d=>d.name==='kwdisk:atrium-home-v1')
   }catch{return true}
  })()
+ let workshopReady=false
+ const roomRequests=new Map()
+ function workshopDocument(path,id){
+  return new Promise(resolve=>{
+   const finish=reply=>{
+    roomRequests.delete(id)
+    clearTimeout(timer)
+    if(reply?.error)console.warn('un-software',reply.error)
+    resolve(reply?.path===path?reply.html:null)
+   }
+   const timer=setTimeout(finish,130)
+   roomRequests.set(id,finish)
+   worker.postMessage({exhibition:id,path})
+  })
+ }
  function failedRequest(d,error){
+  if(d.exhibition)return roomRequests.get(d.exhibition)?.({error})
   const reply={...d,error}
-  if(d.lookup){if(rooms(location.pathname)===!!d.archiveIndex)bench?.result(reply)}
+  if(d.lookup){if(rooms(location.pathname)===!!d.archiveIndex)bench?.result?.(reply)}
   else worker.onmessage({data:reply})
  }
  const pending=new Set()
@@ -282,18 +313,20 @@ window.atriumSite=(()=>{
      const r=e.data
      for(const d of pending){
       if(d.lookup&&d.archiveIndex!==r.archiveIndex)continue
-      if(['lookup','warm','transport','archive','bookmark','machine','playback','reader','id'].some(k=>d[k]!=null&&d[k]===r[k])){
+      if(['exhibition','lookup','warm','transport','archive','bookmark','machine','playback','reader','id'].some(k=>d[k]!=null&&d[k]===r[k])){
        pending.delete(d)
        break
       }
      }
+     if(r.exhibition){roomRequests.get(r.exhibition)?.(r);return}
      if(!r.error){
       if(r.bookmark||r.archive==='BIND')remember('books')
       if(r.playback==='CHECKPOINT'||r.archive==='PRESS')remember('music')
      }
      if(r.transport===transportId)busy('')
-     if(r.lookup){if(rooms(location.pathname)===!!r.archiveIndex)bench?.result(r);return}
+     if(r.lookup){if(rooms(location.pathname)===!!r.archiveIndex)bench?.result?.(r);return}
      if(r.warm){
+      if(r.warm==='workshop')workshopReady=!r.error
       if(r.error)console.warn(r.error)
       else performance.mark('guest-ready')
       return
@@ -301,6 +334,7 @@ window.atriumSite=(()=>{
      worker.onmessage(e)
     }
     guest.onerror=e=>{
+     workshopReady=false
      guest.terminate()
      guest=null
      const failed=[...pending]
@@ -376,14 +410,38 @@ window.atriumSite=(()=>{
   const journalY=location.pathname==='/'&&!library.hidden&&scrollY>=journal.offsetTop-1?scrollY-journal.offsetTop:null
   history.replaceState({...history.state,studyAudio,studyInstrument,bench:bench?.snapshot(),scroll:reader.scrollTop,hallY:scrollY,journalY},'')
  }
+ let reveal
+ window.addEventListener('librarylanguage',()=>{
+  const m=location.pathname.match(/^(\/software\/un-(?:avatar|motion|connect|virtual-eye-tracker|vrc-perfectsync|denoise)\/)(?:en\/)?$/)
+  if(!m||loadedPath!==location.pathname)return
+  const url=new URL(location.href)
+  url.pathname=m[1]+(window.libraryLanguage.isEnglish()?'en/':'')
+  history.replaceState(history.state,'',url)
+  loadedPath=url.pathname
+ })
  function go(value,{showProduct=false}={}){
   const path=value.replace(/^#/,'')
   const privatePath=path.startsWith('/essay/private-')?path.split('#')[0]:null
   savePlace()
   history.pushState({showProduct,fromSpace:space(location.pathname)?label(location.pathname):null,fromEssay:location.pathname.startsWith('/essay/'),privatePath},'',privatePath?'/essay/'+path.slice(privatePath.length):path)
-  restore()
+  turn()
+ }
+ let turnId=0
+ function turn(){
+  const id=++turnId
+  reveal?.()
+  if(loadedPath.startsWith('/software/')&&location.pathname.startsWith('/software/')&&loadedPath!==location.pathname&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   document.startViewTransition(()=>new Promise(resolve=>{
+    if(id!==turnId)return resolve()
+    const timer=setTimeout(resolve,320)
+    reveal=()=>{clearTimeout(timer);resolve();reveal=null}
+    restore()
+   }))
+  }else restore()
  }
  function navigate(){
+  paper.style.removeProperty('visibility')
+  document.documentElement.classList.remove('preparing')
   spaceError.hidden=true
   const libraryStyle=sheet.getElementById('libraryStyle')
   if(libraryStyle)libraryStyle.disabled=!stacks(location.pathname)
@@ -427,11 +485,19 @@ window.atriumSite=(()=>{
    worker.postMessage({reader:id,path})
    return
   }
+  if(path.startsWith('/software/')&&!workshopReady&&![...pending].some(d=>d.warm==='workshop'))worker.postMessage({warm:'workshop'})
   if(!docs.has(path)){
    try{
     const shelf=path==='/library/'&&$('#shelfStart')?.content
     let doc=shelf||document
     if(!shelf&&(path!==initial||!content)){
+     const craft=path.startsWith('/software/')
+     const html=craft&&workshopReady?await workshopDocument(path,id):null
+
+     if(!current(id))return
+     if(html){
+      doc=new DOMParser().parseFromString('<div id="content">'+html+'</div>','text/html')
+     }else{
      const request=task=new AbortController()
      const deadline=setTimeout(()=>request.abort(new Error('読み込みが時間内に完了しませんでした。')),20000)
      try{
@@ -439,6 +505,7 @@ window.atriumSite=(()=>{
       if(!res.ok)throw Error('HTTP '+res.status)
       doc=new DOMParser().parseFromString(await res.text(),'text/html')
      }finally{clearTimeout(deadline)}
+     }
     }
     if(!current(id))return
     const body=doc.querySelector('#content')
@@ -490,5 +557,5 @@ window.atriumSite=(()=>{
  // Opt-in experiment on a disposable profile. Music already warms on entry.
  if(new URLSearchParams(location.search).get('warm')==='1')
   window.addEventListener('load',()=>worker.postMessage({warm:true}),{once:true})
- return {showTrail,rememberShelf,worker,restoreDisc,hash,go,navigate,read,receive,machine,metadata,space,stacks,imprint,label,mount,select,discs:()=>docs.get('/music/')?.template.querySelector('.publicDiscs')?.cloneNode(true)}
+ return {showTrail,rememberShelf,worker,restoreDisc,hash,go,turn,navigate,read,receive,machine,metadata,space,stacks,imprint,label,mount,select,discs:()=>docs.get('/music/')?.template.querySelector('.publicDiscs')?.cloneNode(true)}
 })()

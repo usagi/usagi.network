@@ -477,7 +477,7 @@ function restore(){
  showInstrument(location.hash==='#music-box'||/\b(gear|orbit)=/.test(location.search))
  site?.deck?.sync()
 }
-window.addEventListener('popstate',()=>{$('#consoleRoom').close();restore();if(!reader.open)dial.focus({preventScroll:true})})
+window.addEventListener('popstate',()=>{$('#consoleRoom').close();if(site)site.turn();else restore();if(!reader.open)dial.focus({preventScroll:true})})
 $('#enter').onclick=()=>{
  enter()
  if(dial.getBoundingClientRect().top<0)scrollTo({top:0,behavior:'instant'})

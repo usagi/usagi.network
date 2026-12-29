@@ -5,7 +5,7 @@ window.libraryLanguage=(()=>{
  const preference='atrium.language.v1'
  let lang='ja',sheet
  try{if(localStorage.getItem(preference)==='en')lang='en'}catch{}
- const requested=new URL(location.href).searchParams.get('lang')
+ const requested=new URL(location.href).searchParams.get('lang')||(/\/software\/[^/]+\/en\/$/.test(location.pathname)?'en':null)
  if(requested==='en'||requested==='ja')lang=requested
  const isEnglish=()=>lang==='en'
  const selector='[data-language]'
@@ -146,7 +146,7 @@ window.libraryLanguage=(()=>{
   const source=desk===reader?sheet:document
   const edge=desk===reader?reader.getBoundingClientRect().top+90:80
   const scroll=desk===reader?reader.scrollTop:window.scrollY
-  const anchor=scroll>24&&[...source.querySelectorAll('article p,article h2,article li,.plate h2,.press,h3')].find(el=>el.getBoundingClientRect().bottom>edge)
+  const anchor=scroll>24&&[...source.querySelectorAll('.installGuide,article p,article h2,article li,.plate h2,.press,h3')].find(el=>el.getBoundingClientRect().bottom>edge)
   const y=anchor?anchor.getBoundingClientRect().top:0
   lang=next
   try{localStorage.setItem(preference,lang)}catch{}

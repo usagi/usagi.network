@@ -1,0 +1,60 @@
+@import url("/software/chapters.css");
+*{box-sizing:border-box}
+.sync{--rose:#ffc1d4;background:#101225}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);align-items:center;gap:5vw;padding:5vh max(8vw,(100vw - 1520px)/2);min-height:calc(100svh - var(--nav) - 54px);background:radial-gradient(ellipse at 77% 47%,#4c3657,transparent 49%),linear-gradient(116deg,#0c152c,#25192e);border-bottom:1px solid #ffd7b335}
+section:nth-of-type(even){background:radial-gradient(ellipse at 16% 24%,#263651,#101427 70%)}
+h1,h2,h3{font:500 clamp(32px,3.6vw,68px)/1.35 Georgia,"Yu Mincho",serif;margin:16px 0;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,80px)}
+h3{font-size:24px;color:var(--rose);margin-bottom:0}
+p{max-width:35em;margin:10px 0 20px;text-wrap:pretty}
+em{font-style:normal;color:var(--rose)}
+small{color:var(--gold);letter-spacing:.09em;font:600 15px/1.5 Georgia}
+a{color:var(--gold);text-underline-offset:4px}
+button,summary{cursor:pointer;color:inherit;font:inherit}
+.buttons,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.buttons :is(a,button),dialog button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 19px;border:1px solid #dfc9d899;border-radius:32px;text-decoration:none;color:#fff5ea;background:#11132a}
+.buttons .gold,.buttons button[aria-pressed=true]{background:linear-gradient(115deg,#ffeabd,#ffc58a);color:#211529;font-weight:650;border-color:transparent}
+.buttons :is(a,button):hover{border-color:white;filter:brightness(1.12)}
+:focus-visible{outline:3px solid #89e6eb;outline-offset:3px}
+figure{margin:0;text-align:center}
+.portraits{position:relative;max-width:min(100%,77svh);margin:auto;width:100%}
+.portrait{aspect-ratio:1.6;position:relative;border-radius:49% 49% 18px 18px/67% 67% 18px 18px;overflow:hidden;border:1px solid #ffdfac;box-shadow:0 0 0 6px #231c3c,0 0 0 7px #fbdc954a,0 15px 80px #d890b62e}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;transform-origin:center bottom;transform:scale(1.09)}
+.portraits .buttons{justify-content:center}
+figcaption{margin:16px auto;font-size:14px}
+nav{position:sticky;top:var(--nav);height:54px;justify-content:space-evenly;gap:0;flex-wrap:nowrap}
+nav a{display:grid;place-items:center;min-height:44px;color:inherit;text-decoration:none;padding:0 1vw}
+nav a[aria-current],nav a:hover{color:var(--rose);box-shadow:inset 0 -2px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+dt,code{color:var(--ice);font-family:monospace}
+dd{margin:0}
+.zoom{display:block;width:100%;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid #ffe4bb88;background:#171a2c;padding:0;box-shadow:0 14px 40px #04061777}
+.zoom img{display:block;width:100%;aspect-ratio:1.84;object-fit:contain}
+#setup figure{max-width:440px;width:100%;justify-self:center}
+#setup img{aspect-ratio:1.25}
+.zoom span{position:absolute;right:6px;bottom:6px;border-radius:50%;background:#12142c;width:40px;line-height:40px;color:white}
+dialog{border:1px solid #eedabc;border-radius:14px;background:#101323;padding:0}
+dialog::backdrop{background:#040510df}
+dialog img{display:block;max-width:94vw;max-height:88svh}
+dialog button{position:absolute;right:8px;top:8px}
+.care{padding-left:6%;border-left:1px solid #f3c08677}
+li{padding:9px 0}
+summary{color:var(--gold);padding:10px 0;border-top:1px solid #f3c08644}
+code{display:block;font-size:14px;user-select:all;overflow-wrap:anywhere}
+@media(max-width:960px){
+ section{grid-template-columns:1fr;padding:32px 6%;gap:20px;min-height:0}
+ h1{font-size:clamp(30px,8vw,46px);margin:8px 0}
+ .portraits{max-width:460px}
+ .buttons :is(a,button){padding:8px 13px;font-size:14px}
+ .buttons{gap:8px}
+ nav{font-size:clamp(12px,3.3vw,16px)}
+ #top{padding-block:24px}
+ #top p{font-size:15px;margin-bottom:12px}
+}
+@media(prefers-reduced-motion:no-preference){.portrait img{animation:appear .28s ease-out}@keyframes appear{from{opacity:.5}}}
+
+.blinkDemo{max-width:400px;padding:12px 6%;border-radius:55% 55% 14px 14px/40% 40% 14px 14px;border-top:1px solid #f7d7b9a3;background:radial-gradient(ellipse at top,#65446777,transparent)}
+.blinkDemo svg{display:block;width:100%}
+.blinkDemo label{display:block;color:var(--rose);font-size:14px}
+.blinkDemo output{float:right;font-variant-numeric:tabular-nums}
+.blinkDemo input{display:block;width:100%;margin:0;height:42px;accent-color:var(--rose);cursor:ew-resize}

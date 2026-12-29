@@ -6,6 +6,10 @@ target/
 /experiments/un-linux/site/atrium/xterm*
 /experiments/un-linux/site/atrium/addon-fit*
 *.flac
+!/experiments/un-linux/inputs/software/un-denoise/test-ja.flac
+!/experiments/un-linux/inputs/software/un-denoise/test-en.flac
+!/experiments/un-linux/inputs/software/un-denoise/clean-ja.flac
+!/experiments/un-linux/inputs/software/un-denoise/clean-en.flac
 *.mp3
 *.mp4
 .env*

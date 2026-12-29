@@ -1,0 +1,7 @@
+U.N. Connect  ·  製品の画面とアイコン / Product screens and icon
+Copyright (c) USAGI.NETWORK / U.N. Connect Contributors
+製品コードは MIT。公式ロゴとアプリアイコンは別の利用条件に従います。
+Product code is MIT licensed. Separate terms apply to official logos and app icons.
+https://github.com/usagi/un-connect/tree/3.0.0
+https://github.com/usagi/un-connect/blob/3.0.0/unpm-catalog.toml
+

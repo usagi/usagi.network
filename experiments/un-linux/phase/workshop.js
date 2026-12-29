@@ -192,8 +192,11 @@ function lexicon(root,reader,signal){
 }
 
 
+let lookupSerial=0
 export function mount(root,reader,worker,go){
  const abort=new AbortController(),signal=abort.signal
+ const exhibit=setupExhibit(root,reader,signal,go)
+ if(exhibit?.special)return {ready:exhibit.ready,select:exhibit.select,snapshot:exhibit.snapshot,close:()=>abort.abort()}
  screenings(root,signal)
  const one=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s))
  const links=all('.tool'),plates=all('.plate')
@@ -238,15 +241,19 @@ export function mount(root,reader,worker,go){
   const term=search.value.trim().toUpperCase()
   hint.textContent=term==='UNMF/Z'?'UNMF/Z は U.N. アプリ間で顔や体の動きを渡す形式です。':
    ['VMC','VMC/UDP','VMC/OSC'].includes(term)?'VMC はアバターの姿勢や表情をアプリ間で送受信するための通信規格です。':
+   term==='WAIDAYO'?'Waidayo の表情は「Sub Send Motion」から U.N. Motion の VMC 入力へ送れます。':
    term==='IFACIALMOCAP'?'iFacialMocap は iPhone などで捉えた顔の動きを送るアプリです。':''
  }
  for(const serial of all('.plate .serial')){
   const jump=document.createElement('button')
   jump.className='toIndex'
-  jump.textContent=listing?'↑ 製品索引':'↓ 製品索引'
+  jump.textContent='↑ 製品索引'
   jump.onclick=()=>{
+   if(!listing&&exhibit)return go('/software/#apps')
+   if(listing&&!comparing&&section==='apps'&&!search.value){go('/software/#apps',{});return}
+   if(!one('.bench aside'))return go('/software/#apps')
    const index=one('.bench aside')
-   reader.scrollTop+=index.getBoundingClientRect().top-reader.querySelector('.readingBar').getBoundingClientRect().bottom-12
+   reader.scrollTop+=index.getBoundingClientRect().top-(one('.concourse')||reader.querySelector('.readingBar')).getBoundingClientRect().bottom-12
    const target=one('.tool[aria-current]:not([hidden])')||search
    target.focus({preventScroll:true})
   }
@@ -310,7 +317,30 @@ export function mount(root,reader,worker,go){
   }
  }
  let selected='',section='apps'
- function filter(){
+ let ticket,delay,query
+ function result(data){
+  if(!ticket||data.lookup!==ticket||signal.aborted||search.value!==query)return
+  clearTimeout(delay)
+  ticket=0
+  if(data.error)console.warn('un-software search',data.error)
+  filter(data.error?null:new Set(data.matches.split(' ')))
+ }
+ function lookup(){
+  clearTimeout(delay)
+  ticket=0
+  query=search.value
+  const text=query.trim().replace(/\s+/g,' ')
+  if(!text||text.length>80||text.includes('\0'))return filter()
+  ticket=++lookupSerial
+  const lookup=ticket
+  delay=setTimeout(()=>{
+   delay=setTimeout(()=>result({lookup,error:'Lookup timeout'}),150)
+   worker.postMessage({lookup,query:text})
+  },65)
+ }
+ signal.addEventListener('abort',()=>clearTimeout(delay),{once:true})
+ function filter(matches){
+  if(!matches){clearTimeout(delay);ticket=0}
   const term=search.value.trim().toLowerCase()
   const words=term?term.split(/\s+/):[]
   describe()
@@ -320,15 +350,19 @@ export function mount(root,reader,worker,go){
   })
   for(const b of all('.plate li button'))b.setAttribute('aria-pressed',String(b.textContent===search.value))
   links.forEach((a,i)=>{
-   a.hidden=term?!words.every(w=>(entries[i].query+' '+a.textContent.toLowerCase()).includes(w)):entries[i].group!==section
+   const label=a.textContent.toLowerCase()
+   a.hidden=term?!(matches?.has(a.dataset.tool)||words.every(w=>label.includes(w)||(!matches||window.libraryLanguage.isEnglish())&&entries[i].query.includes(w))):entries[i].group!==section
   })
   const shown=links.filter(a=>!a.hidden)
   one('aside .serial small').textContent=term?'全展示':shown.length+' 件'
   note.textContent=!shown.length?'該当する製品はありません':term?shown.length+' 件':''
   if(listing&&shown.length&&!shown.some(a=>a.dataset.tool===selected))selected=shown[0].dataset.tool
+  const browse=listing&&!comparing&&section==='apps'&&['','#apps'].includes(location.hash)
+  one('.bench').classList.toggle('browse',!!browse)
   choose(selected)
+  if(browse)for(const a of links)a.removeAttribute('aria-current')
  }
- function snapshot(){return {query:search?.value||'',selected,section,comparing,lex:lex?.()}}
+ function snapshot(){return {...exhibit?.snapshot(),query:search?.value||'',selected,section,comparing,lex:lex?.()}}
  function choose(key){
   const index=links.findIndex(a=>a.dataset.tool===key)
   if(index<0)return
@@ -339,18 +373,19 @@ export function mount(root,reader,worker,go){
   })
   if(listing)plates.forEach((el,i)=>el.hidden=links[i].hidden||(!comparing&&el.id!==key))
   if(lab&&!comparing&&key==='eles'&&!lab.closest('.plate').hidden)startLab()
-  light(index)
+  light?.(index)
  }
  function select(){
   let id=location.hash.slice(1)
   try{id=decodeURIComponent(id)}catch{return}
+  if(exhibit?.select())return
   if(!links.length){
    const el=root.querySelector('#'+CSS.escape(id||'none'))
    if(el)el.scrollIntoView()
    return
   }
   const saved=history.state?.bench
-  if(listing&&saved)view(!!saved.comparing)
+  if(listing)view(!!saved?.comparing)
   const department=tabs.find(a=>a.dataset.section===id)
   const key=plates.find(p=>p.id===(saved?.selected||id))?.id||plates[0].id
   section=saved?.section||department?.dataset.section||groupFor(key)
@@ -358,17 +393,15 @@ export function mount(root,reader,worker,go){
   search.value=saved?.query||''
   filter()
   if(department&&history.state?.scroll==null){
-   one('.packageDesk').open=false
    const bar=one('.departments')
-   reader.scrollTop+=bar.getBoundingClientRect().top-reader.querySelector('.readingBar').getBoundingClientRect().bottom
+   reader.scrollTop+=bar.getBoundingClientRect().top-(one('.concourse')||reader.querySelector('.readingBar')).getBoundingClientRect().bottom
    department.focus({preventScroll:true})
    return
   }
   if((history.state?.showProduct||listing&&id===key)&&history.state?.scroll==null){
-   one('.packageDesk').open=false
    if(comparing){one('#'+CSS.escape(key)).scrollIntoView({block:'center'});return}
    const pane=one('.plates')
-   reader.scrollTop+=pane.getBoundingClientRect().top-reader.querySelector('.readingBar').getBoundingClientRect().bottom-18
+   reader.scrollTop+=pane.getBoundingClientRect().top-(one('.concourse')||reader.querySelector('.readingBar')).getBoundingClientRect().bottom-18
    const title=pane.querySelector('.plate:not([hidden]) h2')
    if(title){title.tabIndex=-1;title.focus({preventScroll:true})}
   }
@@ -377,7 +410,7 @@ export function mount(root,reader,worker,go){
   search.parentElement.hidden=false
   search.placeholder='全展示を検索'
   search.setAttribute('aria-label','製品名・用途・技術で全展示を検索')
-  search.oninput=filter
+  search.oninput=lookup
  }
  for(const el of all('.terms')){
   const button=el.querySelector('button')
@@ -397,7 +430,8 @@ export function mount(root,reader,worker,go){
  }
  root.addEventListener('click',e=>{
   const a=e.target.closest('a')
-  if(!a||a.closest('.makerLink')||a.hasAttribute('download')||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.origin!==location.origin)return
+  if(e.defaultPrevented||!a||a.protocol==='unpm:'||a.hasAttribute('download')||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.origin!==location.origin)return
+  if(a.pathname.includes('/terms/'))return
   if(a.classList.contains('glass')){
    e.preventDefault()
    display(a)
@@ -405,11 +439,11 @@ export function mount(root,reader,worker,go){
    gallery.showModal()
   }else if(a.pathname.startsWith('/software/')||['/dictionary/','/beatsaber/'].includes(a.pathname)){
    e.preventDefault()
-   go(a.pathname+a.hash,{showProduct:!!a.dataset.tool||(a.pathname==='/software/'&&!!a.hash)})
+   go(a.pathname+a.hash,{showProduct:(a.pathname==='/software/'&&!!a.hash)})
   }
  },{signal})
  for(const a of all('a[href]')){
-  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener'}
+  if(a.protocol==='https:'&&a.origin!==location.origin){a.target='_blank';a.rel='noopener'}
  }
- return {select,snapshot,close(){abort.abort();gallery.close();gallery.remove()}}
+ return {select,snapshot,result,close(){abort.abort();gallery.close();gallery.remove()}}
 }

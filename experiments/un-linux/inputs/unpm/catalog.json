@@ -1,0 +1,120 @@
+{
+  "un-agent-link": {
+    "commit": "c8fbde3627f76bb25fa39ed58cfcfaa3e630905c",
+    "version": "2.0.1",
+    "packages": {
+      "windows-x86_64": "un-agent-link-2.0.1-windows-x86_64.zip",
+      "linux-x86_64": "un-agent-link-2.0.1-linux-x86_64.tar.gz"
+    },
+    "media": {
+      "icon": {
+        "file": "un-agent-link-icon.png",
+        "path": "assets/un-agent-link.png",
+        "sha256": "8d69b374481bc25c267e75b638b1d7267046cd12a540dc3accfddae5cb699a69",
+        "credit": "Copyright (c) 2026 usagi / USAGI.NETWORK",
+        "license": "MIT",
+        "usage": [
+          "unpm-cache-display-resize",
+          "official-web-republish-resize"
+        ]
+      }
+    },
+    "id": "un-agent-link",
+    "name": "UN-AgentLink",
+    "summary": {
+      "ja": "端末を越えて AI エージェントをつなぐ",
+      "en": "Connect AI agents across devices."
+    },
+    "description": {
+      "ja": "同じ端末や LAN 内の Codex、Antigravity、Claude が MCP で質問と回答をやり取りできます。端末間の通信には相互 TLS を使います。",
+      "en": "Exchange questions and answers between Codex, Antigravity and Claude over MCP on one device or across a LAN. Peers use mutual TLS."
+    },
+    "schema": 2
+  },
+  "un-packagemanager": {
+    "commit": "54e1bef86b1e0d216b342365a76105746d231b95",
+    "version": "2.12.1",
+    "packages": {
+      "windows-x86_64": "un-packagemanager-2.12.1-windows-x86_64.zip",
+      "linux-x86_64": "un-packagemanager-2.12.1-linux-x86_64.tar.gz"
+    },
+    "media": {
+      "icon": {
+        "file": "un-packagemanager-icon.png",
+        "path": "apps/windows/un-packagemanager.png",
+        "sha256": "3936ba673051726aca4f96936c6be1dba5b2a6b4394e0d0d6c98a3afe77f97ae",
+        "credit": "Copyright (c) 2026 usagi / USAGI.NETWORK",
+        "license": "MIT",
+        "usage": [
+          "unpm-cache-display-resize",
+          "official-web-republish-resize"
+        ]
+      },
+      "cover": {
+        "file": "un-packagemanager-cover.png",
+        "path": "docs/1.0.0/cover.png",
+        "sha256": "de04d30fc1e15ae50b1eb22d2caf02d323125e2d1ea0f6173e0984b7e5635171",
+        "credit": "Copyright (c) 2026 usagi / USAGI.NETWORK",
+        "license": "MIT",
+        "usage": [
+          "unpm-cache-display-resize",
+          "official-web-republish-resize"
+        ]
+      },
+      "cover-en": {
+        "file": "un-packagemanager-cover-en.png",
+        "path": "docs/1.0.0/cover-en.png",
+        "sha256": "fc1feac6262d9e5562b8881e561617bb32365df7842924eee6eb94f5ae6c8de3",
+        "credit": "Copyright (c) 2026 usagi / USAGI.NETWORK",
+        "license": "MIT",
+        "usage": [
+          "unpm-cache-display-resize",
+          "official-web-republish-resize"
+        ]
+      }
+    },
+    "id": "un-packagemanager",
+    "name": "UNPackageManager",
+    "summary": {
+      "ja": "U.N. シリーズのアプリをまとめて管理",
+      "en": "Manage U.N. applications."
+    },
+    "description": {
+      "ja": "このユーザーの UNPM を更新します。各アプリに同梱されたファイルはそのまま残り、次回の起動から新しい管理画面を使えます。",
+      "en": "Update the shared manager for this user. Bundled launchers remain intact."
+    },
+    "schema": 3
+  },
+  "un-storage": {
+    "commit": "4cee06ae18f1b9dc00fea0d45ceacdbca6872a4e",
+    "version": "1.0.1",
+    "packages": {
+      "windows-x86_64": "un-storage-1.0.1-windows-x86_64.zip",
+      "linux-x86_64": "un-storage-1.0.1-linux-x86_64.tar.gz"
+    },
+    "media": {
+      "icon": {
+        "file": "un-storage-icon.png",
+        "path": "assets/un-storage.png",
+        "sha256": "3a367758550314bc2af0eb97b7a8370dc5f48790556f7a30aafd2d8dbbc3e773",
+        "credit": "Copyright (c) 2026 usagi / USAGI.NETWORK",
+        "license": "MIT",
+        "usage": [
+          "unpm-cache-display-resize",
+          "official-web-republish-resize"
+        ]
+      }
+    },
+    "id": "un-storage",
+    "name": "U.N. Storage",
+    "summary": {
+      "ja": "ディスクを埋めている物と増えた物を見て、7日間は取り消せる形で片付ける",
+      "en": "See what fills your disk and what grew, and tidy up with seven days to undo"
+    },
+    "description": {
+      "ja": "U.N. Storage は、ドライブの空き・使っている物・片付けられる物を1枚の円盤で見せるアプリです。走査のたびに記録を残し、前回から増えた場所を示します。勧めるのは作り直せる物だけで、片付けた物は7日間預かります。WSL2 の仮想ディスクの中も見られ、コマンドラインと、読み取り専用の MCP サーバーも備えています。",
+      "en": "U.N. Storage shows free space, what fills the rest, and what can be tidied up on one disc. It records every scan and points at the places that grew. Only files that can be made again are suggested, and tidied items are held for seven days. It also looks inside WSL2 virtual disks, and includes a command line tool and a read-only MCP server."
+    },
+    "schema": 2
+  }
+}

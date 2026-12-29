@@ -131,6 +131,7 @@ site.deck=(()=>{
  }
  button.onclick=()=>musicActive?disc.click():sky.click()
  function intent(){
+  window.dispatchEvent(new Event('atriumintent'))
   if(restoring)return
   pending=null
   wantMachine=false

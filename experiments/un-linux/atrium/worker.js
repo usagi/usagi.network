@@ -94,13 +94,23 @@ let chain=Promise.resolve();
 onmessage=({data})=>{
  chain=chain.then(async()=>{
   const {vm,homeError}=await (app??=boot().catch(e=>{app=null;throw e}));
+  if(data.exhibition){
+   const index=catalog??=await openApp(vm,'un-software')
+   const html=await index.request('OPEN',data.path)
+   if(!html.startsWith('<'))throw Error('Unknown exhibition')
+   postMessage({exhibition:data.exhibition,path:data.path,html,pid:index.pid})
+   return
+  }
   if(data.lookup){
    const index=data.archiveIndex?(archiveIndex??=await openApp(vm,'un-archive')):(catalog??=await openApp(vm,'un-software'))
    const matches=await index.request('FIND',data.query)
    postMessage({lookup:data.lookup,archiveIndex:data.archiveIndex,matches,pid:index.pid})
    return
   }
-  if(data.warm){postMessage({warm:true});return}
+  if(data.warm){
+   if(data.warm==='workshop')catalog??=await openApp(vm,'un-software')
+   postMessage({warm:data.warm});return
+  }
   if(data.archive){
    if(homeError)throw Error(homeError)
    if(['BIND','UNBIND'].includes(data.archive)){
@@ -178,6 +188,6 @@ onmessage=({data})=>{
   const score=JSON.parse(await proc.request(data.orbit?'ORBIT':'SCORE',data.args.join(' ')));
   if(!score)throw Error('Invalid configuration');
   postMessage({id:data.id,index:data.index,score,pid:proc.pid});
- }).catch(e=>postMessage({lookup:data.lookup,archiveIndex:data.archiveIndex,warm:data.warm,archive:data.archive,ticket:data.ticket,machine:data.machine,playback:data.playback,bookmark:data.bookmark,path:data.path,transport:data.transport,reader:data.reader,id:data.id,error:(e.message||String(e))}));
+ }).catch(e=>postMessage({exhibition:data.exhibition,lookup:data.lookup,archiveIndex:data.archiveIndex,warm:data.warm,archive:data.archive,ticket:data.ticket,machine:data.machine,playback:data.playback,bookmark:data.bookmark,path:data.path,transport:data.transport,reader:data.reader,id:data.id,error:(e.message||String(e))}));
 };
 
