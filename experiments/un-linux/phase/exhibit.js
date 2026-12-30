@@ -455,7 +455,7 @@ function setupExhibit(root,reader,signal,go){
    }
    if(inside.dataset.id==='un-virtual-eye-tracker')import('/software/un-virtual-eye-tracker/drive.js').then(m=>{if(!token.aborted)m.mount(scene,token,avatarState)})
    if(inside.dataset.id==='un-motion')import('/software/un-motion/motion.js').then(m=>{if(!token.aborted)m.mount(scene,token)})
-   if(inside.dataset.id==='un-connect')import('/software/un-connect/connect.js').then(m=>{if(!token.aborted)m.mount(scene,token)})
+   if(inside.dataset.id==='un-connect')import('/software/un-connect/connect.js').then(m=>{if(!token.aborted)m.mount(scene,token,reader)})
    if(dn)import('/software/un-denoise/light.js').then(m=>{if(!token.aborted)m.mount(scene,reader,token,bar)})
    if(prev){
     const anchor=scene.getElementById(prev.id)

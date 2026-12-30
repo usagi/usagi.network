@@ -39,3 +39,12 @@ Dr.USAGI · U.N. Avatar 3.0.2 · wave / wardrobe footage
 https://usagi.network/software/un-avatar/credits.txt
 
 Channel Points · Connect CLI 3.0.2 test events → process.spawn → custom renderer control helper → Avatar 3.0.2. No live Twitch session. Outfit loading shortened by 6.6 seconds.
+
+Connect 3.0.2 · ON AIR / LIVE LOG
+Browser source previews use simulated inputs. The live log is staged.
+OBS用ブラウザソースは模擬入力。配信ログは撮影用の再現です。
+https://github.com/usagi/un-connect/tree/3.0.2
+
+月の案内人・先生版 ／ Moon Guide · Tutor
+造形・衣装・モーション © USAGI.NETWORK。展示用の描画画像です。製品には付属しません。
+Model, costume and motion © USAGI.NETWORK. Rendered for this demonstration only, not bundled with Connect.
