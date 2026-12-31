@@ -41,7 +41,7 @@ function managed(key,i,short){
  const icon=image('/unpm/'+media.icon.file)
  const role=manager?'アプリをまとめて更新する':key==='un-storage'?'容量を調べる':'AI 同士をつなぐ'
  const copy=manager?'対応アプリを探して、インストールから更新まで。前の版にも戻せます。':description.ja
- const start=manager?'展開して Windows では un-packagemanager.exe、Linux では ./un-packagemanager を開きます。「まだ入れていないアプリ」から選び、「入れる」で保存先を確認します。':key==='un-storage'?'ディスクの空きを調べ、増えた場所を確認します。':'リンクが開かないときは、UNPM の一覧から UN-AgentLink を選べます。導入後は手順書に沿って最初の端末を設定します。'
+ const start=manager?'展開して Windows では un-packagemanager.exe、Linux では ./un-packagemanager を開きます。「まだ入れていないアプリ」から選び、「入れる」で保存先を確認します。':key==='un-storage'?'ディスクの空きを調べ、増えた場所を確認します。':'リンクが開かないときは、UNPM の一覧から U.N. AgentLink を選べます。導入後は手順書に沿って最初の端末を設定します。'
  const art=m=>'<a class="glass" href="/unpm/'+m.file+'">'+image('/unpm/'+m.file,'UNPM の紹介画像')+'<span>＋　拡大</span></a>'
  const download=(platform,label)=>external(repo+'/releases/download/'+version+'/'+packages[platform],label)
  return [key,[key,name,'unpm windows linux x64',role,copy,summary.ja,summary.en,description.en].join(' ').toLowerCase(),

@@ -209,7 +209,7 @@ function mountInstallGuide(root,cards,en){
  const manager=detail?.querySelector('#un-packagemanager')
  if(!manager)return
  const id=location.hash.slice('#install-'.length)
- const room=location.hash.startsWith('#install-')&&['un-avatar','un-connect','un-denoise','un-motion','un-virtual-eye-tracker'].includes(id)
+ const room=location.hash.startsWith('#install-')&&['un-agent-link','un-avatar','un-connect','un-denoise','un-motion','un-virtual-eye-tracker'].includes(id)
    &&cards.find(a=>a.pathname==='/software/'+id+'/'+(en?'en/':''))
  const existing=detail.querySelector('.installGuide')
  if(!room){existing?.remove();return}
@@ -258,7 +258,7 @@ function setupExhibit(root,reader,signal,go){
   }
   for(const [img,ja] of plates)img.src=en?img.dataset.english:ja
   for(const a of root.querySelectorAll('a[href^="/software/"]')){
-   const m=a.pathname.match(/^\/software\/(un-avatar|un-motion|un-connect|un-virtual-eye-tracker|un-denoise|un-vrc-perfectsync|un-virtual-avatar-connect)\/(?:en\/)?$/)
+   const m=a.pathname.match(/^\/software\/(un-avatar|un-motion|un-connect|un-agent-link|un-virtual-eye-tracker|un-denoise|un-vrc-perfectsync|un-virtual-avatar-connect)\/(?:en\/)?$/)
    if(m)a.setAttribute('href','/software/'+(m[1]==='un-virtual-avatar-connect'?'un-connect':m[1])+'/'+(en?'en/':'')+a.hash)
   }
   mountInstallGuide(root,cards,en)
@@ -267,7 +267,7 @@ function setupExhibit(root,reader,signal,go){
  window.addEventListener('librarylanguage',localize,{signal})
  let path=location.pathname
  const inside=root.querySelector('.immersive'),listing=path==='/software/'
- const chaptersEnabled=['un-vrc-perfectsync','un-virtual-eye-tracker','un-connect','un-motion','un-avatar','un-denoise'].includes(inside?.dataset.id)
+ const chaptersEnabled=['un-agent-link','un-vrc-perfectsync','un-virtual-eye-tracker','un-connect','un-motion','un-avatar','un-denoise'].includes(inside?.dataset.id)
  const header=reader.querySelector('.readingBar')
  const size=()=>root.style.setProperty('--cap',header.offsetHeight+'px')
  size()
@@ -455,6 +455,7 @@ function setupExhibit(root,reader,signal,go){
    }
    if(inside.dataset.id==='un-virtual-eye-tracker')import('/software/un-virtual-eye-tracker/drive.js').then(m=>{if(!token.aborted)m.mount(scene,token,avatarState)})
    if(inside.dataset.id==='un-motion')import('/software/un-motion/motion.js').then(m=>{if(!token.aborted)m.mount(scene,token)})
+   if(inside.dataset.id==='un-agent-link')import('/software/un-agent-link/demo.js').then(m=>{if(!token.aborted)m.mount(scene,token,avatarState)})
    if(inside.dataset.id==='un-connect')import('/software/un-connect/connect.js').then(m=>{if(!token.aborted)m.mount(scene,token,reader)})
    if(dn)import('/software/un-denoise/light.js').then(m=>{if(!token.aborted)m.mount(scene,reader,token,bar)})
    if(prev){

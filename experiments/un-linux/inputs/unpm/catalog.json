@@ -1,10 +1,10 @@
 {
   "un-agent-link": {
-    "commit": "c8fbde3627f76bb25fa39ed58cfcfaa3e630905c",
-    "version": "2.0.1",
+    "commit": "d849690f4c8705462e48bcc6b1f69182a99e14b5",
+    "version": "2.6.0",
     "packages": {
-      "windows-x86_64": "un-agent-link-2.0.1-windows-x86_64.zip",
-      "linux-x86_64": "un-agent-link-2.0.1-linux-x86_64.tar.gz"
+      "windows-x86_64": "un-agent-link-2.6.0-windows-x86_64.zip",
+      "linux-x86_64": "un-agent-link-2.6.0-linux-x86_64.tar.gz"
     },
     "media": {
       "icon": {
@@ -20,7 +20,7 @@
       }
     },
     "id": "un-agent-link",
-    "name": "UN-AgentLink",
+    "name": "U.N. AgentLink",
     "summary": {
       "ja": "端末を越えて AI エージェントをつなぐ",
       "en": "Connect AI agents across devices."

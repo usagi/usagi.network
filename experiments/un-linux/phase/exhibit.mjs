@@ -3,6 +3,7 @@ import {data} from './catalogue.mjs'
 import {perfectSync} from './perfectsync.mjs'
 import {vet} from './vet.mjs'
 import {motion} from './motion.mjs'
+import {agentLink} from './agent-link.mjs'
 import {connect} from './connect.mjs'
 import {avatar} from './avatar.mjs'
 import {render} from './denoise.mjs'
@@ -23,7 +24,7 @@ export const rooms=[
 const legacy='un-virtual-avatar-connect'
 const route=id=>'/software/'+(id===legacy?'un-connect':id)+'/'
 const productId=path=>path.split('/')[2]==='un-connect'?legacy:path.split('/')[2]
-export const extra=[...additions.keys()].map(route).concat('/software/un-vrc-perfectsync/en/','/software/un-virtual-eye-tracker/en/','/software/un-connect/','/software/un-connect/en/','/software/un-motion/en/','/software/un-avatar/en/','/software/un-denoise/en/','/software/usagi-avatar-maker/en/')
+export const extra=[...additions.keys()].map(route).concat('/software/un-agent-link/en/','/software/un-vrc-perfectsync/en/','/software/un-virtual-eye-tracker/en/','/software/un-connect/','/software/un-connect/en/','/software/un-motion/en/','/software/un-avatar/en/','/software/un-denoise/en/','/software/usagi-avatar-maker/en/')
 Object.assign(translations,{'製品索引':'Product index','製品索引でアプリを探す →':'Browse the product index →','展示室へ':'Explore','使い方と入手先':'Setup & downloads','前の製品':'Previous app','次の製品':'Next app','容量を調べる':'Explore disk usage','マイクの雑音を抑える':'Clean up your mic','UNPM で開く':'Open in UNPM','製品を探す':'Find an app','工房の入口':'Workshop lobby','すべての道具':'All tools','うさぎアバターメーカー':'Usagi Avatar Maker'})
 for(const [,name,j,e,r,s] of rooms){translations[j]=e;translations[r]=s}
 const name=([id,n])=>id==='usagi-avatar-maker'?n:'U.N. '+n
@@ -73,7 +74,7 @@ export function entrance(path){
  const cards=rooms.map(([k,n,j,e,r,s,img,c],idx)=>`<a class="bay" data-app="${k}" style="--glint:${c}" href="${route(k)}" ${idx===i?'aria-current="page"':''}><img width="38" height="38" alt="" src="${img}"><span>${n}</span></a>`).join('')
  const top=`<div class="concourse"><a href="/software/">✦　<span>製作工房</span></a>${i<0?'<b class="purpose">配信・創作のためのアプリ</b>':`<b>${room[1]}</b>`}<a class="findApp" href="/software/#apps">☷　<span>製品索引</span></a><a href="${route(rooms[(a+rooms.length-1)%rooms.length][0])}" aria-label="前の製品">←</a><a href="${route(rooms[(a+1)%rooms.length][0])}" aria-label="次の製品">→</a></div>`
  const strip='<div class="bays">'+cards+'</div>'
- if(id==='un-vrc-perfectsync'||i===0||id==='un-virtual-eye-tracker'||id===legacy||id==='un-motion'||id==='un-avatar'||id==='usagi-avatar-maker')return top+strip
+ if(id==='un-agent-link'||id==='un-vrc-perfectsync'||i===0||id==='un-virtual-eye-tracker'||id===legacy||id==='un-motion'||id==='un-avatar'||id==='usagi-avatar-maker')return top+strip
  const posters=rooms.map((r,j)=>i>=0&&i!==j?'':`<div class="bill" style="--glint:${r[7]}" ${j!==a?'hidden':''}>
  ${showcase(r)}
  <div class="caption"><div class="signature"><img src="${r[6]}" alt="" width="68" height="68"><small>${r[0]==='usagi-avatar-maker'?'U.N. · ':''}${roles[r[0]]}</small></div>
@@ -88,11 +89,12 @@ export function integrate(out,exhibits,routes,inventory,rows){
   routes[path]={title}
   inventory[path]={title,description:r[2]}
   let body
-  if(['un-vrc-perfectsync',legacy,'un-virtual-eye-tracker','un-motion','un-avatar','un-denoise','usagi-avatar-maker'].includes(id)){
+  if(['un-agent-link','un-vrc-perfectsync',legacy,'un-virtual-eye-tracker','un-motion','un-avatar','un-denoise','usagi-avatar-maker'].includes(id)){
    const den=id==='un-denoise'
    const read=lang=>{
     if(id==='un-vrc-perfectsync')return perfectSync(!!lang)
     if(id==='un-virtual-eye-tracker')return vet(!!lang)
+    if(id==='un-agent-link')return agentLink(!!lang)
     if(id===legacy)return connect(!!lang)
     if(id==='un-motion')return motion(!!lang)
     if(id==='un-avatar')return avatar(!!lang)
@@ -108,7 +110,7 @@ export function integrate(out,exhibits,routes,inventory,rows){
    const en=path.endsWith('/en/')
    body='<div class="immersive" data-id="'+(id===legacy?'un-connect':id)+'"><div data-language-body="'+(en?'en':'ja')+'">'+read(en?'en/':'')+'</div><template>'+read(en?'':'en/')+'</template></div>'
    if(id==='un-vrc-perfectsync')Object.assign(inventory[path],{description:en?'Build and check 52 Perfect Sync blendshapes in Unity using your avatar’s existing expressions.':'アバターの既存の表情から、Perfect Sync用の52個のBlendShapeをUnityで確認・作成します。',cover:route(id)+'perfectsync-share.png'})
-   else if(id==='un-virtual-eye-tracker'||id===legacy||id==='un-avatar'||id==='un-motion')inventory[path].description=en?r[3]:r[2]
+   else if(id==='un-agent-link'||id==='un-virtual-eye-tracker'||id===legacy||id==='un-avatar'||id==='un-motion')inventory[path].description=en?r[3]:r[2]
    else inventory[path].cover=route(id)+'og-'+(en?'en':'ja')+'.png'
   }else{
    const row=rows.find(v=>v[0]===id)
@@ -117,7 +119,7 @@ export function integrate(out,exhibits,routes,inventory,rows){
   let header=entrance(path)
   if(path.endsWith('/en/')){
    header=header.replace('製作工房','Workshop').replace('製品索引','Product index').replace('前の製品','Previous app').replace('次の製品','Next app')
-   header=header.replace(/href="(\/software\/un-(?:avatar|motion|connect|virtual-eye-tracker|vrc-perfectsync|denoise)\/)"/g,'href="$1en/"')
+   header=header.replace(/href="(\/software\/un-(?:avatar|motion|connect|agent-link|virtual-eye-tracker|vrc-perfectsync|denoise)\/)"/g,'href="$1en/"')
   }
   exhibits.push([path,header+body])
   mkdir(out+path)
