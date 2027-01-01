@@ -24,8 +24,11 @@ fn render(path: &str) -> String {
         } else {
             String::new()
         };
+        let jacket = if path == "/essay/results-demand-choices/" {
+            r#"<img class="teaFront" src="/essay/results-demand-choices/cover.png" alt="" width="1200" height="630" style="max-width:100%;height:auto">"#
+        } else { "" };
         format!(
-            r#"<article><a href="/essay/">← 随筆一覧</a><h1>{title}</h1><p>{subtitle}</p><small>Usagi　 /　 {date}　 ·　 {minutes} 分</small><div class="text">{html}</div><nav class="endpaper" aria-label="読後の案内"><a href="/essay/">← 書棚へ</a>{adjacent}</nav></article>"#
+            r#"<article><a href="/essay/">← 随筆一覧</a>{jacket}<h1>{title}</h1><p>{subtitle}</p><small>Usagi　 /　 {date}　 ·　 {minutes} 分</small><div class="text">{html}</div><nav class="endpaper" aria-label="読後の案内"><a href="/essay/">← 書棚へ</a>{adjacent}</nav></article>"#
         )
     }
 }

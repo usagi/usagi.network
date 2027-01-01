@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 
 // Publishing a web page does not automatically release its Markdown source.
 const editions={
+ 'results-demand-choices':'c692a4da9ddebc99de51037f735d0c21a827be20415da59fc68766dd5d5bd321',
  'akuma-wa-jibun-wo-akuma-da-to-shiranai':'31361e15ae8014847f64292a1c64d3d779c2edfd17b64b78a6fe4efbed003ffe',
  'erigonomics-design':'365fad656b3d520bbc507672a79d67de0d0f33f8f9b03c160de59546a4d33894',
  'loosely-coupled-polyphony':'1a36474431272248cd7031aecfabfa281408951cf30714ca3e04d7b2ad5884bb',

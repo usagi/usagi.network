@@ -15,7 +15,7 @@ import {compile} from './workshop.mjs'
 import {readFileSync as read, writeFileSync as write, mkdirSync,cpSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {parse} from 'parse5'
-import {book} from './bilingual.mjs'
+import {book,englishArticle} from './bilingual.mjs'
 import {createKernel} from 'unkernel'
 import {install} from '../guest.js'
 import assert from 'node:assert/strict'
@@ -65,7 +65,12 @@ const inventory=Object.fromEntries(paths.map(path=>{
  if(path==='/')page.releases=data['latest-activity'].items.filter(t=>t.kind==='release').map(t=>[t.url,t.title])
  return [path,page]
 }))
+const routes=JSON.parse(text('site/routes.json'))
+const tea='/essay/results-demand-choices/'
+paths.push(tea)
+inventory[tea]={description:routes[tea].description,keywords:'光計算機, 結晶, 時間, 遅延評価'}
 mkdirSync(out,{recursive:true})
+for(const side of ['back','binding','cover-en','back-en'])cpSync('site'+tea+side+'.png',out+tea+side+'.png')
 write('.build/baseline.json',JSON.stringify(inventory,null,2))
 cpSync('../../baseline',out,{recursive:true})
 for(const file of ['favicon.ico','favicon.svg','apple-touch-icon.png'])cpSync('inputs/'+file,out+'/'+file)
@@ -94,7 +99,6 @@ if(existsSync(controls)){
 cpSync('site/atrium/library.webp',out+'/atrium/library.webp')
 const art=read('inputs/thumb.webp')
 write(out+'/atrium/instrument.css',text('atrium/instrument.css').replace('url(library.png)','url(library.webp)'))
-const routes=JSON.parse(text('site/routes.json'))
 const bodies={'/':''}
 await compile(out,routes,inventory)
 paths.push(...extra)
@@ -248,9 +252,21 @@ for(const [path,body] of Object.entries(bodies)){
 <script>document.documentElement.classList.add('preparing');setTimeout(()=>document.documentElement.classList.remove('preparing'),3000)</script></head>`)
  }
  html=html.replace(/<script src="(\/(?:atrium\/)?[\w-]+\.js)"/g,(_,src)=>'<script src="'+src+'?v='+version(src)+'"')
+ if(path===tea){
+  const url=host+path
+  const links='<link rel="alternate" hreflang="ja" href="'+url+'"><link rel="alternate" hreflang="en" href="'+url+'en/">'
+  html=html.replace('</head>',links+'<meta property="og:locale" content="ja_JP"></head>')
+  const enTitle=previews[path].title+'　｜　USAGI.NETWORK'
+  const desc='I’d like a good cup of tea tomorrow morning. A thought experiment on optical computers and a universe without time.'
+  const head=meta.replaceAll(esc(title),esc(enTitle)).replaceAll(esc(page.description),esc(desc))
+   .replaceAll(url+'"',url+'en/"').replace(image,url+'cover-en.png')
+  const en=html.replace(meta,head).replace('lang="ja"','lang="en"').replace('content="ja_JP"','content="en_US"')
+   .replace('← 書庫へ','← Home').replace(body,()=>englishArticle(body,path))
+  mkdirSync(out+path+'en',{recursive:true})
+  write(out+path+'en/index.html',en)
+ }
  write(out+path+'index.html',html)
  assert.equal(inspect(html).canonical,host+path)
  assert(existsSync(out+new URL(image).pathname)||existsSync('inputs'+new URL(image).pathname),image)
 }
 console.log('baseline',paths.length,'ELF documents',paths.length-1,'+ Home +',Object.keys(shelves).length,'library and colophon views')
-

@@ -3,7 +3,8 @@ const bindings=new Map([
  ['akuma-wa-jibun-wo-akuma-da-to-shiranai',['悪魔は、','自分を悪魔だと','知らない']],
  ['erigonomics-design',['エリゴノミクス','・デザイン']],
  ['observer-is-not-outside-the-universe',['観測者は','宇宙の外に','いない']],
- ['taste-geopolitics-fractality',['味覚地政学の','フラクタル性']]
+ ['taste-geopolitics-fractality',['味覚地政学の','フラクタル性']],
+ ['results-demand-choices',['結果は','選択を要求する']],
 ])
 function mountShelf(){
  paper.className='bookshelf'
@@ -30,9 +31,10 @@ function mountShelf(){
    row.style.setProperty('--letters',Math.max(6.6,Math.min(11,Math.sqrt(10800/[...title.textContent].length)))+'cqw')
    continue
   }
+  if(slug==='results-demand-choices')title.classList.add('teaBinding')
   const lines=bindings.get(slug)
   if(lines){
-   row.style.setProperty('--panel',[...bindings.keys()].indexOf(slug)*25+'%')
+   if(!title.classList.contains('teaBinding'))row.style.setProperty('--panel',[...bindings.keys()].indexOf(slug)*25+'%')
    if(lines.join('')===title.textContent)title.replaceChildren(...lines.map(line=>{
     const phrase=document.createElement('em')
     phrase.textContent=line
@@ -127,6 +129,38 @@ function openVolume(){
   list.append(entry)
  })
  if(!headings.length)flyleaf.querySelector('details').remove()
+ const front=article.querySelector('.teaFront')
+ if(front){
+  article.classList.add('teaVolume')
+  front.onerror=()=>front.remove()
+  if(front.complete&&!front.naturalWidth)front.remove()
+  const finish=document.createElement('button')
+  finish.className='teaFinish'
+  finish.type='button'
+  finish.textContent='本を閉じる　✦'
+  finish.setAttribute('aria-haspopup','dialog')
+  const jacket=document.createElement('dialog')
+  jacket.className='teaBack'
+  jacket.setAttribute('aria-label','結果は選択を要求する　裏表紙')
+  jacket.innerHTML='<img src="/essay/results-demand-choices/back.png" width="1200" height="630" alt="雪の朝、天文書庫の円窓の下。結晶のそばの紅茶に銀河が浮かぶ。"><div><button type="button">もう一度開く</button><a href="/essay/">書棚へ戻す　→</a></div>'
+  article.querySelector('p').classList.add('teaSubtitle')
+  libraryLanguage.pair(jacket.querySelector('button').firstChild,'もう一度開く','Reopen')
+  const localize=()=>{
+   const suffix=libraryLanguage.isEnglish()?'-en.png':'.png'
+   front.src='/essay/results-demand-choices/cover'+suffix
+   jacket.querySelector('img').src='/essay/results-demand-choices/back'+suffix
+  }
+  localize()
+  const observer=new MutationObserver(localize)
+  observer.observe(article,{attributes:true,attributeFilter:['lang']})
+  finish.onclick=()=>jacket.showModal()
+  jacket.oncancel=e=>e.stopPropagation()
+  jacket.onclose=()=>{if(finish.isConnected)finish.focus({preventScroll:true})}
+  jacket.querySelector('button').onclick=()=>jacket.close()
+  jacket.querySelector('a').onclick=()=>jacket.close()
+  article.querySelector('.text hr').before(finish)
+  article.append(jacket)
+ }
  if(site)installEditionTools(article,flyleaf)
  paper.prepend(flyleaf)
  fitContents()

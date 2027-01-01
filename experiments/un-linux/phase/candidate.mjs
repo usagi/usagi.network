@@ -54,7 +54,7 @@ import {avatarAssets} from './avatar.mjs'
 import {assets,samples} from './denoise.mjs'
 const speechHashes=JSON.parse(read('phase/speech-hashes.json'))
 const makerPages=makerFiles.filter(p=>p.endsWith("/index.html")).map(p=>p.slice(0,-11))
-makerPages.push(...extra.filter(p=>!p.includes("usagi-avatar-maker")).map(p=>p.slice(1,-1)))
+makerPages.push('essay/results-demand-choices','essay/results-demand-choices/en',...extra.filter(p=>!p.includes("usagi-avatar-maker")).map(p=>p.slice(1,-1)))
 const special=extra.map(p=>p.slice(1)+"index.html")
 const candidate=[...perfectAssets,...agentAssets,...packageAssets,...connectAssets,...screenAssets,...motionAssets,...avatarAssets,...assets,...icons,...special,...makerFiles.filter(p=>!special.includes(p)),...media,...baseline.filter(keep),...added,...notices.map(f=>'kernel/'+f)]
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex')
@@ -109,6 +109,12 @@ function audit(dir){
   const image=new URL(info['og:image'])
   assert.equal(info['twitter:card'],'summary_large_image',path)
   assert.equal(info.icon,'/favicon.svg',path)
+  if(path.startsWith('essay/results-demand-choices/')){
+   assert.equal(image.pathname,'/essay/results-demand-choices/'+(path.endsWith('/en/index.html')?'cover-en.png':'cover.png'))
+   assert.equal(info['og:type'],'article')
+   assert.equal(info['og:image:width'],'1200')
+   assert.equal(info['og:image:height'],'630')
+  }
   if(page===host+'/')assert.equal(image.pathname,'/ogp/atrium-2027.png')
   if(/^\/essay\/[^/]+\/$/.test(new URL(page).pathname))assert.equal(image.href,page+'cover.png')
   const png=readFileSync(dir+image.pathname)
@@ -178,4 +184,4 @@ if(process.argv.includes('--check')){
   rmSync(work,{recursive:true,force:true})
  }
 }
-console.log('LOCAL ONLY',candidate.length,'candidate files,',baseline.length,'rollback files,',openStudy?'34 sitemap entries':'28 sitemap entries + noindex study')
+console.log('LOCAL ONLY',candidate.length,'candidate files,',baseline.length,'rollback files,',((openStudy?25:24)+makerPages.length)+' sitemap entries')

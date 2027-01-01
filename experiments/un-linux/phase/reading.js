@@ -135,7 +135,7 @@ function installEditionTools(article,flyleaf){
  }
  copy.onclick=async()=>{
   const request=++revision
-  const url=base.href+(libraryLanguage.isEnglish()?'?lang=en':'')+select.value, label=select.selectedOptions[0].text
+  const url=base.href+(libraryLanguage.isEnglish()?(article.classList.contains('teaVolume')?'en/':'?lang=en'):'')+select.value, label=select.selectedOptions[0].text
   try{
    await navigator.clipboard.writeText(url)
    if(request!==revision||!share.open)return
@@ -156,7 +156,7 @@ window.addEventListener('beforeprint',()=>{
  document.getElementById('printVolume')?.remove()
  const page=document.createElement('div')
  page.id='printVolume'
- for(const selector of ['h1',...(article.lang==='en'?['.translationCredit']:[]),'small','.text']){
+ for(const selector of ['h1',...(article.classList.contains('teaVolume')?['.teaSubtitle']:[]),...(article.lang==='en'?['.translationCredit']:[]),'small','.text']){
   const part=article.querySelector(selector)
   if(part)page.append(part.cloneNode(true))
  }
