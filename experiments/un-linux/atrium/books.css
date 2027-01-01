@@ -150,16 +150,48 @@
 .shareEssay:after{transform:scaleX(-1)}
 .shareEssay:hover{text-decoration:underline;text-underline-offset:.35em}
 .volume .shareEssay+.endpaper{margin-top:1.6em}
-.edition .shareSheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(26rem,92vw);height:fit-content;max-height:90dvh;overflow:auto;padding:24px clamp(18px,5vw,32px);background:#fff5df;color:#422c23;border:1px solid #967044;box-shadow:inset 0 0 0 5px #a87d421c,0 16px 60px #13081866;font:16px/1.6 "Yu Gothic UI",sans-serif}
+.edition .shareOpen{display:inline-flex;gap:.4em;align-items:center}
+.shareOpen svg{width:1.15em;height:1.15em}
+.volume .quotePrompt{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:4vw;z-index:12;width:auto;height:auto;min-height:44px;padding:.65em 1.2em;border-radius:2em;border:1px solid #eed395;color:#ffedca;background:#372638;box-shadow:0 3px 16px #21111a40;font:600 15px/1.45 "Yu Mincho",serif;cursor:pointer}
+.volume .quotePrompt.above{bottom:auto;top:clamp(80px,12dvh,125px)}
+.volume .quotePrompt:before{content:"❝";color:#ffd690;margin-right:.5em}
+.volume .quotePrompt:hover{background:#533440}
+.volume .quotePrompt:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.edition .shareSheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(29rem,94vw);height:fit-content;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:21px clamp(18px,5vw,30px);background:#fff5df;color:#422c23;border:1px solid #967044;box-shadow:inset 0 0 0 5px #a87d421c,0 16px 60px #13081866;font:16px/1.55 "Yu Gothic UI",sans-serif}
 .shareSheet::backdrop{background:#150e21a6}
-.shareSheet p{margin:1em 0;padding-bottom:1em;border-bottom:1px solid var(--line);font:600 1.2em/1.6 "Yu Mincho",serif;text-wrap:balance}
+.shareSheet [hidden],.volume .quotePrompt[hidden]{display:none!important}
 .shareSheet strong,.shareSheet label{font-size:.9em;color:var(--accent)}
-.edition .closeShare{float:right;width:44px;margin:-8px -12px 0 0;border:0;font-size:24px}
-.edition .shareSheet select{margin:6px 0 16px;text-overflow:ellipsis;min-height:44px}
-.edition .copyLink{width:100%;background:#633c27;color:#fff5df;min-height:44px;font-weight:600}
+.shareSheet strong:before{content:"✦";margin-right:.75em}
+.edition .closeShare{float:right;width:44px;margin:-9px -6px 0 0;border:0;font-size:24px}
+.edition .letter{clear:both;box-sizing:border-box;margin:14px 0;padding:17px 0;border-block:1px solid var(--line);text-align:center}
+.edition .letter blockquote{margin:0 auto 10px;max-height:22dvh;overflow:auto;padding:0 .4em;border:0;white-space:pre-wrap;overflow-wrap:anywhere;background:none;color:inherit;font:500 1.14rem/1.8 Georgia,"Yu Mincho",serif;text-align:start}
+.edition .letter cite{display:block;font:600 1.1rem/1.5 Georgia,"Yu Mincho",serif;text-wrap:balance}
+.edition .letter .omit{min-height:36px;color:var(--accent);font-size:14px;border:0;text-decoration:underline;text-underline-offset:4px}
+.edition .shareSheet select{margin:5px 0 10px;text-overflow:ellipsis;min-height:44px}
+.edition .shareSheet select:disabled{opacity:1;color:inherit;border-color:var(--line);appearance:none;background-image:none}
+.edition .postActions{display:flex;gap:8px}
+.edition .postActions button{min-height:44px;border-radius:4px;font-weight:600;flex:auto;font-size:.93rem;padding:4px 7px}
+.edition .copyLink{background:#633c27;color:#fff5df}
+.edition .postActions:has(.copyQuote:not([hidden])) .copyLink{background:none;color:inherit;border:1px solid var(--line)}
+.edition .copyQuote{background:#633c27;color:#fff5df}
+.edition .destinations{display:grid;grid-template-columns:1fr 1.24fr;gap:1px;margin:10px 0}
+.edition .destinations a{display:flex;gap:.55em;align-items:center;min-height:46px;padding:0 5px;text-decoration:none;color:inherit;font-size:15px;border-bottom:1px solid var(--line)}
+.edition .destinations a:hover,.edition .destinations a:focus-visible{background:#b38b5922;text-decoration:underline}
+.destinations :is(b,svg){width:22px;flex:none;text-align:center;color:var(--accent);font:bold 20px Arial,sans-serif}
+.destinations svg{height:22px;fill:currentColor}
+.edition .shareSheet small{display:block;text-align:left;font:14px/1.6 "Yu Gothic UI",sans-serif;color:inherit;margin:8px 0}
+.edition .nativeShare{width:100%;border:0;min-height:44px;color:var(--accent);font-size:.95rem}
+.edition .shareSheet textarea{width:100%;box-sizing:border-box;min-height:5em;background:transparent;color:inherit;font:inherit}
 :host(.nightPaper) .edition :is(.shareSheet,select,input){background:#282131;color:#f7ead4;color-scheme:dark}
-:host(.nightPaper) .edition .copyLink{background:#efc78b;color:#302332}
-.volume :is(.shareEssay,.edition button,.shareSheet select,.shareSheet input):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:host(.nightPaper) .edition :is(.copyLink,.copyQuote){background:#efc78b;color:#302332}
+.volume :is(.shareEssay,.edition button,.shareSheet select,.shareSheet a,.shareSheet textarea):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shareSheet [role=status]{font-size:14px;color:var(--accent)}
+.edition [role=status]:not(:empty){margin-top:8px}
+@media(max-width:410px){
+ .edition .destinations a{font-size:13px;gap:4px}
+ .edition .postActions button{font-size:14px}
+}
+@media print{.quotePrompt,.shareSheet{display:none!important}}
 .edition{--un-color-focus:currentColor;--un-color-text:inherit;--un-color-raised:transparent;--un-color-hover:transparent;--un-color-border:transparent;--un-button-radius:3px;--un-button-height:40px}
 .edition [role=status]{overflow-wrap:anywhere}
 .edition [role=status]{padding-top:4px}
