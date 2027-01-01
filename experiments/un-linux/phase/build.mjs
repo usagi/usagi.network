@@ -237,7 +237,7 @@ for(const [path,body] of Object.entries(bodies)){
  if(rooms(path))html=html.replace('id="document"','id="plain"').replace('</head>','<link rel="stylesheet" href="/rooms.css"></head>')
  if(workshop(path)){
   const app=body.match(/class="immersive" data-id="([a-z-]+)"/)?.[1]
-  if(app&&['un-agent-link','un-avatar','un-motion','un-connect','un-virtual-eye-tracker','un-denoise','un-vrc-perfectsync'].includes(app)&&!path.includes('un-virtual-avatar-connect')){
+  if(app&&['un-packagemanager','un-agent-link','un-avatar','un-motion','un-connect','un-virtual-eye-tracker','un-denoise','un-vrc-perfectsync'].includes(app)&&!path.includes('un-virtual-avatar-connect')){
    const base='/software/'+app+'/'
    if(path.endsWith('/en/'))html=html.replace('<html lang="ja"','<html lang="en"').replace('← 書庫へ','← Home')
    html=html.replace('</head>','<link rel="alternate" hreflang="ja" href="'+host+base+'"><link rel="alternate" hreflang="en" href="'+host+base+'en/"></head>')

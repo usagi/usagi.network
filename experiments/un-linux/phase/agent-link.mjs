@@ -109,11 +109,11 @@ export function agentLink(en){
  <h2>${t('まずは二つの会話を、<br>つないでみよう。','Send your first<br>message.')}</h2>
  <p>${t('Rust製の単一バイナリに、通信・CLI・MCPサーバー・モニターを収録。','One Rust binary includes networking, the CLI, an MCP server and the desktop monitor.')}</p>
  ${install(t,id,t('WindowsでUNPMを入手','Get UNPM for Windows'))}
- <div class="links"><a href="/software/un-packagemanager/#details">Linux · UNPM →</a></div>
+ <div class="links"><a href="/software/un-packagemanager/#install-linux-un-agent-link">Linux · UNPM →</a></div>
  <details><summary>${t('直接ダウンロード','Direct downloads')}</summary> <div class="links">${Object.entries(packages).map(([key,file])=>`<a href="${repo}/releases/download/${version}/${file}">${key.startsWith('win')?'Windows · ZIP':'Linux · tar.gz'} ↓</a>`).join('')}</div> <a href="${repo}/releases/tag/${version}">GitHub Releases ↗</a></details></div>
- <div class="manual"><small>U.N. AgentLink　/　${version}</small>
- <h3>${t('最初の接続','First connection')}</h3>
- <p>${t('画面を見ながら始めるなら、手順書の「v1」へ。Protocol v2では、CLIでネットワークを作り、HTTP MCPで接続します。','Follow the v1 guide for desktop setup. For Protocol v2, create a network with the CLI and connect via HTTP MCP.')}</p>
+ <div class="manual" id="first-use"><small>U.N. AgentLink　/　${version}</small>
+ <h3>${t('最初の一往復','Your first exchange')}</h3>
+ <p>${t('手順書の「v1」で二つの会話を接続。片方から挨拶を送り、返事が届くか確かめましょう。Protocol v2では、CLIでネットワークを作り、HTTP MCPで接続します。','Follow the v1 guide to connect two sessions. Send a greeting from one and check for a reply. For Protocol v2, create a network with the CLI and connect via HTTP MCP.')}</p>
  <a href="${manual}">${t('はじめての3ステップ','Quick start manual')}　↗</a>
 
  <div class="links"><a href="${repo}">GitHub　/　MIT ↗</a></div></div></section></main>

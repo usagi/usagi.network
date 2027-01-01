@@ -141,7 +141,7 @@ export function connect(en){
  <a href="${repo}/releases/tag/3.0.2">3.0.2 · ${t("単体版","Standalone")} · GitHub Releases ↗</a>　<a href="${repo}/blob/3.0.2/docs/manual.${en?'en':'ja'}.md">${t('取扱説明書','Manual')} ↗</a>　<a href="${base}credits.txt" target="_blank" rel="noopener">${t('出典とライセンス','Credits')} ↗</a>
 </div>
  <div class="setupGuide">${shots([['manual-connections','接続状態を確認する','Check your connections']])}
- <ol><li>${t('用途を選び、「この内容で始める」。','Choose a recipe to start.')}</li><li>${t('接続先でTwitchにログイン。','Sign in to Twitch under Connections.')}</li><li>${t('字幕を使うならOBSにブラウザソースを追加。','Add a browser source in OBS for captions.')}</li></ol>
+ <ol id="first-use"><li>${t('「チャットを読み上げる」を選び、「この内容で始める」。','Choose the chat read-aloud setup and press the gold button.')}</li><li>${t('「接続先」でTwitchにログイン。','Sign in to Twitch under Connections.')}</li><li>${t('自分のチャットに挨拶を送って、読み上げを確認。','Send a greeting in your channel and listen for it.')}</li></ol>
  <aside>${t('旧 U.N. Virtual Avatar Connect。更新前に設定の控えを。β版からの更新は、先に単独版のUNPMを2.12.1以降に更新して開き直してください。UNLink連携には送受信側とも対応版が必要です。','Formerly U.N. Virtual Avatar Connect. Back up settings first. Upgrading from the beta? Update standalone UNPM to 2.12.1 or later and reopen it first. Both ends must support UNLink.')}</aside></div></section>
  </main><dialog><button aria-label="${t('閉じる','Close')}">×</button><div class="detailPane"><img alt=""></div><footer><button data-zoom hidden aria-pressed="false">${t('拡大','Zoom')}</button><button data-step="-1"  aria-label="${t('前の画面','Previous screenshot')}">←</button><span aria-live="polite"></span><button data-step="1" aria-label="${t('次の画面','Next screenshot')}">→</button></footer></dialog>`
 }

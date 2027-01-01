@@ -90,13 +90,13 @@ for(const lang of ['ja','en']){
  <small>${t('録音時のみ、雑音除去用のDPDFNet2を読み込みます（約11 MB）。','The DPDFNet2 model loads only when recording (about 11 MB).')} <a href="${base}credits.txt" target="_blank" rel="noopener">${t('音声と技術の出典','Audio credits and licenses')} ↗</a></small>
  <details><summary>${t('60秒の音声を約2.75秒で処理した条件','How we processed 60 seconds in about 2.75 seconds')}</summary><p>${t('Ryzen 9 7950X3D、Windows x64。日本語試聴音源を繰り返した48 kHz単音声を、1.0.0公開候補のCLIでオフライン処理。3回の経過時間は2.73、2.80、2.75秒。通話時の遅延やCPU使用率は機器・設定で変わります。','Ryzen 9 7950X3D, Windows x64. Offline runs of the 1.0.0 release candidate CLI on the repeating Japanese sample at 48 kHz mono took 2.73, 2.80 and 2.75 seconds. Live latency and CPU usage depend on hardware and settings.')}</p></details></section>
  ${chapters.map(([id,j,e,a,b,c,d,f,g],i)=>{return `<section id="${id}" class=scene><div><div class=kicker><b>${String(i+2).padStart(2,'0')}</b><span>${t(j,e)}</span></div><h2>${t(a,b)}</h2><p>${t(c,d)}</p>${id==='tone'||id==='tune'?board(id):''}<small class=detail>${t(f,g)}</small></div><div class="proof">${pic(id)}${id==="tone"?pic("volume"):""}</div></section>`}).join('')}
- <section id=get><div class=kicker>✦　U.N. DeNoise　/　1.0.0</div><h2>${t('マイクから、配信まで。','From mic to stream.')}</h2>
+ <section id=get><div class=kicker>✦　U.N. DeNoise　/　1.1.0</div><h2>${t('マイクから、配信まで。','From mic to stream.')}</h2>
 ${install(t,'un-denoise')}
 
- <p><a href="${git}/releases/download/1.0.0/un-denoise-1.0.0-windows-x86_64.zip">${t('単体でダウンロード','Download separately')}　↓ ZIP</a><br><small>${t('無料・Windows 10 / 11 x64・WASAPI対応。ASIO非対応。','Free · Windows 10 / 11 x64 · WASAPI only, no ASIO.')}</small></p>
- <ol><li><a href="https://vb-audio.com/Cable/">VB-CABLE ↗</a> ${t('などの仮想ケーブルがなければ、別途インストール。','or another virtual cable is required separately.')}</li><li>${t('DeNoiseでマイクと CABLE Input を選び、「これで始める」。','Select your mic and CABLE Input in DeNoise. Press “Start with these”.')}</li><li>${t('DiscordやOBSのマイクに CABLE Output を選択。','Choose CABLE Output as your mic in Discord or OBS.')}</li></ol>
- <p><a href="${git}/blob/1.0.0/docs/manual.${lang}.md">${t('取扱説明書','Manual')} ↗</a>　 ·　 <a href="${git}/releases/tag/1.0.0">${t('リリースノート','Release notes')} ↗</a></p>
- <small>${t('コードはMIT。アイコン・画面の出典と利用条件','MIT code. Icon and screen credits and terms')} · <a href="${git}/blob/1.0.0/licenses/branding.md">© USAGI.NETWORK contributors</a></small></section></main>
+ <p><a href="${git}/releases/download/1.1.0/un-denoise-1.1.0-windows-x86_64.zip">${t('単体でダウンロード','Download separately')}　↓ ZIP</a><br><small>${t('無料・Windows 10 / 11 x64・WASAPI対応。ASIO非対応。','Free · Windows 10 / 11 x64 · WASAPI only, no ASIO.')}</small></p>
+ <ol id="first-use"><li>${t('「マイクを設定する」でマイクを選択。仮想ケーブルがなければ「VB-CABLE を導入」。','Choose your microphone in mic setup. If you need a virtual cable, install VB-CABLE there.')}</li><li>${t('出口に CABLE Input を選び、「これで始める」。','Select CABLE Input as the output. Press “Start with these”.')}</li><li>${t('DiscordやOBSで CABLE Output を選び、話して入力メーターを確認。','Select CABLE Output as your mic in Discord or OBS. Speak and watch the input meter.')}</li></ol>
+ <p><a href="${git}/blob/1.1.0/docs/manual.${lang}.md">${t('取扱説明書','Manual')} ↗</a>　 ·　 <a href="${git}/releases/tag/1.1.0">${t('リリースノート','Release notes')} ↗</a></p>
+ <small>${t('コードはMIT。アイコン・画面の出典と利用条件','MIT code. Icon and screen credits and terms')} · <a href="${git}/blob/1.1.0/licenses/branding.md">© USAGI.NETWORK contributors</a></small></section></main>
  <dialog><div class="viewerTools"><button class="pixel" aria-pressed="false">${t('原寸','Actual size')}</button><button class="dismiss" autofocus>${t('閉じる','Close')} ×</button></div><div class="pan" tabindex="0"><img alt=""></div></dialog></html>`)
 }
 }

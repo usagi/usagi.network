@@ -32,11 +32,11 @@
     "schema": 2
   },
   "un-packagemanager": {
-    "commit": "54e1bef86b1e0d216b342365a76105746d231b95",
-    "version": "2.12.1",
+    "commit": "5738def493b515227071e356e00a5e37fb93308e",
+    "version": "2.14.0",
     "packages": {
-      "windows-x86_64": "un-packagemanager-2.12.1-windows-x86_64.zip",
-      "linux-x86_64": "un-packagemanager-2.12.1-linux-x86_64.tar.gz"
+      "windows-x86_64": "un-packagemanager-2.14.0-windows-x86_64.zip",
+      "linux-x86_64": "un-packagemanager-2.14.0-linux-x86_64.tar.gz"
     },
     "media": {
       "icon": {

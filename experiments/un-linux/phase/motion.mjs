@@ -94,7 +94,7 @@ export function motion(en){
 ${install(t,'un-motion')}
  <p><a href="${repo}/releases/tag/${tag}">${tag} · ${t("単体版","Standalone")} · GitHub Releases ↗</a></p>
  <a href="${manual}">${t('取扱説明書','Manual')} ↗</a>　 <a href="${base}credits.txt" target="_blank" rel="noopener">${t('出典とライセンス','Credits')} ↗</a></div>
- <div>${shot('sky-asleep',t('開始前の画面','Before tracking'),t('まずは、金のボタンから。','Start with the gold button · Japanese UI.'))}<ol><li>${t('「カメラ・入力」でWebカメラを選ぶ。','Select your webcam under camera inputs.')}</li><li>${t('金のボタンで開始し、星座の手を確認。','Press the gold button. Look for your hand in the constellation.')}</li><li>${t('同じPCで U.N. Avatar を開き、手を振る。','Open U.N. Avatar on the same PC and wave.')}</li></ol>
+ <div>${shot('sky-asleep',t('開始前の画面','Before tracking'),t('まずは、金のボタンから。','Start with the gold button · Japanese UI.'))}<ol id="first-use"><li>${t('カメラを変えるなら「カメラ・入力」→「接続方法」。','To switch webcams, open the connection options under camera inputs.')}</li><li>${t('金のボタンで開始。手を振って、星座の手がついてくるか確認。','Press the gold button and wave. Watch the constellation follow your hand.')}</li><li>${t('同じPCで U.N. Avatar を開き、手を振る。','Open U.N. Avatar on the same PC and wave.')}</li></ol>
  <p class="fine">${t('旧 UNMF/Z からは、送受信側をともに UNLink 対応版へ。更新前に設定の控えを取ってください。','Back up your settings. When migrating from UNMF/Z, update both ends to versions that support UNLink.')}</p></div>
  </section></main><dialog><button aria-label="${t('閉じる','Close')}">×</button><img alt=""></dialog>`
 }

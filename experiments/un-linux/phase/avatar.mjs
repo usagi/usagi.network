@@ -115,9 +115,9 @@ export function avatar(en){
 ${install(t,'un-avatar')}
  <a class="guide" href="${repo}/releases/tag/${tag}">${tag}　${t("単体版","Standalone")} · GitHub Releases ↗</a>
  <a class="manual" href="${manual}">${t('取扱説明書','Manual')} ↗</a></div>
- <div class="notes"><h3>${t('初めての舞台','First steps')}</h3><ol>
+ <div class="notes" id="first-use"><h3>${t('初めての舞台','First steps')}</h3><ol>
  <li>${t('Windows 10 / 11（64ビット）、DirectX 12 または Vulkan 対応 GPU を用意。','Use Windows 10 or 11 (64-bit) with a DirectX 12 or Vulkan GPU.')}</li>
- <li>${t('利用条件を確認し、素体と対応衣装の .unitypackage をまとめてドロップ。VRM 0.x / 1.0 はそのまま開けます。','Check usage rights, then drop the avatar and matching outfit .unitypackage files together. VRM 0.x / 1.0 opens directly.')}</li>
+ <li>${t('お手持ちのVRMをウィンドウにドロップ。舞台に姿が映れば準備完了。対応衣装がある場合は、利用条件を確認して素体と衣装の .unitypackage をまとめてドロップ。','Drop your VRM file into the window and look for your avatar on stage. For a matching outfit, check usage rights and drop both .unitypackage files together.')}</li>
  <li>${t('U.N. Motion などで動きをつなぎ、OBS のプレビューで見え方を確認。','Connect U.N. Motion or another tracker and check the result in OBS.')}</li></ol>
  <p>${t('旧版から移行する場合は、先に設定を控えてください。U.N. Motion との連携には双方の UNLink 対応版が必要です。','Back up your settings before upgrading. Both Avatar and Motion need UNLink support to work together.')}</p>
  <p>${t('展示の「月の案内人」はブラウザー用のオリジナル作品です。製品の描画・追跡機能とは異なります。','The moon guide is an original web demonstration with its own rendering and motion.')}</p><p>Nocturne Regalia — <a href="https://first-trimester.booth.pm/">1st Trimester ↗</a>　/　Little Writer &amp; Field Drape — CYCR (Cyber Critter)</p><a href="${path}credits.txt" target="_blank" rel="noopener">${t('出典とライセンス','Credits and licenses')} ↗</a></div></section>

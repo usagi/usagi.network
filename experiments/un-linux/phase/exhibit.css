@@ -127,30 +127,38 @@
 .atelier .workShots .glass span{padding:10px 6px;letter-spacing:.02em;font-size:15px;color:#ffdea0}
 
 .exhibitDetail:has(.installGuide){padding-top:0}
-.atelier .installGuide{padding:clamp(25px,4vh,60px) 0 32px;margin:0 auto 36px;max-width:980px;border-bottom:1px solid #facd7955;color:#fff7e8;font:16px/1.6 system-ui,sans-serif}
-.installHead,.installGuide li,.webLaunch{display:flex;align-items:center;gap:20px}
+.atelier .installGuide{padding:clamp(25px,4vh,60px) 0 32px;margin:0 auto 36px;max-width:1120px;border-bottom:1px solid #facd7955;color:#fff7e8;font:16px/1.6 system-ui,sans-serif}
+.installHead,.installGuide li{display:flex;align-items:center;gap:20px}
 .installHead small,.installGuide li:before{color:#ffda97;font:600 14px Georgia,serif;letter-spacing:.09em}
 .atelier .installGuide h2{font:500 clamp(23px,2.5vw,44px)/1.3 Georgia,serif;margin:4px 0}
-.installGuide ol{padding:0;list-style:none;margin:20px 0}
-.installGuide li{padding:12px 0;counter-increment:steps;border-top:1px solid #e7d8ff24}
-.installGuide li:before{content:counter(steps,decimal-leading-zero);border:1px solid #ffda9777;border-radius:50%;width:36px;line-height:36px;text-align:center;flex:none}
-.atelier .installGuide p{margin:3px 0;color:#dddcef;font-size:15px;line-height:1.6}
-.installGuide code{color:#ffdfab;overflow-wrap:anywhere}
-.atelier .installGuide a{display:inline-block;text-decoration:underline;text-underline-offset:4px;color:#ffda97;padding:10px 0}
-.atelier .installGuide .packageZip,.atelier .webLaunch a{background:linear-gradient(110deg,#fff1bd,#ffce86);color:#20162d;text-decoration:none;font-weight:650;border-radius:4px 16px 4px 4px;padding:10px 16px;margin-left:20px}
-.atelier .webLaunch a{flex:none;margin:0;background:#221d38;color:#ffdfad;border:1px solid #ffda97}
-.webLaunch{padding:16px;background:#b797f411;border-left:2px solid #ffda97;margin-bottom:10px}
-.atelier .installGuide a:hover{filter:brightness(1.14);text-decoration:underline}
-@media(max-width:960px){
+.installBody{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;margin:18px 0}
+.installGuide ol{padding:0;list-style:none;margin:0;counter-reset:steps}
+.installGuide li{padding:12px 0;counter-increment:steps;border-top:1px solid #e7d8ff24;align-items:flex-start}
+.installGuide li:before{content:counter(steps,decimal-leading-zero);border:1px solid #ffda9777;border-radius:50%;width:34px;line-height:34px;text-align:center;flex:none}
+.installGuide :is(li>div,figure){min-width:0;margin:0}
+.installGuide :is(b,span,strong){text-wrap:balance}
+.atelier .installGuide p{margin:4px 0;color:#dddcef;font-size:15px;line-height:1.6;text-wrap:pretty}
+.installGuide code{color:#ffdfab;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.atelier .installGuide a{display:inline-block;text-underline-offset:4px;color:#ffda97;padding:10px 0}
+.atelier .installGuide .packageZip{background:linear-gradient(110deg,#fff1bd,#ffce86);color:#20162d;text-decoration:none;font-weight:650;border-radius:4px 16px 4px 4px;padding:10px 16px}
+.atelier .installGuide figure a{display:block;padding:0;text-align:right;font-size:14px;cursor:zoom-in}
+.installGuide figure img{display:block;width:100%;height:auto;border:1px solid #ffda9755;border-radius:14px;margin-bottom:6px}
+.installGuide figcaption{font-size:13px;text-align:right;color:#c6c1d9}
+.atelier .installGuide .returnRoom{display:flex;align-items:center;gap:20px;background:linear-gradient(110deg,#3b3147,#191c38);border-left:2px solid #ffda97;padding:14px 20px;text-decoration:none}
+.returnRoom strong{font-size:clamp(17px,1.5vw,22px);color:#fff5e3}
+.webLaunch summary{cursor:pointer;padding:12px 0;min-height:44px;color:#bee6ef;font-size:15px}
+.atelier .installGuide a:hover,.webLaunch summary:hover{text-decoration:underline}
+@media(max-width:860px){
+ .installBody{display:block;margin:16px 0}
+ .installBody figure{max-width:500px;margin:6px auto 0}
  .atelier .installGuide{font-size:15px}
  .installHead,.installGuide li{align-items:flex-start;gap:12px}
  .installHead img{width:46px;height:46px}
  .installGuide li:before{width:28px;line-height:28px}
- .atelier .installGuide .packageZip{display:table;margin:8px 0 0}
- .webLaunch{display:block}
- .atelier .webLaunch p{margin-top:10px}
+ .atelier .installGuide .packageZip{padding-inline:10px}
+ .atelier .installGuide .returnRoom{display:grid;gap:3px;padding:12px}
+ .installGuide h2 span{display:inline-block}
 }
-
 
 #reader.atWorkshop .readingBar{background:#161326}
 
@@ -170,3 +178,7 @@
 @media(max-width:600px){.installHead .installOS{display:block;border:0;padding:0;margin:4px 0;font:13px system-ui;color:#dddcef}}
 
 .installHead h2{text-wrap:balance}.installHead h2 span{display:inline-block}
+
+.managerGuide:empty{display:none}
+.managerGuide.atelier{padding:0 6vw;background:#13152b}
+.managerGuide .installGuide{margin-bottom:0}

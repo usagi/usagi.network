@@ -39,6 +39,6 @@ export function vet(en){
  ${install(t,'un-virtual-eye-tracker')}
  <p><a href="${repo}/releases/tag/${version}">${version} · ${t("単体版","Standalone")} · GitHub Releases ↗</a>　<a href="${repo}/blob/${version}/docs/manual.${lang}.md">${t('取扱説明書','Manual')} ↗</a>　<a href="${path}credits.txt" target="_blank" rel="noopener">${t('出典とライセンス','Credits')} ↗</a></p>
  <p class="note">${t('更新前に設定の控えを。旧 UNMF/Z からの移行は送受信側とも UNLink 対応版に更新してください。','Back up settings first. When migrating from UNMF/Z, update both ends to releases with UNLink support.')}</p></div>
- <ol><li>${t('トラッキングを開始し、ゲームより先に UNVET を開く。','Start tracking and open UNVET before the game.')}</li><li>${t('画面中央を見て「自動で正面合わせ」。','Look at screen center and calibrate.')} <kbd>Ctrl + F8</kbd></li><li>${t('停車中に「送信を許可」。起動時は毎回停止しています。','Enable output while parked. It starts off every time.')} <kbd>Ctrl + Shift + F8</kbd></li></ol></section>
+ <ol id="first-use"><li>${t('トラッキングを開始し、ゲームより先に UNVET を開く。','Start tracking and open UNVET before the game.')}</li><li>${t('画面中央を見て「自動で正面合わせ」。','Look at screen center and calibrate.')} <kbd>Ctrl + F8</kbd></li><li>${t('停車中に「送信を許可」。顔を少し横に向けて視点を確認。起動時は毎回停止しています。','Enable output while parked. Turn your head slightly to check the view. Output starts off every time.')} <kbd>Ctrl + Shift + F8</kbd></li></ol></section>
  </main><dialog><button aria-label="${t('閉じる','Close')}">×</button><img alt=""></dialog>`
 }

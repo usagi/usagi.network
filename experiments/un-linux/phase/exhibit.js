@@ -205,10 +205,10 @@ function wardrobeDemo(scene,token,en){
  show(0)
 }
 function mountInstallGuide(root,cards,en){
- const detail=root.querySelector('#details')
- const manager=detail?.querySelector('#un-packagemanager')
- if(!manager)return
- const id=location.hash.slice('#install-'.length)
+ const detail=root.querySelector('.managerGuide')
+ if(!detail)return
+ const linux=location.hash==='#install-linux-un-agent-link'
+ const id=linux?'un-agent-link':location.hash.slice('#install-'.length)
  const room=location.hash.startsWith('#install-')&&['un-agent-link','un-avatar','un-connect','un-denoise','un-motion','un-virtual-eye-tracker'].includes(id)
    &&cards.find(a=>a.pathname==='/software/'+id+'/'+(en?'en/':''))
  const existing=detail.querySelector('.installGuide')
@@ -219,20 +219,35 @@ function mountInstallGuide(root,cards,en){
  const guide=document.createElement('div')
  guide.className='installGuide'
  guide.lang=en?'en':'ja'
- guide.id='install-'+id
- const chapter=['un-motion','un-connect'].includes(id)?'#start':'#get'
+ guide.id=location.hash.slice(1)
+ const chapter='#first-use'
  const app=id==='un-virtual-eye-tracker'?'unvet':id
+ const next={
+  'un-denoise':t('DiscordやOBSに声を届ける','Send your voice to Discord or OBS'),
+  'un-avatar':t('VRMを開いて、アバターを映す','Open a VRM and see your avatar'),
+  'un-motion':t('手を振って、星座の手を動かす','Wave and watch the constellation follow'),
+  'un-connect':t('Twitchのコメントを声で聴く','Hear your Twitch chat read aloud'),
+  'un-virtual-eye-tracker':t('正面を合わせて、視点を動かす','Center your view and look around'),
+  'un-agent-link':t('二つの会話をつなぐ','Connect two conversations')
+ }[id]
  guide.innerHTML=`
- <div class="installHead"><img src="${room.querySelector('img').src}" width="60" height="60" alt=""><div><small>U.N. PackageManager (UNPM) <span class="installOS">Windows x64</span></small><h2>${t(name+' <span>を使い始める</span>','Get started with '+name)}</h2></div></div>
+ <div class="installHead"><img src="${room.querySelector('img').src}" width="60" height="60" alt=""><div><small>U.N. PackageManager　<span>${linux?'GNU/Linux x86_64':'Windows x64'}</span></small><h2>${t(name+' <span>を使い始める</span>','Get started with '+name)}</h2></div></div>
+ <div class="installBody">
  <ol>
- <li><div><b>${t('UNPMをダウンロード','Download UNPM')}</b><a class="packageZip" target="_blank" rel="noopener">Windows x64 ↓ ZIP</a></div></li>
- <li><div><b>${t('ZIPを展開して起動','Extract the ZIP and start UNPM')}</b><p>${t('書き込みできるフォルダーに展開し、<code>un-packagemanager.exe</code> を開きます。','Extract to a writable folder and run <code>un-packagemanager.exe</code>.')}</p></div></li>
- <li><div><b>${t('「まだ入れていないアプリ」で '+name+' を選ぶ','Select '+name+' under “More apps”')}</b><p>${t('「入れる」を押し、保存先を確認してもう一度「入れる」を押します。','Choose “Get”, check the destination folder and confirm.')}</p></div></li>
+ <li><div><a class="packageZip" target="_blank" rel="noopener">${t('UNPMをダウンロード','Download UNPM')}　↓ ${linux?'tar.gz':'ZIP'}</a>
+ <p>${linux?t('書き込みできる場所に展開し、<code>./un-packagemanager</code> を実行します。','Extract to a writable folder and run <code>./un-packagemanager</code>.'):t('書き込みできる場所にZIPを展開し、 <code>un-packagemanager.exe</code> を開きます。','Extract the ZIP to a writable folder and open <code>un-packagemanager.exe</code> inside.')}</p></div></li>
+ <li><div><b>${t(name+' を選ぶ','Select '+name)}</b><p>${t('中央になければ下の「まだ入れていないアプリ」へ。右上から検索もできます。','Not in the center? Look under “More apps” below or search at the top right.')}</p></div></li>
+ <li><div><b>${t('右側の「入れる」を押す','Select “Get” on the right')}</b><p>${t('保存先を確認し、もう一度「入れる」。','Check the folder and confirm. ')}${id==='un-agent-link'?t('導入後は専用の設定から起動します。','Start AgentLink from its dedicated settings.'):t('完了したら金色の「起動」を押します。','When ready, choose the gold “Open” button.')}</p></div></li>
  </ol>
- <div class="webLaunch"><a href="unpm://install/${app}">${t(name+' をUNPMで開く','Open '+name+' in UNPM')} ↗</a>
- <p>${t('Webから開くには、UNPMの「設定」→「Web のリンクから開く」で「開けるようにする」を選びます。リンクを開くだけではインストールされません。','In UNPM Settings, turn on “Open from websites”. This link selects the app without installing it.')}</p></div>
- <a class="returnRoom" href="${room.pathname+chapter}">← ${t(name+' の展示室に戻る','Back to '+name)}</a>`
- guide.querySelector('.packageZip').href=manager.querySelector('a[href$=".zip"]').href
+ <figure><a target="_blank" rel="noopener" href="/software/un-packagemanager/first-${guide.lang}.png"><img width="1770" height="1140" src="/software/un-packagemanager/first-${guide.lang}.png" alt="${t('中央の候補と下の一覧から選べるUNPMの初回画面','UNPM with suggestions in the center and more apps below')}">
+ <span>${t('Windows 初回画面 · Avatar 選択中','Windows · Avatar selected')}　⤢</span></a>
+ <figcaption>${t('開発時の実画面。版・容量などは試験データです。','Development capture with sample versions and sizes.')}</figcaption></figure>
+ </div>
+ <a class="returnRoom" href="${room.pathname+chapter}"><small>${t('導入できたら','After installation')}</small><strong>${next} →</strong></a>
+ <details class="webLaunch"><summary>${t('すでにUNPMをお使いの方','Already have UNPM?')}</summary>
+ <p>${t('設定の「Web のリンクから開く」を有効にすると、下のリンクでアプリを選択できます。自動ではインストールされません。','Enable “Open from websites” in Settings. This link selects the app without installing it.')}</p>
+ <a href="unpm://install/${app}">${t(name+' をUNPMで開く','Open '+name+' in UNPM')} ↗</a></details>`
+ guide.querySelector('.packageZip').href=linux?detail.dataset.linux:detail.dataset.zip
  if(existing){
   // Preserve the language switcher's reading anchor.
   existing.lang=guide.lang
@@ -258,7 +273,7 @@ function setupExhibit(root,reader,signal,go){
   }
   for(const [img,ja] of plates)img.src=en?img.dataset.english:ja
   for(const a of root.querySelectorAll('a[href^="/software/"]')){
-   const m=a.pathname.match(/^\/software\/(un-avatar|un-motion|un-connect|un-agent-link|un-virtual-eye-tracker|un-denoise|un-vrc-perfectsync|un-virtual-avatar-connect)\/(?:en\/)?$/)
+   const m=a.pathname.match(/^\/software\/(un-avatar|un-motion|un-connect|un-packagemanager|un-agent-link|un-virtual-eye-tracker|un-denoise|un-vrc-perfectsync|un-virtual-avatar-connect)\/(?:en\/)?$/)
    if(m)a.setAttribute('href','/software/'+(m[1]==='un-virtual-avatar-connect'?'un-connect':m[1])+'/'+(en?'en/':'')+a.hash)
   }
   mountInstallGuide(root,cards,en)
@@ -267,7 +282,7 @@ function setupExhibit(root,reader,signal,go){
  window.addEventListener('librarylanguage',localize,{signal})
  let path=location.pathname
  const inside=root.querySelector('.immersive'),listing=path==='/software/'
- const chaptersEnabled=['un-agent-link','un-vrc-perfectsync','un-virtual-eye-tracker','un-connect','un-motion','un-avatar','un-denoise'].includes(inside?.dataset.id)
+ const chaptersEnabled=['un-packagemanager','un-agent-link','un-vrc-perfectsync','un-virtual-eye-tracker','un-connect','un-motion','un-avatar','un-denoise'].includes(inside?.dataset.id)
  const header=reader.querySelector('.readingBar')
  const size=()=>root.style.setProperty('--cap',header.offsetHeight+'px')
  size()
@@ -306,7 +321,7 @@ function setupExhibit(root,reader,signal,go){
  const jump=el=>{
   if(!el||signal.aborted)return
   const nav=scene?.querySelector('nav')
-  const offset=()=>el.getBoundingClientRect().top-bar.getBoundingClientRect().bottom-(chaptersEnabled&&nav&&el.id!=='top'?nav.offsetHeight:0)
+  const offset=()=>el.getBoundingClientRect().top-bar.getBoundingClientRect().bottom-(chaptersEnabled&&nav&&el.id!=='top'&&!el.classList.contains('installGuide')?nav.offsetHeight:0)
   const delta=offset()
   cancel()
   const animate=deliberate&&!reduce.matches
@@ -336,9 +351,17 @@ function setupExhibit(root,reader,signal,go){
   if(!scene&&inside)return true
   const key=location.hash.slice(1)
   if(!key)return false
-  if(!scene)mountInstallGuide(root,cards,window.libraryLanguage.isEnglish())
+  if(!scene||inside?.dataset.id==='un-packagemanager')mountInstallGuide(root,cards,window.libraryLanguage.isEnglish())
   const target=scene?.getElementById(key)|| (key==='details'&&root.querySelector('#details'))|| (key.startsWith('install-')&&root.querySelector('.installGuide'))
   if(target&&history.state?.scroll==null){
+   if(key==='first-use'){
+    const section=target.closest('section')
+    const space=innerHeight-bar.getBoundingClientRect().bottom-(scene.querySelector('nav')?.offsetHeight||0)
+    jump(section.offsetHeight<=space+2?section:target)
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+    return true
+   }
    jump(target)
    if(scene&&history.state?.showProduct){
     const heading=target.querySelector('h2')
@@ -365,6 +388,8 @@ function setupExhibit(root,reader,signal,go){
    main nav{background:#11152b;isolation:isolate;z-index:4}
    main :is(#get,#start) .installActions{gap:10px;margin:16px 0 8px;flex-wrap:wrap}
    main .installActions a{padding:10px 16px;line-height:1.45;min-height:44px}
+   main #first-use:focus{outline:1px solid #f6d08c99;outline-offset:5px;border-radius:5px;background-color:#f6d08c0a}
+   .installBenefit{font-size:15px;line-height:1.55;color:#ffdfa5;text-wrap:balance;margin-top:10px}
    .linkHint{font-size:14px;line-height:1.55;color:#ded9ed;text-wrap:pretty;margin-bottom:12px}
    @media(min-width:801px){
     main #top{padding-block:10px;min-height:calc(100svh - var(--nav) - 87px)}
@@ -455,6 +480,7 @@ function setupExhibit(root,reader,signal,go){
    }
    if(inside.dataset.id==='un-virtual-eye-tracker')import('/software/un-virtual-eye-tracker/drive.js').then(m=>{if(!token.aborted)m.mount(scene,token,avatarState)})
    if(inside.dataset.id==='un-motion')import('/software/un-motion/motion.js').then(m=>{if(!token.aborted)m.mount(scene,token)})
+   if(inside.dataset.id==='un-packagemanager')import('/software/un-packagemanager/demo.js').then(m=>{if(!token.aborted)m.mount(scene,token,avatarState)})
    if(inside.dataset.id==='un-agent-link')import('/software/un-agent-link/demo.js').then(m=>{if(!token.aborted)m.mount(scene,token,avatarState)})
    if(inside.dataset.id==='un-connect')import('/software/un-connect/connect.js').then(m=>{if(!token.aborted)m.mount(scene,token,reader)})
    if(dn)import('/software/un-denoise/light.js').then(m=>{if(!token.aborted)m.mount(scene,reader,token,bar)})
